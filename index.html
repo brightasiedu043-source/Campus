@@ -182,12 +182,12 @@ nav button.on{font-weight:600}
 html.light{filter:invert(1) hue-rotate(180deg)}html.light .post{filter:invert(1) hue-rotate(180deg)}html.light .chip.on,html.light .btn,html.light .send,html.light .fbtn,html.light .phead .av,html.light .seg button.on,html.light .tg.on,html.light .tg2.on,html.light .pay .bar i,html.light .sgo,html.light .dtb,html.light .rbadge,html.light .edbusy u,html.light .ind,html.light .kopt.big,html.light header .logo b,html.light .edok,html.light .knext,html.light .kncB,html.light .rd.on,html.light .kprog i,html.light .wc .wl,html.light nav button.on .pl,html.light nav button:not(.on) .nbadge,html.light .ibtop b,html.light .nring,html.light .nplus,html.light .nbub.has,html.light .ibd,html.light .idot,html.light .sfol,html.light .bub,html.light .pane:has(.ptop) .ib.fb,html.light .tab.on,html.light header .logo,html.light .ie,html.light .isec span,html.light .iempty span,html.light #welcome .wc svg,html.light #splash svg,html.light #splash img,html.light header .logo svg{filter:invert(1) hue-rotate(180deg)}html.light .post .bg,html.light .post .em,html.light .post .spark,html.light .post .gfly,html.light .post .gg span{filter:none}html.light .bg,html.light .lbg,html.light .e,html.light .em,html.light .spark,html.light .gfly,html.light .gg span{filter:invert(1) hue-rotate(180deg)}
 #search{position:fixed;inset:0;z-index:96;background:#000;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 12px}
 .sh2{display:flex;align-items:center;gap:8px;margin-bottom:12px;min-width:0}.sh2 .sbar{min-width:0}.sbar input{min-width:0}.sgo{flex-shrink:0;white-space:nowrap}#search{overflow-x:hidden}
-.feed{margin-top:62px!important;height:calc(100% - 62px)!important}
-#isl{position:absolute;top:66px;left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.ipill{pointer-events:auto;display:flex;align-items:center;gap:8px;background:#000;color:#fff;border:1px solid #2c2c2c;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.55);max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:ipIn .45s cubic-bezier(.2,1.25,.3,1);transition:opacity .35s,transform .35s}
-.ipill:not(:first-child){margin-top:-16px;transform:scale(.93);opacity:.8;z-index:-1}
-.ipill.out{opacity:0!important;transform:translateY(-14px) scale(.9)!important}
-.ipill .ie{font-size:18px}
+.feed{margin-top:44px!important;height:calc(100% - 62px)!important}
+#isl{position:absolute;top:62px;left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
+.ipill{pointer-events:auto;touch-action:none;cursor:grab;display:flex;align-items:center;gap:10px;background:rgba(24,24,28,.82);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 18px 6px 7px;font-size:14px;font-weight:600;box-shadow:0 8px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);width:max-content;max-width:92%;animation:ipIn .45s cubic-bezier(.2,1.25,.3,1);-webkit-user-select:none;user-select:none}
+.ipill:nth-child(n+5){display:none}
+.ipill .ie{font-size:17px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.ipill .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes ipIn{from{opacity:0;transform:translateY(-26px) scale(.6)}to{opacity:1;transform:none}}.x3{background:none;border:0;font-size:22px;cursor:pointer;padding:4px}.sgo{background:none;border:0;color:var(--accent);font-size:16px;font-weight:600;cursor:pointer}
 #sbody{flex:1;overflow-y:auto}.sh3{color:#aaa;font-size:13px;margin:14px 2px 6px;display:flex;justify-content:space-between}.rs{display:flex;gap:10px;padding:11px 4px;font-size:16px;cursor:pointer;border-bottom:1px solid #1d1d1d}
 .ptop{display:flex;justify-content:flex-end}.mn{background:none;border:0;cursor:pointer;padding:6px;display:flex}
@@ -992,10 +992,14 @@ function recSheet(){try{history.replaceState(null,"",location.pathname)}catch(_)
 let RU={},RD={},RT=null;
 function rSrch(q){if(!db||q.length<2)return;clearTimeout(RT);RT=setTimeout(async()=>{try{const t=q.replace(/[^\p{L}\p{N}_ ]/gu,"").trim();if(!t)return;let{data,error}=await db.rpc("find_users",{q:t});if(error)({data}=await db.from("profiles").select("username,university,display_name").or(`username.ilike.%${t}%,display_name.ilike.%${t}%,university.ilike.%${t}%`).limit(20));if(!data||!data.length)return;let ch=false;data.forEach(x=>{if(x.username){if(!(x.username in RU))ch=true;RU[x.username]=x.university||"Independent";RD[x.username]=x.display_name||""}});const i=$("#sin");if(ch&&i&&i.value.trim().replace(/^@/,"")===q)sRun(q,true)}catch(_){}},250)}
 let MREAD={},MLOADED=false,FI={},FT={},NSUB=null;try{MREAD=JSON.parse(localStorage.getItem("cu_mread")||"null")||{}}catch(_){}
-function island(ic,tx,fn){let c=document.getElementById("isl");if(!c){const sh=document.querySelector(".shell");if(!sh)return;c=document.createElement("div");c.id="isl";sh.appendChild(c)}
- const q=document.createElement("div");q.className="ipill";q.innerHTML=`<span class="ie">${ic}</span><span>${esc(tx)}</span>`;if(fn)q.onclick=()=>{q.remove();fn()};
- c.prepend(q);while(c.children.length>3)c.lastChild.remove();
- setTimeout(()=>{q.classList.add("out");setTimeout(()=>q.remove(),380)},4500)}
+function island(ic,tx){let c=document.getElementById("isl");if(!c){const sh=document.querySelector(".shell");if(!sh)return;c=document.createElement("div");c.id="isl";sh.appendChild(c)}
+ const q=document.createElement("div");q.className="ipill";q.innerHTML=`<span class="ie">${ic}</span><span class="tx">${esc(tx)}</span>`;
+ let sx=0,sy=0,dx=0,dy=0,on=false;
+ q.addEventListener("pointerdown",e=>{on=true;sx=e.clientX;sy=e.clientY;dx=dy=0;q.style.animation="none";q.style.transition="none";try{q.setPointerCapture(e.pointerId)}catch(_){}});
+ q.addEventListener("pointermove",e=>{if(!on)return;dx=e.clientX-sx;dy=Math.min(0,e.clientY-sy);q.style.transform=`translate(${dx}px,${dy}px)`;q.style.opacity=Math.max(.35,1-Math.abs(dx)/320)});
+ const end=()=>{if(!on)return;on=false;q.style.transition="transform .25s ease,opacity .25s ease";if(Math.abs(dx)>70||dy<-35){const x=Math.abs(dx)>=Math.abs(dy)?(dx<0?-1:1)*window.innerWidth:0;q.style.transform=`translate(${x}px,${x?dy:-90}px)`;q.style.opacity=0;setTimeout(()=>q.remove(),260)}else{q.style.transform="";q.style.opacity=""}};
+ q.addEventListener("pointerup",end);q.addEventListener("pointercancel",end);
+ c.prepend(q)}
 async function unameOf(id){try{const{data}=await db.rpc("username_of",{p_id:id});return data||"Someone"}catch(_){return"Someone"}}
 function subNotif(){if(!db||NSUB)return;try{
  const mine=k=>posts.some(x=>String(x.id)===String(k)&&x.user===me);
