@@ -995,6 +995,7 @@ function island(ic,tx){let c=document.getElementById("isl");if(!c){const sh=docu
  q.addEventListener("pointerup",end);q.addEventListener("pointercancel",end);
  c.prepend(q)}
 async function unameOf(id){try{const{data}=await db.rpc("username_of",{p_id:id});return data||"Someone"}catch(_){return"Someone"}}
+let SLc={},SLm=new Set(),SC=[];
 let LKR=[],CUD=null,SEEN=null;
 function seenLoad(id){try{const o=JSON.parse(localStorage.getItem("cu_seen_"+id)||"null");if(o)return{uid:id,l:new Set(o.l||[]),c:new Set(o.c||[]),f:new Set(o.f||[]),s:o.s||{}}}catch(_){}return{uid:id,l:new Set(),c:new Set(),f:new Set(),s:{}}}
 function seenSave(){if(!SEEN)return;try{localStorage.setItem("cu_seen_"+SEEN.uid,JSON.stringify({l:[...SEEN.l],c:[...SEEN.c],f:[...SEEN.f],s:SEEN.s}))}catch(_){}}
@@ -1372,7 +1373,7 @@ let ty=0,tf=null,tt=0;
 main.addEventListener("touchstart",e=>{tf=e.target.closest(".feed");ty=e.touches[0].clientY;tt=Date.now()},{passive:true});
 main.addEventListener("touchend",e=>{if(!tf)return;const dy=ty-e.changedTouches[0].clientY;if(Math.abs(dy)>18||(Math.abs(dy)>8&&Date.now()-tt<250))pgGo(tf,dy>0?1:-1);tf=null},{passive:true});
 main.addEventListener("wheel",e=>{const f=e.target.closest(".feed");if(!f)return;e.preventDefault();if(Math.abs(e.deltaY)>8)pgGo(f,e.deltaY>0?1:-1)},{passive:false});
-let SLc={},SLm=new Set(),SC=[];function applyL(){posts.forEach(p=>{if(p.b===undefined)p.b=p.likes-(p.liked?1:0);const n=SLc[p.id]||0,l=SLm.has(String(p.id));if(p.likes!==p.b+n||!!p.liked!==l){p.likes=p.b+n;p.liked=l;upd(p.id)}})}
+function applyL(){posts.forEach(p=>{if(p.b===undefined)p.b=p.likes-(p.liked?1:0);const n=SLc[p.id]||0,l=SLm.has(String(p.id));if(p.likes!==p.b+n||!!p.liked!==l){p.likes=p.b+n;p.liked=l;upd(p.id)}})}
 function applyC(){const ch=new Set();SC.forEach(x=>{const p=P(x.p);if(p&&!BLK.has(x.u)&&!p.cm.some(c=>c.k===x.k)){p.cm.push({u:String(x.u||"").slice(0,30),t:String(x.t||"").slice(0,200),ago:"new",l:0,k:x.k});ch.add(p.id)}});ch.forEach(i=>upd(i))}
 loadSocial();setInterval(()=>{if(!document.hidden)loadSocial()},15000);
 
