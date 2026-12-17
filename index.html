@@ -179,7 +179,7 @@ nav button.on{font-weight:600}
 .srow{display:flex;align-items:center;justify-content:space-between;padding:13px 4px;font-size:16px;border-bottom:1px solid #2a2a2a}
 .tg{width:44px;height:26px;border-radius:13px;background:#444;border:0;position:relative;cursor:pointer;flex:none}.tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}.tg.on{background:var(--accent)}.tg.on:after{left:21px}
 .pay{background:#262626;border-radius:14px;padding:12px;margin:4px 0 10px}.pay .bar{height:8px;border-radius:4px;background:#3a3a3a;margin:8px 0 6px;overflow:hidden}.pay .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7aa8,#a78bfa)}.pay small{color:#aaa;font-size:12px}
-html.light{filter:invert(1) hue-rotate(180deg)}html.light .bg,html.light .lbg,html.light .e,html.light .em,html.light .spark,html.light .gfly,html.light .gg span{filter:invert(1) hue-rotate(180deg)}
+html.light{filter:invert(1) hue-rotate(180deg)}html.light .post{filter:invert(1) hue-rotate(180deg)}html.light .chip.on,html.light .btn,html.light .send,html.light .fbtn,html.light .phead .av,html.light .seg button.on,html.light .tg.on,html.light .tg2.on,html.light .pay .bar i,html.light .sgo,html.light .dtb,html.light .rbadge,html.light .edbusy u,html.light .ind,html.light .kopt.big,html.light header .logo b,html.light .edok,html.light .knext,html.light .kncB,html.light .rd.on,html.light .kprog i,html.light .wc .wl,html.light nav button.on .pl,html.light nav button:not(.on) .nbadge,html.light .ibtop b,html.light .nring,html.light .nplus,html.light .nbub.has,html.light .ibd,html.light .idot,html.light .sfol,html.light .bub,html.light .pane:has(.ptop) .ib.fb,html.light .tab.on,html.light header .logo,html.light .ie,html.light .isec span,html.light .iempty span,html.light #welcome .wc svg,html.light #splash svg,html.light #splash img,html.light header .logo svg{filter:invert(1) hue-rotate(180deg)}html.light .post .bg,html.light .post .em,html.light .post .spark,html.light .post .gfly,html.light .post .gg span{filter:none}html.light .bg,html.light .lbg,html.light .e,html.light .em,html.light .spark,html.light .gfly,html.light .gg span{filter:invert(1) hue-rotate(180deg)}
 #search{position:fixed;inset:0;z-index:96;background:#000;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 12px}
 .sh2{display:flex;align-items:center;gap:8px;margin-bottom:12px}.x3{background:none;border:0;font-size:22px;cursor:pointer;padding:4px}.sgo{background:none;border:0;color:var(--accent);font-size:16px;font-weight:600;cursor:pointer}
 #sbody{flex:1;overflow-y:auto}.sh3{color:#aaa;font-size:13px;margin:14px 2px 6px;display:flex;justify-content:space-between}.rs{display:flex;gap:10px;padding:11px 4px;font-size:16px;cursor:pointer;border-bottom:1px solid #1d1d1d}
@@ -846,7 +846,9 @@ let fol=new Set();try{fol=new Set(JSON.parse(localStorage.getItem("cu_fol")||"[]
 let cur=null;const hs=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),folBase=u=>800+hs(u)%30000,folIng=u=>40+hs(u)%400;
 const PAYOUT=10000;let SET={},myFol=0;try{SET=JSON.parse(localStorage.getItem("cu_set")||"{}");myFol=+localStorage.getItem("cu_mf")||0}catch(_){}
 const on=k=>SET[k]===undefined?k!=="priv":SET[k],saveS=()=>{try{localStorage.setItem("cu_set",JSON.stringify(SET))}catch(_){}};
-function applyTheme(){document.documentElement.classList.remove("light")}
+const MQL=window.matchMedia?matchMedia("(prefers-color-scheme: light)"):null;
+function applyTheme(){const m=SET.themeMode||"system",L=m==="light"||(m==="system"&&!!MQL&&MQL.matches),h=document.documentElement;h.classList.toggle("light",L);h.style.colorScheme=L?"light":"dark";const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",L?"#ffffff":"#000000")}
+if(MQL){const f=()=>{if((SET.themeMode||"system")==="system")applyTheme()};MQL.addEventListener?MQL.addEventListener("change",f):MQL.addListener&&MQL.addListener(f)}
 let MSG=[];try{MSG=JSON.parse(localStorage.getItem("cu_msgs")||"[]")}catch(_){}
 let INT=[],ptab="posts",bio="";try{INT=JSON.parse(localStorage.getItem("cu_int")||"[]");bio=localStorage.getItem("cu_bio")||""}catch(_){}
 const VDB={o(){return new Promise((res,rej)=>{const r=indexedDB.open("campus_v",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},async put(k,b){const d=await this.o();return new Promise((res,rej)=>{const t=d.transaction("v","readwrite");t.objectStore("v").put(b,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})},async get(k){const d=await this.o();return new Promise((res,rej)=>{const q=d.transaction("v").objectStore("v").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}};
@@ -1132,7 +1134,7 @@ document.addEventListener("click",e=>{
  if(a==="sbk"){if(spage){spage=null;return settingsView()}return go("profile")}
  if(a==="sdisp"){spage="display";return settingsView()}
  if(a==="sabout")return toast("Camp US");
- if(a==="theme"){SET.theme=d.t;saveS();applyTheme();return settingsView()}
+ if(a==="theme"){SET.themeMode=d.t;saveS();applyTheme();return settingsView()}
  if(a==="tg"){SET[d.k]=!on(d.k);saveS();if(d.k==="notif"&&SET.notif&&window.Notification&&Notification.permission==="default")Notification.requestPermission();if(d.k==="priv")toast(SET.priv?"Account is private":"Account is public");return settingsView()}
  if(a==="edit")return editProfile();
  if(a==="pickpic"){const f=$("#pf");if(f)f.click();return}
@@ -1181,12 +1183,12 @@ if(a==="delacct")return openSheet('<div class="sheet"><div class="grab"></div><d
  if(a==="native"){(navigator.share?navigator.share({title:P(id).cap,url:location.href}):Promise.reject()).then(()=>bump(id,"sh")).catch(()=>toast("Sharing isn’t available here"));return}
 });
 let spage=null;
-function settingsView(){const t="dark",ic=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`,ch=ic("chev").replace("<svg","<svg class=\"ch\""),
+function settingsView(){const t=SET.themeMode||"system",ic=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`,ch=ic("chev").replace("<svg","<svg class=\"ch\""),
  nav=(a,k,n,v)=>`<button class="sr" data-a="${a}">${ic(k)}<span class="tx">${n}</span>${v?`<span class="vl">${v}</span>`:""}${ch}</button>`,
  tog=(k,i2,n)=>`<div class="sr">${ic(i2)}<span class="tx">${n}</span><button class="tg2 ${on(k)?"on":""}" data-a="tg" data-k="${k}" aria-label="${n}"></button></div>`,
  top=(n)=>`<div class="stop"><button class="sb" data-a="sbk" aria-label="Back">${ic("back")}</button><b>${n}</b><span class="sb"></span></div>`;
- if(spage==="display"){const T=[["dark","Dark"]];
-  main.innerHTML=`<div class="pane">${top("Display")}<div class="sec">DARK MODE</div>${T.map(([k,n])=>`<button class="sr" data-a="theme" data-t="${k}"><span class="tx">${n}</span><span class="rd ${t===k?"on":""}"></span></button>`).join("")}</div>`;return}
+ if(spage==="display"){const T=[["system","Phone setting (auto)"],["dark","Dark"],["light","Light"]];
+  main.innerHTML=`<div class="pane">${top("Display")}<div class="sec">APPEARANCE</div>${T.map(([k,n])=>`<button class="sr" data-a="theme" data-t="${k}"><span class="tx">${n}</span><span class="rd ${t===k?"on":""}"></span></button>`).join("")}</div>`;return}
  main.innerHTML=`<div class="pane">${top("Settings and privacy")}
  <div class="sec">ACCOUNT</div>${nav("edit","user","Edit profile")}${tog("priv","lock","Private account")}${nav("wallet","wallet","Balance")}${nav("likeic","heart","Like icon",LK())}
  <div class="sec">CONTENT &amp; DISPLAY</div>${tog("notif","bell","Push notifications")}${tog("hap","phone","Vibration")}${tog("snd","bell","Sound effects")}${nav("sdisp","moon","Display",t==="light"?"Light":t==="system"?"Auto":"Dark")}
