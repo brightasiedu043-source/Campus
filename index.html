@@ -774,7 +774,7 @@ async function sFol(u,f){delete FI[u];delete FT[u];delete FI[me];delete FT[me];i
 async function sBlk(u,f){if(!db)return;const id=await sUid();if(!id)return;try{if(f)await db.from("user_blocks").upsert({blocker:id,blocked:u},{onConflict:"blocker,blocked",ignoreDuplicates:true});else await db.from("user_blocks").delete().eq("blocker",id).eq("blocked",u)}catch(_){}}
 async function syncSocial(){if(!db)return;const id=await sUid();if(!id)return;try{if(fol.size)await db.from("user_follows").upsert([...fol].map(f=>({follower:id,followee:f})),{onConflict:"follower,followee",ignoreDuplicates:true});const a=await db.from("user_follows").select("followee").eq("follower",id);if(a.error)toast("Couldn’t load follows: "+a.error.message,8000);if(a.data){a.data.forEach(x=>fol.add(x.followee));try{localStorage.setItem("cu_fol",JSON.stringify([...fol]))}catch(_){}}if(me){const c=await db.from("user_follows").select("*",{count:"exact",head:true}).eq("followee",me);if(c.count!=null){myFol=c.count;try{localStorage.setItem("cu_mf",myFol)}catch(_){}}}const b=await db.from("user_blocks").select("blocked").eq("blocker",id);if(b.data){b.data.forEach(x=>BLK.add(x.blocked));saveBlk();posts=posts.filter(p=>!BLK.has(p.user));save()}if(view==="profile")profile();else if(view==="home"&&!document.querySelector(".kcam"))home()}catch(_){}}
 async function sRpt(r){toast("Thanks, we’ve received your report");if(!db)return;const id=await sUid();if(!id)return;try{await db.from("user_reports").insert({reporter:id,post_id:RPT.post||null,username:RPT.user||null,reason:r})}catch(_){}}
-async function loadSocial(){if(!db)return;const id=await sUid();if(!id)return;try{const[a,b]=await Promise.all([db.from("user_likes").select("post,uid").limit(5000),db.from("user_comments").select("id,post,author,body,created_at").order("created_at").limit(3000)]);if(a.error)throw a.error;if(b.error)throw b.error;LKR=a.data;SLc={};SLm=new Set();a.data.forEach(x=>{SLc[x.post]=(SLc[x.post]||0)+1;if(x.uid===id)SLm.add(String(x.post))});SC=b.data.map(x=>({p:x.post,u:x.author,t:x.body,k:x.id,ts:Date.parse(x.created_at)}));applyL();applyC();loadSR(id).then(()=>setTimeout(catchUp,1200))}catch(e){if(!loadSocial.w){loadSocial.w=1;toast("Couldn’t load likes and comments: "+(e.message||e),7000)}}}
+async function loadSocial(){if(!db)return;const id=await sUid();if(!id)return;try{const[a,b]=await Promise.all([db.from("user_likes").select("post,uid").limit(5000),db.from("user_comments").select("id,post,author,body,created_at").order("created_at").limit(3000)]);if(a.error)throw a.error;if(b.error)throw b.error;LKR=a.data;SLc={};SLm=new Set();a.data.forEach(x=>{SLc[x.post]=(SLc[x.post]||0)+1;if(x.uid===id)SLm.add(String(x.post))});SC=b.data.map(x=>({p:x.post,u:x.author,t:x.body,k:x.id,ts:Date.parse(x.created_at)}));applyL();applyC();loadSR(id).then(()=>setTimeout(()=>{catchUp();loadAct()},1200))}catch(e){if(!loadSocial.w){loadSocial.w=1;toast("Couldn’t load likes and comments: "+(e.message||e),7000)}}}
 async function sCom(k,post,t){if(!db)return;const id=await sUid();if(!id)return;try{const r=await db.from("user_comments").insert({id:k,post:String(post),author:me,body:t.slice(0,200),uid:id});if(r.error)toast("Comment not saved: "+r.error.message,7000)}catch(_){}}
 let SVm=new Set(),RPm=new Set(),RPU={},RPc={},SVb={},SVpend=0,SVlast=0,SVq=Promise.resolve();
 async function loadSR(id){try{const[a,b]=await Promise.all([db.from("user_saves").select("post").eq("uid",id).limit(2000),db.from("user_reposts").select("post,uid,author").limit(5000)]);if(a.error||b.error)throw(a.error||b.error);let rc=null;try{rc=await db.rpc("save_counts")}catch(_){}if(SVpend||Date.now()-SVlast<4000)return;SVm=new Set(a.data.map(x=>String(x.post)));RPm=new Set();RPU={};RPc={};b.data.forEach(x=>{const k=String(x.post);RPc[k]=(RPc[k]||0)+1;(RPU[k]=RPU[k]||[]).push(x.author);if(x.uid===id)RPm.add(k)});
@@ -1022,10 +1022,10 @@ async function catchUp(t){try{if(!db)return;const id=await sUid();if(!id||CUD===
 function subNotif(){if(!db||NSUB)return;try{
  const mine=k=>posts.some(x=>String(x.id)===String(k)&&x.user===me);
  NSUB=db.channel("notif")
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_likes"},async e=>{const r=e.new;if(!r||!mine(r.post))return;const id=await sUid();if(r.uid===id)return;if(SEEN){SEEN.l.add(r.post+"|"+r.uid);seenSave()}island(LK(),"@"+await unameOf(r.uid)+" liked your video")})
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_comments"},e=>{const r=e.new;if(!r||!mine(r.post)||r.author===me)return;if(SEEN){SEEN.c.add(r.id);seenSave()}island("💬","@"+r.author+" commented on your video")})
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_saves"},async e=>{const r=e.new;if(!r||!mine(r.post))return;const id=await sUid();if(r.uid===id)return;if(SEEN){SEEN.s[r.post]=(SEEN.s[r.post]||0)+1;seenSave()}island("🔖","@"+await unameOf(r.uid)+" saved your video")})
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_follows"},async e=>{const r=e.new;if(!r||r.followee!==me)return;const n=await unameOf(r.follower);if(SEEN){SEEN.f.add(r.follower);seenSave()}island("💞","@"+n+" followed you",()=>{cur=n;go("creator")})})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_likes"},async e=>{const r=e.new;if(!r||!mine(r.post))return;const id=await sUid();if(r.uid===id)return;if(SEEN){SEEN.l.add(r.post+"|"+r.uid);seenSave()}island(LK(),"@"+await unameOf(r.uid)+" liked your video");setTimeout(loadAct,900)})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_comments"},e=>{const r=e.new;if(!r||!mine(r.post)||r.author===me)return;if(SEEN){SEEN.c.add(r.id);seenSave()}island("💬","@"+r.author+" commented on your video");setTimeout(loadAct,900)})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_saves"},async e=>{const r=e.new;if(!r||!mine(r.post))return;const id=await sUid();if(r.uid===id)return;if(SEEN){SEEN.s[r.post]=(SEEN.s[r.post]||0)+1;seenSave()}island("🔖","@"+await unameOf(r.uid)+" saved your video");setTimeout(loadAct,900)})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_follows"},async e=>{const r=e.new;if(!r||r.followee!==me)return;const n=await unameOf(r.follower);if(SEEN){SEEN.f.add(r.follower);seenSave()}island("💞","@"+n+" followed you",()=>{cur=n;go("creator")});setTimeout(loadAct,900)})
  .subscribe()}catch(_){}}
 function mUn(to){let n=0;MSG.forEach(m=>{if(m.mine===false&&m.id&&(to==null||m.to===to)&&m.id>(MREAD[m.to]||0))n++});return n}
 function markRead(to){let mx=MREAD[to]||0;MSG.forEach(m=>{if(m.mine===false&&m.to===to&&m.id>mx)mx=m.id});if(mx!==(MREAD[to]||0)){MREAD[to]=mx;lset("cu_mread",JSON.stringify(MREAD));renderNav()}}
@@ -1039,13 +1039,30 @@ let MSUB=null,MBUSY=false;
 async function loadMsgs(){if(!db||MBUSY)return;MBUSY=true;try{const id=await sUid();if(!id)return;const{data,error}=await db.rpc("get_messages");if(error||!data)return;const old=new Set(MSG.map(m=>m.id));MSG=data.map(r=>({id:r.id,mine:r.mine,to:r.mine?r.to_user:r.from_user,user:r.video_user||undefined,cap:r.video_cap||undefined,msg:r.body,t:ago(r.created_at)}));lset("cu_msgs",JSON.stringify(MSG));mNotify(old);if(view==="inbox"){if(ibPage&&ibPage.startsWith("chat:")){const i=$("#ici"),v=i?i.value:"";ibChat(ibPage.slice(5));if(v){const j=$("#ici");j.value=v;j.focus()}}else if(!ibPage)inbox()}}catch(_){}finally{MBUSY=false}}
 function subMsgs(){if(!db||MSUB)return;try{MSUB=db.channel("msgs").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},()=>loadMsgs()).subscribe()}catch(_){}}
 async function sendMsg(to,msg,vu,vc){if(!db){toast("Not connected, message not sent",5000);return false}try{const{error}=await db.rpc("send_message",{p_to:to,p_body:msg||"",p_video_user:vu||null,p_video_cap:vc||null});if(error){toast(error.message||"Message not sent",6000);return false}return true}catch(_){toast("Message not sent",6000);return false}}
+let ACTX=[],UNC={},ACTB=0;
 function actItems(){const a=[];
-  posts.filter(p=>p.user===me).forEach(p=>p.cm.filter(c=>c.u!==me).forEach(c=>a.unshift({u:c.u,k:"cmt",t:"commented: "+c.t,ago:c.ago})));return a}
+  posts.filter(p=>p.user===me).forEach(p=>p.cm.filter(c=>c.u!==me).forEach(c=>{const q=SC.find(x=>x.k===c.k&&c.k!=null);a.unshift({u:c.u,k:"cmt",t:"commented: "+c.t,ago:q&&q.ts?ago(q.ts):c.ago,ts:q&&q.ts||0,p:p.id})}));
+  return a.concat(ACTX).sort((x,y)=>(y.ts||0)-(x.ts||0))}
+async function actName(uid){if(UNC[uid])return UNC[uid];const n=await unameOf(uid);if(n&&n!=="Someone")UNC[uid]=n;return n}
+async function loadAct(){if(!db||!me||ACTB)return;ACTB=1;try{const id=await sUid();if(!id)return;
+ const mp=new Set(posts.filter(x=>x.user===me).map(x=>String(x.id)));
+ let lk=[],fr=[];
+ try{let r=await db.from("user_likes").select("post,uid,created_at").limit(2000);if(r.error)r=await db.from("user_likes").select("post,uid").limit(2000);lk=(r.data||[]).filter(x=>mp.has(String(x.post))&&x.uid!==id)}catch(_){}
+ try{let r=await db.from("user_follows").select("follower,created_at").eq("followee",me);if(r.error)r=await db.from("user_follows").select("follower").eq("followee",me);fr=r.data||[]}catch(_){}
+ const ids=[...new Set([...lk.map(x=>x.uid),...fr.map(x=>x.follower)])].slice(0,80);
+ await Promise.all(ids.map(actName));
+ const tsOf=x=>x.created_at?Date.parse(x.created_at)||0:0,agoOf=x=>x.created_at?ago(x.created_at):"";
+ const out=[];
+ fr.forEach(x=>out.push({u:UNC[x.follower]||"Someone",k:"follow",t:"started following you",ago:agoOf(x),ts:tsOf(x)}));
+ lk.forEach(x=>{const q=P(x.post);if(q)out.push({u:UNC[x.uid]||"Someone",k:"like",t:"liked your video",ago:agoOf(x),ts:tsOf(x),p:q.id})});
+ mp.forEach(k=>{const n=SVb[k]||0,q=P(k);if(n>0&&q)out.push({u:n===1?"Someone":n+" people",k:"save",t:"saved your video",ago:"",ts:0,p:q.id})});
+ ACTX=out;
+ if(view==="inbox"&&ibPage==="activity")ibActivity(1);else renderNav()}catch(_){}ACTB=0}
 function ibUnread(){return Math.max(0,actItems().length-(+ls("cu_aseen")||0))+(ls("cu_sseen")?0:1)+mUn()}
 function convos(){const m=new Map();MSG.forEach(x=>{if(!m.has(x.to))m.set(x.to,[]);m.get(x.to).push(x)});return[...m.entries()]}
 const ibTop=(t)=>`<div class="ibtop"><button class="ibtn" data-a="ibk" aria-label="Back">${svg("back")}</button><b>${t}</b><span class="ibtn"></span></div>`;
 const ibUni=u=>((posts.find(p=>p.user===u)||{}).uni||"");
-const EMO={like:"💖",follow:"🌸",cmt:"💬"};
+const EMO={like:"💖",follow:"🌸",cmt:"💬",save:"🔖"};
 function inbox(){
   if(ibPage==="activity")return ibActivity();
   if(ibPage==="system")return ibSystem();
@@ -1067,8 +1084,8 @@ function inbox(){
   ${cv.length?"":'<div class="iempty"><span>💌</span>Share a video with a friend and your chats will bloom here.</div>'}
   ${sug.length?`<div class="isec">Friends to meet <span>🌸</span></div><div class="fcar">${sug.map(u=>`<div class="fcard" data-u="${esc(u)}"><button class="sx" data-a="sdx" data-pu="${esc(u)}" aria-label="Dismiss">✕</button>${ring(u)}<b>@${esc(u)}</b><small>🎓 ${esc(ibUni(u))}</small><button class="sfol ${fol.has(u)?"on":""}" data-a="sf" data-pu="${esc(u)}">${fol.has(u)?"Following":"Follow"}</button></div>`).join("")}</div>`:""}
   </div>`}
-function ibActivity(){const A=actItems();lset("cu_aseen",A.length);renderNav();
-  main.innerHTML=`<div class="pane ibx">${ibTop("Activity 💖")}${A.length?"":`<div class="row" style="text-align:center">No activity yet 💖<br>Likes, follows and comments will show up here.</div>`}${A.map(x=>`<div class="irow" data-u="${esc(x.u)}"><span class="avw2"><span class="av ib56">${person}</span><i class="ebadge">${EMO[x.k]||"✨"}</i></span><span class="itx"><b>${esc(x.u)}</b><small>${esc(x.t)} · ${esc(x.ago)}</small></span>${x.k==="follow"?`<button class="sfol ${fol.has(x.u)?"on":""}" data-a="sf" data-bk="1" data-pu="${esc(x.u)}">${fol.has(x.u)?"Following":"Follow back"}</button>`:""}</div>`).join("")}</div>`}
+function ibActivity(no){const A=actItems();lset("cu_aseen",A.length);renderNav();
+  main.innerHTML=`<div class="pane ibx">${ibTop("Activity 💖")}${A.length?"":`<div class="row" style="text-align:center">No activity yet 💖<br>Likes, follows and comments will show up here.</div>`}${A.map(x=>{const vid=x.p!=null&&x.k!=="follow";return `<div class="irow" ${vid?`data-sv="${esc(String(x.p))}"`:(x.k==="follow"?`data-u="${esc(x.u)}"`:"")}><span class="avw2"><span class="av ib56">${person}</span><i class="ebadge">${EMO[x.k]||"✨"}</i></span><span class="itx"><b>${esc(x.u)}</b><small>${esc(x.t)}${x.ago?" · "+esc(x.ago):""}</small></span>${x.k==="follow"?`<button class="sfol ${fol.has(x.u)?"on":""}" data-a="sf" data-bk="1" data-pu="${esc(x.u)}">${fol.has(x.u)?"Following":"Follow back"}</button>`:""}</div>`}).join("")}</div>`;if(!no)loadAct()}
 function ibSystem(){lset("cu_sseen","1");renderNav();
   main.innerHTML=`<div class="pane ibx">${ibTop("Updates 🔔")}<div class="row"><b>Welcome to Camp US 🎓</b><br>Follow creators from your campus and the world, like videos you love and post your own.</div><div class="row"><b>Community guidelines 🌷</b><br>Keep it kind and campus friendly. You can report anything from the long-press menu.</div></div>`}
 function ibChat(to){markRead(to);const g=MSG.filter(m=>m.to===to).reverse();
