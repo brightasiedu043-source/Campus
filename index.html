@@ -772,7 +772,7 @@ async function sFol(u,f){delete FI[u];delete FT[u];delete FI[me];delete FT[me];i
 async function sBlk(u,f){if(!db)return;const id=await sUid();if(!id)return;try{if(f)await db.from("user_blocks").upsert({blocker:id,blocked:u},{onConflict:"blocker,blocked",ignoreDuplicates:true});else await db.from("user_blocks").delete().eq("blocker",id).eq("blocked",u)}catch(_){}}
 async function syncSocial(){if(!db)return;const id=await sUid();if(!id)return;try{if(fol.size)await db.from("user_follows").upsert([...fol].map(f=>({follower:id,followee:f})),{onConflict:"follower,followee",ignoreDuplicates:true});const a=await db.from("user_follows").select("followee").eq("follower",id);if(a.error)toast("Couldn’t load follows: "+a.error.message,8000);if(a.data){a.data.forEach(x=>fol.add(x.followee));try{localStorage.setItem("cu_fol",JSON.stringify([...fol]))}catch(_){}}if(me){const c=await db.from("user_follows").select("*",{count:"exact",head:true}).eq("followee",me);if(c.count!=null){myFol=c.count;try{localStorage.setItem("cu_mf",myFol)}catch(_){}}}const b=await db.from("user_blocks").select("blocked").eq("blocker",id);if(b.data){b.data.forEach(x=>BLK.add(x.blocked));saveBlk();posts=posts.filter(p=>!BLK.has(p.user));save()}if(view==="profile")profile();else if(view==="home"&&!document.querySelector(".kcam"))home()}catch(_){}}
 async function sRpt(r){toast("Thanks, we’ve received your report");if(!db)return;const id=await sUid();if(!id)return;try{await db.from("user_reports").insert({reporter:id,post_id:RPT.post||null,username:RPT.user||null,reason:r})}catch(_){}}
-async function loadSocial(){if(!db)return;const id=await sUid();if(!id)return;try{const[a,b]=await Promise.all([db.from("user_likes").select("post,uid").limit(5000),db.from("user_comments").select("id,post,author,body,created_at").order("created_at").limit(3000)]);if(a.error)throw a.error;if(b.error)throw b.error;SLc={};SLm=new Set();a.data.forEach(x=>{SLc[x.post]=(SLc[x.post]||0)+1;if(x.uid===id)SLm.add(String(x.post))});SC=b.data.map(x=>({p:x.post,u:x.author,t:x.body,k:x.id,ts:Date.parse(x.created_at)}));applyL();applyC();loadSR(id)}catch(e){if(!loadSocial.w){loadSocial.w=1;toast("Couldn’t load likes and comments: "+(e.message||e),7000)}}}
+async function loadSocial(){if(!db)return;const id=await sUid();if(!id)return;try{const[a,b]=await Promise.all([db.from("user_likes").select("post,uid").limit(5000),db.from("user_comments").select("id,post,author,body,created_at").order("created_at").limit(3000)]);if(a.error)throw a.error;if(b.error)throw b.error;LKR=a.data;SLc={};SLm=new Set();a.data.forEach(x=>{SLc[x.post]=(SLc[x.post]||0)+1;if(x.uid===id)SLm.add(String(x.post))});SC=b.data.map(x=>({p:x.post,u:x.author,t:x.body,k:x.id,ts:Date.parse(x.created_at)}));applyL();applyC();loadSR(id).then(()=>setTimeout(catchUp,1200))}catch(e){if(!loadSocial.w){loadSocial.w=1;toast("Couldn’t load likes and comments: "+(e.message||e),7000)}}}
 async function sCom(k,post,t){if(!db)return;const id=await sUid();if(!id)return;try{const r=await db.from("user_comments").insert({id:k,post:String(post),author:me,body:t.slice(0,200),uid:id});if(r.error)toast("Comment not saved: "+r.error.message,7000)}catch(_){}}
 let SVm=new Set(),RPm=new Set(),RPU={},RPc={},SVb={},SVpend=0,SVlast=0,SVq=Promise.resolve();
 async function loadSR(id){try{const[a,b]=await Promise.all([db.from("user_saves").select("post").eq("uid",id).limit(2000),db.from("user_reposts").select("post,uid,author").limit(5000)]);if(a.error||b.error)throw(a.error||b.error);let rc=null;try{rc=await db.rpc("save_counts")}catch(_){}if(SVpend||Date.now()-SVlast<4000)return;SVm=new Set(a.data.map(x=>String(x.post)));RPm=new Set();RPU={};RPc={};b.data.forEach(x=>{const k=String(x.post);RPc[k]=(RPc[k]||0)+1;(RPU[k]=RPU[k]||[]).push(x.author);if(x.uid===id)RPm.add(k)});
@@ -1001,18 +1001,42 @@ function island(ic,tx){let c=document.getElementById("isl");if(!c){const sh=docu
  q.addEventListener("pointerup",end);q.addEventListener("pointercancel",end);
  c.prepend(q)}
 async function unameOf(id){try{const{data}=await db.rpc("username_of",{p_id:id});return data||"Someone"}catch(_){return"Someone"}}
+let LKR=[],CUD=null,SEEN=null;
+function seenLoad(id){try{const o=JSON.parse(localStorage.getItem("cu_seen_"+id)||"null");if(o)return{uid:id,l:new Set(o.l||[]),c:new Set(o.c||[]),f:new Set(o.f||[]),s:o.s||{}}}catch(_){}return{uid:id,l:new Set(),c:new Set(),f:new Set(),s:{}}}
+function seenSave(){if(!SEEN)return;try{localStorage.setItem("cu_seen_"+SEEN.uid,JSON.stringify({l:[...SEEN.l],c:[...SEEN.c],f:[...SEEN.f],s:SEEN.s}))}catch(_){}}
+function whoTxt(nm,n){return n<=nm.length?nm.map(x=>"@"+x).join(" and "):nm.map(x=>"@"+x).join(", ")+" and "+(n-nm.length)+" other"+(n-nm.length>1?"s":"")}
+async function catchUp(t){try{if(!db)return;const id=await sUid();if(!id||CUD===id)return;
+ const mp=new Set(posts.filter(x=>x.user===me).map(x=>String(x.id)));
+ if(!mp.size&&!t){setTimeout(()=>catchUp(1),2500);return}
+ CUD=id;if(!SEEN||SEEN.uid!==id)SEEN=seenLoad(id);
+ const nl=LKR.filter(x=>mp.has(String(x.post))&&x.uid!==id&&!SEEN.l.has(x.post+"|"+x.uid));
+ const nc=SC.filter(x=>mp.has(String(x.p))&&x.u!==me&&!SEEN.c.has(x.k));
+ let fr=[];try{const r=await db.from("user_follows").select("follower").eq("followee",me);if(r.data)fr=r.data.map(x=>x.follower)}catch(_){}
+ const nf=fr.filter(x=>!SEEN.f.has(x));
+ let ns=0;mp.forEach(k=>{ns+=Math.max(0,(SVb[k]||0)-(SEEN.s[k]||0))});
+ const out=[];
+ if(nf.length){const u=[...new Set(nf)];const nm=await Promise.all(u.slice(0,2).map(unameOf));out.push(["💞",whoTxt(nm,u.length)+" followed you"])}
+ if(nl.length){const u=[...new Set(nl.map(x=>x.uid))];const nm=await Promise.all(u.slice(0,2).map(unameOf));out.push([LK(),whoTxt(nm,u.length)+" liked your video"+(new Set(nl.map(x=>x.post)).size>1?"s":"")])}
+ if(nc.length){const u=[...new Set(nc.map(x=>x.u))];out.push(["💬",whoTxt(u.slice(0,2),u.length)+" commented on your video"+(new Set(nc.map(x=>x.p)).size>1?"s":"")])}
+ if(ns)out.push(["🔖",ns===1?"Someone saved your video":ns+" people saved your videos"]);
+ LKR.forEach(x=>{if(mp.has(String(x.post)))SEEN.l.add(x.post+"|"+x.uid)});
+ SC.forEach(x=>{if(mp.has(String(x.p)))SEEN.c.add(x.k)});
+ fr.forEach(x=>SEEN.f.add(x));
+ mp.forEach(k=>{SEEN.s[k]=SVb[k]||0});
+ seenSave();
+ out.forEach(o=>island(o[0],o[1]))}catch(_){}}
 function subNotif(){if(!db||NSUB)return;try{
  const mine=k=>posts.some(x=>String(x.id)===String(k)&&x.user===me);
  NSUB=db.channel("notif")
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_likes"},async e=>{const r=e.new;if(!r||!mine(r.post))return;const id=await sUid();if(r.uid===id)return;island(LK(),"@"+await unameOf(r.uid)+" liked your video")})
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_comments"},e=>{const r=e.new;if(!r||!mine(r.post)||r.author===me)return;island("💬","@"+r.author+" commented on your video")})
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_saves"},async e=>{const r=e.new;if(!r||!mine(r.post))return;const id=await sUid();if(r.uid===id)return;island("🔖","@"+await unameOf(r.uid)+" saved your video")})
- .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_follows"},async e=>{const r=e.new;if(!r||r.followee!==me)return;const n=await unameOf(r.follower);island("💞","@"+n+" followed you",()=>{cur=n;go("creator")})})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_likes"},async e=>{const r=e.new;if(!r||!mine(r.post))return;const id=await sUid();if(r.uid===id)return;if(SEEN){SEEN.l.add(r.post+"|"+r.uid);seenSave()}island(LK(),"@"+await unameOf(r.uid)+" liked your video")})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_comments"},e=>{const r=e.new;if(!r||!mine(r.post)||r.author===me)return;if(SEEN){SEEN.c.add(r.id);seenSave()}island("💬","@"+r.author+" commented on your video")})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_saves"},async e=>{const r=e.new;if(!r||!mine(r.post))return;const id=await sUid();if(r.uid===id)return;if(SEEN){SEEN.s[r.post]=(SEEN.s[r.post]||0)+1;seenSave()}island("🔖","@"+await unameOf(r.uid)+" saved your video")})
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"user_follows"},async e=>{const r=e.new;if(!r||r.followee!==me)return;const n=await unameOf(r.follower);if(SEEN){SEEN.f.add(r.follower);seenSave()}island("💞","@"+n+" followed you",()=>{cur=n;go("creator")})})
  .subscribe()}catch(_){}}
 function mUn(to){let n=0;MSG.forEach(m=>{if(m.mine===false&&m.id&&(to==null||m.to===to)&&m.id>(MREAD[m.to]||0))n++});return n}
 function markRead(to){let mx=MREAD[to]||0;MSG.forEach(m=>{if(m.mine===false&&m.to===to&&m.id>mx)mx=m.id});if(mx!==(MREAD[to]||0)){MREAD[to]=mx;lset("cu_mread",JSON.stringify(MREAD));renderNav()}}
 function mNotify(old){const first=!MLOADED;MLOADED=true;const inChat=view==="inbox"&&ibPage&&ibPage.startsWith("chat:")?ibPage.slice(5):null;
- if(first){if(localStorage.getItem("cu_mread")===null){MSG.forEach(m=>{if(m.mine===false&&m.id>(MREAD[m.to]||0))MREAD[m.to]=m.id});lset("cu_mread",JSON.stringify(MREAD))}}
+ if(first){if(localStorage.getItem("cu_mread")===null){MSG.forEach(m=>{if(m.mine===false&&m.id>(MREAD[m.to]||0))MREAD[m.to]=m.id});lset("cu_mread",JSON.stringify(MREAD))}const n=mUn();if(n)island("💬",n+" new message"+(n>1?"s":""))}
  else MSG.filter(m=>m.mine===false&&!old.has(m.id)).slice(0,3).reverse().forEach(m=>{if(m.to===inChat)return;island("💬","@"+m.to+": "+(m.msg||"shared a video").slice(0,40),()=>{ibPage="chat:"+m.to;go("inbox")})});
  if(inChat)markRead(inChat);renderNav()}
 async function loadFI(u){if(!db)return null;if(FI[u])return FI[u];try{const{data,error}=await db.rpc("follow_info",{p_user:u});if(error||!data)return null;FI[u]=data;[...(data.followers||[]),...(data.following||[])].forEach(x=>{if(x.u&&x.n&&!RU[x.u])RU[x.u]=x.n});return data}catch(_){return null}}
