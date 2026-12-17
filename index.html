@@ -33,7 +33,7 @@ header{display:flex;align-items:center;gap:16px;padding:2px 8px 12px}
 .tab.on{color:#fff}
 .icon{background:none;border:0;cursor:pointer;display:flex;padding:0}
 main{flex:1;min-height:0;position:relative}
-.feed{height:100%;overflow-y:hidden;overscroll-behavior:none;scrollbar-width:none}
+.feed{height:calc(100% - 18px);margin-top:18px;overflow-y:hidden;overscroll-behavior:none;scrollbar-width:none}
 .feed::-webkit-scrollbar{display:none}
 .post{height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);border-radius:22px;position:relative;overflow:hidden;margin-bottom:8px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 16px 14px}
 .post .bg{position:absolute;inset:0;opacity:.16}
