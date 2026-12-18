@@ -1256,13 +1256,13 @@ function inbox(){
   if(ibPage==="system")return ibSystem();
   if(ibPage&&ibPage.startsWith("chat:"))return ibChat(ibPage.slice(5));
   const A=actItems(),un=Math.max(0,A.length-(+ls("cu_aseen")||0)),sysUn=!ls("cu_sseen"),la=A[0],cv=convos(),
-  circ=[...new Set([...fol,...posts.map(p=>p.user)])].filter(u=>u!==me).sort((a,b)=>Number(hasNew(b))-Number(hasNew(a))).slice(0,8),
+  VG=new Map(vGroups().map(g=>[g.user,g])),circ=[...new Set([...VG.keys(),...[...new Set([...fol,...posts.map(p=>p.user)])].sort((a,b)=>Number(hasNew(b))-Number(hasNew(a)))])].filter(u=>u!==me&&!BLK.has(u)).slice(0,10),
   sug=[...new Set(posts.map(p=>p.user))].filter(u=>u!==me&&!SDX.has(u)).slice(0,6),
   nt=NOTE.length>16?NOTE.slice(0,15)+"…":NOTE;
   main.innerHTML=`<div class="pane ibx">
   <div class="ibtop"><button class="ibtn" data-a="iaddf" aria-label="Find friends">${svg("users")}</button><b>Inbox</b><button class="ibtn" data-a="isearch" aria-label="Search">${svg("search")}</button></div>
   <p class="ibhi">Hey @${esc(me)} ✨ here’s what’s new</p>
-  <div class="nrow"><button class="nit" data-a="note"><span class="nbub ${NOTE?"has":""}">${esc(nt||"On your mind…")}</span><span class="nwrap"><span class="av">${myAv()}</span><i class="nplus">+</i></span><span class="nl">Your note</span></button>${circ.map(u=>`<button class="nit" data-u="${esc(u)}">${ring(u)}<span class="nl">${esc(u)}</span></button>`).join("")}</div>
+  <div class="nrow"><div class="nit"><span class="nbub ${NOTE?"has":""}" data-a="note" role="button">${esc(nt||"On your mind…")}</span><span class="vwrap" style="width:66px;height:66px">${VG.get(me)?`<span class="vring mine" data-vb="openme"><span class="av">${myAv()}</span></span>`:`<span class="nplain" data-vb="add"><span class="av">${myAv()}</span></span>`}<i class="vplus" data-vb="add" role="button" aria-label="Add a vibe">+</i></span><span class="nl">Your vibe</span></div>${circ.map(u=>{const g=VG.get(u);return g?`<button class="nit" data-vb="open" data-vu="${esc(u)}"><span class="vring ${g.fresh?"new":"seen"}"><span class="av">${person}</span></span><span class="nl">${esc(u)}</span></button>`:`<button class="nit" data-u="${esc(u)}"><span class="nplain"><span class="av">${person}</span></span><span class="nl">${esc(u)}</span></button>`}).join("")}</div>
   <div class="ibcards">
    <button class="icard pk" data-a="iact"><span class="ie">💖</span><span class="ict"><b>Activity</b><small>${la?"@"+esc(la.u)+" "+esc(la.t):"No activity yet"}</small></span>${un?`<i class="ibd">${un}</i>`:""}</button>
    <button class="icard lv" data-a="isys"><span class="ie">🔔</span><span class="ict"><b>Updates</b><small>Welcome to Camp US</small></span>${sysUn?'<i class="idot"></i>':""}</button>
@@ -1657,7 +1657,7 @@ async function loadVibes(){if(!db)return;const id=await sUid();if(!id)return;
   if(error)throw error;
   VIBES=data.map(x=>({id:"r"+x.id,rid:x.id,user:String(x.username||"").slice(0,30),uni:x.university||"",cap:String(x.caption||"").slice(0,80),ts:Date.parse(x.created_at),path:x.path,url:db.storage.from("vibes").getPublicUrl(x.path).data.publicUrl,mine:x.user_id===id}));VERR=null}
  catch(e){VERR=e}
- if(view==="vibes"&&!VV&&!$("#vc"))vibes(true);vDeco()}
+ if(view==="vibes"&&!VV&&!$("#vc"))vibes(true);else if(view==="inbox"&&!ibPage&&!VV&&!$("#vc"))inbox();vDeco()}
 
 function vibes(re){
  const g=vGroups(),mg=g.find(x=>x.user===me),others=g.filter(x=>x.user!==me),all=vAll();
