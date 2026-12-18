@@ -899,10 +899,42 @@ span.vbtn{background:none}
 .post .who .av.vr.vrs{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 0 4.5px #8a8a92}
 .pane:has(.ptop) .phead .av.vr{box-shadow:0 0 0 3px #111,0 0 0 6px #ff7aa8!important;cursor:pointer}
 .pane:has(.ptop) .phead .av.vr.vrs{box-shadow:0 0 0 3px #111,0 0 0 6px #8a8a92!important}
+#overlay:has(.cmsheet) .back{background:rgba(0,0,0,.82)}
+.cmprev{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 12px);bottom:calc(62% + 14px);display:flex;justify-content:center;pointer-events:none;z-index:1;animation:cmcIn .3s ease-out}
+@keyframes cmcIn{from{opacity:0;transform:scale(.94)}}
+.cmcard{position:relative;height:100%;aspect-ratio:3/4;max-width:88%;border-radius:22px;overflow:hidden;background:#111;pointer-events:auto;box-shadow:0 10px 36px rgba(0,0,0,.5)}
+.cmcard video{width:100%;height:100%;object-fit:cover;display:block}
+.cmtx{width:100%;height:100%;display:grid;place-items:center;padding:18px;text-align:center;font-size:20px;font-weight:700;line-height:1.25;overflow:hidden}
+.cmmute{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(30,30,34,.78);display:grid;place-items:center;cursor:pointer;padding:0}
+.cmmute svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet.cmsheet{height:62%;background:#141517;border-radius:26px 26px 0 0;padding:10px 0 0;z-index:2}
+.cmsheet .grab{width:42px;height:5px;background:#4a4b50;margin:0 auto 4px;flex:none}
+.cmsheet .clist{padding:4px 16px 8px}
+.ccm{display:flex;gap:12px;margin:14px 0 20px;align-items:flex-start}
+.ccm .av{width:40px;height:40px;background:#3a3a40;overflow:hidden}
+.ccm .cb{flex:1;min-width:0}
+.ccm .cu{display:flex;gap:8px;align-items:baseline;font-size:15px}
+.ccm .cu b{font-weight:700}
+.ccm .cu span{color:#9a9aa3;font-size:14px;font-weight:400}
+.ccm .ctx{font-size:16px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere;color:#f2f2f5}
+.ccm .crp{background:none;border:0;color:#a0a0a8;font-size:14.5px;font-weight:600;padding:7px 0 0;cursor:pointer}
+.ccm .lk{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#c9c9cf;cursor:pointer;padding:2px 4px;min-width:38px;font-size:15px}
+.ccm .lk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7}
+.ccm .lk.on{color:#ff4d6d}
+.ccm .lk.on svg{fill:#ff4d6d;stroke:#ff4d6d}
+.cmem{display:flex;justify-content:space-between;padding:12px 18px 8px;border-top:1px solid #26272b;flex:none}
+.cmem button{background:none;border:0;font-size:28px;cursor:pointer;padding:0 2px;line-height:1}
+.cmem button:active{transform:scale(1.2)}
+.cmsheet #cf{border-top:0;padding:4px 14px calc(12px + env(safe-area-inset-bottom,0px));gap:10px;flex:none}
+.cmsheet #cf .av{width:40px;height:40px;overflow:hidden}
+.cmpill{flex:1;position:relative;display:flex;align-items:center}
+.cmsheet #cf #ci{flex:1;height:46px;border-radius:23px;border:1.5px solid #3a3b40;background:transparent;padding:0 52px 0 18px;font-size:16px!important}
+.cmsheet #cf .send{position:absolute;right:6px;top:5px;width:36px;height:36px;opacity:.35;transition:opacity .15s}
+.cmsheet #cf.has .send{opacity:1}
 </style>
 </head>
 <body>
-<div id="splash"><div style="text-align:center;line-height:0;animation:bounce 1.3s ease-in-out infinite"><svg viewBox="0 0 100 100" width="128" height="128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb5"/><stop offset="1" stop-color="#9b7bf5"/></linearGradient><radialGradient id="sph" cx=".22" cy=".12" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" rx="28" fill="url(#spg)"/><rect width="100" height="100" rx="28" fill="url(#sph)"/><g transform="rotate(12 61 42)"><rect x="46" y="21" width="30" height="42" rx="8.5" fill="#fff" fill-opacity=".62"/><path d="M61 5 76 21H46Z" fill="#fff" fill-opacity=".62"/><path d="M61 12 66 21H56Z" fill="url(#spg)"/></g><rect x="24" y="34" width="30" height="42" rx="8.5" fill="#fff" transform="rotate(-10 39 55)"/><path d="M35 46.5v17.5l15-8.75z" fill="url(#spg)" stroke="url(#spg)" stroke-width="3" stroke-linejoin="round" transform="rotate(-10 39 55)"/><path d="M18 94C38 83 60 95 84 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".9"/><path d="M18 94C38 83 60 95 84 82" fill="none" stroke="url(#spg)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 5"/></svg></div></div>
+<div id="splash"><div style="text-align:center;line-height:0;animation:bounce 1.3s ease-in-out infinite"><svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb5"/><stop offset="1" stop-color="#9b7bf5"/></linearGradient><radialGradient id="sph" cx=".22" cy=".12" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" rx="28" fill="url(#spg)"/><rect width="100" height="100" rx="28" fill="url(#sph)"/><g transform="rotate(12 61 42)"><rect x="46" y="21" width="30" height="42" rx="8.5" fill="#fff" fill-opacity=".62"/><path d="M61 5 76 21H46Z" fill="#fff" fill-opacity=".62"/><path d="M61 12 66 21H56Z" fill="url(#spg)"/></g><rect x="24" y="34" width="30" height="42" rx="8.5" fill="#fff" transform="rotate(-10 39 55)"/><path d="M35 46.5v17.5l15-8.75z" fill="url(#spg)" stroke="url(#spg)" stroke-width="3" stroke-linejoin="round" transform="rotate(-10 39 55)"/><path d="M18 94C38 83 60 95 84 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".9"/><path d="M18 94C38 83 60 95 84 82" fill="none" stroke="url(#spg)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 5"/></svg></div></div>
 <div id="app"><div class="shell">
   <header>
     <span class="logo"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb5"/><stop offset="1" stop-color="#9b7bf5"/></linearGradient><radialGradient id="hdh" cx=".22" cy=".12" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" rx="28" fill="url(#hdg)"/><rect width="100" height="100" rx="28" fill="url(#hdh)"/><g transform="rotate(12 61 42)"><rect x="46" y="21" width="30" height="42" rx="8.5" fill="#fff" fill-opacity=".62"/><path d="M61 5 76 21H46Z" fill="#fff" fill-opacity=".62"/><path d="M61 12 66 21H56Z" fill="url(#hdg)"/></g><rect x="24" y="34" width="30" height="42" rx="8.5" fill="#fff" transform="rotate(-10 39 55)"/><path d="M35 46.5v17.5l15-8.75z" fill="url(#hdg)" stroke="url(#hdg)" stroke-width="3" stroke-linejoin="round" transform="rotate(-10 39 55)"/><path d="M18 94C38 83 60 95 84 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".9"/><path d="M18 94C38 83 60 95 84 82" fill="none" stroke="url(#hdg)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 5"/></svg><b>CAMP US</b></span>
@@ -1282,22 +1314,31 @@ window.addEventListener("resize",moveInd);setTimeout(moveInd,300);
 let sx=0,sy=0;main.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 
 /* sheets */
-function openSheet(h){const was=ov.classList.contains("show")&&!ov.dataset.closing;delete ov.dataset.closing;ov.innerHTML=`<div class="back" data-a="close"></div>${h}`;ov.classList.add("show");const sh=ov.querySelector(".sheet");
+function openSheet(h){if(ov.dataset.cm&&!h.includes("cmsheet"))cmEnd();const was=ov.classList.contains("show")&&!ov.dataset.closing;delete ov.dataset.closing;ov.innerHTML=`<div class="back" data-a="close"></div>${h}`;ov.classList.add("show");if(h.includes("cmsheet"))ov.dataset.cm=1;const sh=ov.querySelector(".sheet");
  if(!was){ov.querySelector(".back").animate([{opacity:0},{opacity:1}],{duration:220});sh.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],{duration:340,easing:"cubic-bezier(.32,.72,0,1)"})}
  enableDrag(sh)}
-function closeSheet(now){const sh=ov.querySelector(".sheet"),bk=ov.querySelector(".back");if(!sh||now===true){delete ov.dataset.closing;ov.classList.remove("show");ov.innerHTML="";return}
+function closeSheet(now){if(ov.dataset.cm)cmEnd();const sh=ov.querySelector(".sheet"),bk=ov.querySelector(".back");if(!sh||now===true){delete ov.dataset.closing;ov.classList.remove("show");ov.innerHTML="";return}
  if(ov.dataset.closing)return;ov.dataset.closing=1;bk.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"});
  sh.animate([{transform:sh.style.transform||"translateY(0)"},{transform:"translateY(100%)"}],{duration:260,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).onfinish=()=>{delete ov.dataset.closing;ov.classList.remove("show");ov.innerHTML=""}}
 function enableDrag(sh){let y0=null,dy=0;
  sh.addEventListener("touchstart",e=>{if(e.touches[0].clientY-sh.getBoundingClientRect().top>52)return;y0=e.touches[0].clientY;dy=0},{passive:true});
  sh.addEventListener("touchmove",e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform=`translateY(${dy}px)`},{passive:true});
  sh.addEventListener("touchend",()=>{if(y0===null)return;y0=null;if(dy>110)closeSheet();else{sh.animate([{transform:`translateY(${dy}px)`},{transform:"translateY(0)"}],{duration:220,easing:"cubic-bezier(.32,.72,0,1)"});sh.style.transform=""}})}
-function comments(id,keep){const p=P(id),v=keep?($("#ci")||{}).value||"":"";
- openSheet(`<div class="sheet tall"><div class="grab"></div><div class="sh-h">${p.ncom+p.cm.length} comments<button class="x" data-a="close">✕</button></div>
- <div class="clist">${p.cm.map((c,i)=>`<div class="cm"><div class="av s">${person}</div><div class="b"><div class="u">${esc(c.u)}</div>${esc(c.t)}<div class="t">${c.ago} · Reply</div></div><button class="lk ${c.liked?"on":""}" data-cl="${id}:${i}">${heart}${c.l||""}</button></div>`).join("")||'<p class="empty" style="margin-top:30px">No comments yet.</p>'}</div>
- <form id="cf"><div class="av s">${person}</div><input id="ci" placeholder="Add comment…" autocomplete="off"><button class="send" aria-label="Send">↑</button></form></div>`);
- $("#ci").value=v;if(!keep)setTimeout(()=>{},0);
- $("#cf").onsubmit=e=>{e.preventDefault();const t=$("#ci").value.trim();if(!t)return;const k=p.id+"_"+Date.now()+"_"+Math.floor(Math.random()*1e4);p.cm.push({u:me,t,ago:"now",l:0,k});sCom(k,p.id,t);upd(id);comments(id)}}
+const CMEM=["❤️","🙌","🔥","👏","😢","😍","😮","😂"];
+const cmSpk=m=>`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${m?'<path d="M17 9.5l5 5M22 9.5l-5 5"/>':'<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'}</svg>`;
+function cmRows(p,id){return p.cm.map((c,i)=>`<div class="ccm"><div class="av">${c.u===me?myAv():person}</div><div class="cb"><div class="cu"><b>${esc(c.u)}</b><span>${esc(c.ago)}</span></div><div class="ctx">${esc(c.t)}</div><button type="button" class="crp" data-rp="${esc(c.u)}">Reply</button></div><button type="button" class="lk ${c.liked?"on":""}" data-cl="${id}:${i}" aria-label="Like">${heart}<span>${c.l||""}</span></button></div>`).join("")||'<p class="empty" style="margin-top:34px">No comments yet. Start the conversation.</p>'}
+function cmEnd(){if(!ov.dataset.cm)return;delete ov.dataset.cm;delete ov.dataset.cmid;const c=ov.querySelector(".cmcard video");if(c){try{c.pause();c.removeAttribute("src");c.load()}catch(_){}}
+ document.querySelectorAll("video.pv").forEach(x=>{try{vIO.unobserve(x);vIO.observe(x)}catch(_){}})}
+function comments(id,keep){const p=P(id);
+ if(ov.dataset.cmid===String(id)&&$("#cmlist")){$("#cmlist").innerHTML=cmRows(p,id);return}
+ const media=p.v?`<video src="${vsrc(p.v)}" loop playsinline preload="auto"></video><button type="button" class="cmmute" data-cmmute aria-label="Sound">${cmSpk(VM)}</button>`:`<div class="cmtx" style="background:${grads[p.g%grads.length]}"><span>${esc(p.cap)}</span></div>`;
+ openSheet(`<div class="cmprev"><div class="cmcard">${media}</div></div><div class="sheet cmsheet"><div class="grab"></div><div class="clist" id="cmlist">${cmRows(p,id)}</div><div class="cmem">${CMEM.map(e=>`<button type="button" data-em="${e}">${e}</button>`).join("")}</div><form id="cf"><div class="av s">${myAv()}</div><div class="cmpill"><input id="ci" placeholder="Join the conversation…" autocomplete="off" enterkeyhint="send"><button class="send" aria-label="Send">↑</button></div></form></div>`);
+ ov.dataset.cmid=String(id);
+ const cv=ov.querySelector(".cmcard video");
+ document.querySelectorAll("video.pv").forEach(x=>{const po=x.closest(".post");if(cv&&po&&po.dataset.id===String(id)){try{cv.currentTime=x.currentTime}catch(_){}}try{x.muted=true;x.pause()}catch(_){}});
+ if(cv){cv.muted=VM;const r=cv.play();if(r)r.catch(()=>{cv.muted=true;const b=ov.querySelector(".cmmute");if(b)b.innerHTML=cmSpk(true);cv.play().catch(()=>{})})}
+ const ci=$("#ci"),cf=$("#cf");ci.oninput=()=>cf.classList.toggle("has",!!ci.value.trim());
+ cf.onsubmit=e=>{e.preventDefault();const t=ci.value.trim();if(!t)return;const k=p.id+"_"+Date.now()+"_"+Math.floor(Math.random()*1e4);p.cm.push({u:me,t,ago:"now",l:0,k});sCom(k,p.id,t);upd(id);ci.value="";cf.classList.remove("has");const l=$("#cmlist");l.innerHTML=cmRows(p,id);l.scrollTop=l.scrollHeight}}
 function repost(id){const p=P(id),r=p.reposted;openSheet(`<div class="sheet"><div class="grab"></div><div class="rp"><b>${r?"Remove repost?":"Repost to your followers"}</b><div class="rpc" style="background:${grads[p.g%grads.length]}"><small>@${esc(p.user)}</small><span>${esc(p.cap)}</span></div>${r?"":'<input id="rc" maxlength="60" placeholder="Add a comment… (optional)" style="margin:0 0 10px">'}<p>${r?"It will disappear from your Reposts and your followers’ feeds.":"They’ll see it in their feed with your name on it."}</p><button class="btn" data-a="dorep">${r?"Remove repost":"↻ Repost"}</button><button class="btn g" data-a="close">Cancel</button></div></div>`);ov.dataset.id=id}
 function share(id){sel=new Set();openSheet(`<div class="sheet"><div class="grab"></div><input id="ss" placeholder="Search" style="margin:0;padding:9px 14px;border-radius:12px;background:#262626;border:0;font-size:16px"><div class="cts" id="cts"></div><div id="sendbar"></div><div class="shr"><button data-a="rep" class="${P(id).reposted?"ron":""}"><span class="c">↻</span>${P(id).reposted?"Reposted":"Repost"}</button><button data-a="story"><span class="c">＋</span>Add to story</button><button data-a="copy"><span class="c">🔗</span>Copy link</button><button data-a="native"><span class="c">↗</span>More</button></div></div>`);ov.dataset.id=id;ctsRender();
  $("#ss").oninput=ctsRender}
@@ -1755,6 +1796,10 @@ function vDeco(){const has=new Map(vGroups().map(g=>[g.user,g]));
  else if(view==="creator")mark(document.querySelector(".pane .phead .av"),cur)}
 let vdt=0;new MutationObserver(()=>{clearTimeout(vdt);vdt=setTimeout(vDeco,30)}).observe(main,{childList:true,subtree:true});
 document.addEventListener("click",e=>{const t=e.target.closest(".vr[data-vbo]");if(!t)return;e.stopPropagation();e.preventDefault();vOpen(t.dataset.vbo)},true);
+ov.addEventListener("click",e=>{const r=e.target.closest("[data-rp]"),m=e.target.closest("[data-em]"),s=e.target.closest("[data-cmmute]"),ci=$("#ci");
+ if(r&&ci){ci.value="@"+r.dataset.rp+" ";ci.focus();ci.oninput&&ci.oninput()}
+ else if(m&&ci){ci.value+=m.dataset.em;ci.focus();ci.oninput&&ci.oninput()}
+ else if(s){const v=ov.querySelector(".cmcard video");if(v){v.muted=!v.muted;s.innerHTML=cmSpk(v.muted);if(!v.muted&&v.paused)v.play().catch(()=>{})}}});
 vRestore();
 
 applyTheme();restoreVids();setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>{s.remove();(async()=>{let ok=!!(me&&myUni&&localStorage.getItem("cu_onb"));if(db){try{const{data:ss}=await db.auth.getSession();if(!ss.session)ok=false;else if(!ok)ok=await loadProf(ss.session.user.id)}catch(_){}}if(!ok)welcome();else if(!$("#nav").children.length){go("home");try{const q=new URLSearchParams(location.search).get("u");if(q&&q!==me){cur=q;go("creator")}}catch(_){}}})()},500)},1300);
