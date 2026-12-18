@@ -748,6 +748,39 @@ span.ibtn{background:none}
 .kgal:active{transform:scale(.88)}
 .kgal::after{content:"✨";position:absolute;top:-9px;right:-9px;font-size:16px;line-height:1}
 .kgal svg{width:24px;height:24px}
+/* Camp US step-by-step sign up */
+#welcome{display:block!important;padding:0!important;overflow:hidden}
+#welcome .ob{height:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 22px calc(env(safe-area-inset-bottom,0px) + 16px);box-sizing:border-box}
+#welcome .ob-top{height:52px;flex:none}
+#welcome .ob-back{width:44px;height:44px;border-radius:50%;border:0;background:#1f1f1f;color:#fff;display:grid;place-items:center;cursor:pointer;font-size:18px}
+#welcome .ob-mid{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+#welcome .ob-mid>.in{margin:auto 0;width:100%;text-align:center;padding:8px 0}
+#welcome .ob-h{font-size:28px;font-weight:700;margin:0 0 22px;color:#fff}
+#welcome .ob-p{color:#9a9a9a;font-size:19px;margin:8px 0 0}
+#welcome input.ob-in,#welcome select.ob-sel{width:100%;box-sizing:border-box;padding:17px 22px;border-radius:28px;border:2px solid transparent;background:#1f1f1f;color:#fff;font-size:18px!important;outline:0;display:block;font-family:inherit}
+#welcome select.ob-sel{appearance:none;-webkit-appearance:none;text-align:center}
+#welcome input.ob-in:focus,#welcome select.ob-sel:focus{border-color:var(--accent)}
+#welcome input.ob-in.c{text-align:center}
+#welcome .ob-wrap{position:relative}
+#welcome .ob-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#888;padding:10px;display:grid;place-items:center}
+#welcome .obb{width:100%;height:60px;border:0;border-radius:30px;background:var(--g,var(--accent));color:#fff;font-size:19px!important;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 28px rgba(255,122,168,.28);cursor:pointer}
+#welcome .obb:disabled{background:#1f1f1f;color:#555;box-shadow:none}
+#welcome .obb:active:not(:disabled){transform:scale(.98)}
+#welcome .ob-lnk{background:none;border:0;color:#ddd;font-size:17px;font-weight:600;padding:14px;width:100%;cursor:pointer}
+#welcome .ob-lnk.sm{color:#888;font-size:14px;font-weight:500;padding:10px}
+#welcome .ob-lg{color:#666;font-size:14px;text-align:center;line-height:1.6;margin:0 0 14px}
+#welcome .ob-lg a{color:#bbb;font-weight:600;cursor:pointer}
+#welcome .ob-hint{color:#888;font-size:15px;margin:14px 0 0}#welcome .ob-hint b{color:var(--accent);font-weight:600}
+#welcome .ob-st{min-height:26px;margin-top:16px;font-size:16px;color:#888;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+#welcome .ob-st.ok{color:var(--accent)}#welcome .ob-st.bad{color:#f87171}
+#welcome .we{text-align:center;margin:10px 0 0}
+#welcome .obs{display:inline-block;width:26px;height:26px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:obsp .7s linear infinite}
+@keyframes obsp{to{transform:rotate(360deg)}}
+#welcome .ob .wl{font-size:44px!important;font-weight:900;letter-spacing:1px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#welcome .ob-lgv{position:absolute;inset:0;background:#000;z-index:5;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 22px 20px;box-sizing:border-box}
+#welcome .ob-lgh{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:12px}
+#welcome .ob-lgb{overflow:auto;font-size:14px;line-height:1.6;color:#ccc}
+html.light #welcome .obb{filter:invert(1) hue-rotate(180deg)}
 </style>
 </head>
 <body>
@@ -1290,49 +1323,91 @@ function sRun(q,live){q=q.trim().replace(/^@/,"");if(!q)return sHome();rSrch(q);
 function hint(){if($("#swipe"))return;const h=document.createElement("div");h.id="swipe";h.innerHTML="<div><i>☝️</i>Swipe up for more videos</div>";document.body.appendChild(h);const x=()=>h.remove();["touchstart","pointerdown","wheel"].forEach(t=>addEventListener(t,x,{once:true,capture:true,passive:true}));setTimeout(x,3500)}
 function bdPick(bd){const[y,m,d]=bd?bd.split("-"):["","",""],Y=new Date().getFullYear(),M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],o=(v,t,sel)=>`<option value="${v}" ${sel?"selected":""}>${t}</option>`;let ds=o("","Day",!d),ms=o("","Month",!m),ys=o("","Year",!y);for(let i=1;i<=31;i++){const v=String(i).padStart(2,"0");ds+=o(v,i,v===d)}M.forEach((n,i)=>{const v=String(i+1).padStart(2,"0");ms+=o(v,n,v===m)});for(let i=Y;i>=Y-100;i--)ys+=o(i,i,String(i)===y);return`<div class="bdsel"><select id="wbd" aria-label="Day">${ds}</select><select id="wbm" aria-label="Month">${ms}</select><select id="wby" aria-label="Year">${ys}</select></div><input type="hidden" id="wb" value="${bd||""}">`}
 async function loadProf(id){if(!db)return false;try{const{data:p}=await db.from("profiles").select("username,university,display_name").eq("id",id).maybeSingle();if(!p)return false;me=p.username;myUni=p.university||"Independent";DN=p.display_name||"";try{localStorage.setItem("cu_dn",DN);localStorage.setItem("cu_me",me);localStorage.setItem("cu_uni",myUni);localStorage.setItem("cu_onb","1")}catch(_){}posts.forEach(x=>{if(!x.uni)x.uni=myUni});save();return true}catch(_){return false}}
-function welcome(){const w=document.createElement("div");w.id="welcome";document.body.appendChild(w);let u=myUni,step=0,bd="",NS=false;const it=new Set(INT);
- const box=h=>{w.innerHTML=`<div class="wc">${h}</div>`;w.firstChild.animate([{opacity:0,transform:"translateX(28px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"})};
- const dots=()=>`<div class="dots">${[1,2,3].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
- const S=[
- ()=>box(`<div style="display:flex;justify-content:center;margin-bottom:14px">${LOGO("wm",84)}</div><div class="wl">CAMP US</div><p>Your campus, on video.</p><input id="wem" type="email" placeholder="Email" autocomplete="email" style="margin-bottom:8px"><input id="wpw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><p id="wae" class="we" style="margin:4px 0;min-height:0"></p><button class="btn" data-n="su" style="margin-top:10px">Create account</button><button class="btn g" data-n="li" style="margin-top:8px">Log in</button><button data-n="fp" style="background:none;border:0;color:#aaa;font-size:14px;margin-top:14px;text-decoration:underline">Forgot password?</button><br><button data-n="ns" style="background:none;border:0;color:#aaa;font-size:14px;margin-top:10px;text-decoration:underline">Not a student? Join here</button>`),
- ()=>box(`${dots()}<h3>When’s your birthday?</h3><p>Your birthday won’t be shown publicly.</p>${bdPick(bd)}<p id="we" class="we"></p><button class="btn" data-n="bd">Next</button>`),
- ()=>box(`${dots()}<h3>Create your profile</h3><input id="wn" placeholder="Choose a username" maxlength="20" autocomplete="off" value="${esc(me)}"><small style="margin:2px 0 12px;text-align:left">Username: 3 to 20 characters. Letters, numbers and _ only, no spaces. It’s unique and shows as @username.</small><input id="wdn" placeholder="Display name (optional)" maxlength="30" autocomplete="off" value="${esc(DN)}"><small style="margin:2px 0 12px;text-align:left">Display name: up to 30 characters. Spaces and emojis are fine, and it doesn’t have to be unique.</small><div class="uq">📍 Your country</div><select id="wc" style="width:100%;padding:12px;border-radius:12px;background:#262626;color:#fff;border:0;font-size:16px;margin-bottom:8px">${Object.keys(CN).map(k=>`<option value="${k}" ${k===CC?"selected":""}>${CN[k][0]} ${CN[k][1]}</option>`).join("")}</select>${NS?`<div class="uq" style="line-height:1.4">🌍 You’ll join as an independent creator. Students can still find and follow you, and your videos show on the Foreign tab.</div>`:`<div class="uq">Your university</div><div class="chips" id="wul" style="justify-content:center">${uniChips(CC,u)}</div><input id="wo" placeholder="Not listed? Type yours" maxlength="40" autocomplete="off" style="margin-top:8px" value="${UL[CC]&&UL[CC].includes(u)?"":esc(u)}">`}<button class="btn" data-n="pr" style="margin-top:8px">Next</button>`),
- ()=>box(`${dots()}<h3>Choose your interests</h3><p>Pick 3 or more to personalise your feed.</p><div class="chips" style="justify-content:center">${cats.map(c=>`<button class="chip ${it.has(c)?"on":""}" data-in="${c}">${c}</button>`).join("")}</div><button class="btn" id="wgo" data-n="fin" style="margin-top:8px" ${it.size<3?"disabled":""}>${it.size<3?"Pick "+(3-it.size)+" more":"Start watching"}</button>`)];
- let pend="";
- const codeScreen=()=>box(`<h3>Enter your code</h3><p>We sent a code to<br>${esc(pend)}</p><input id="wcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code" style="text-align:center;letter-spacing:4px;font-size:20px"><p id="wae" class="we" style="margin:6px 0 10px"></p><button class="btn" data-n="vc">Verify</button><button class="btn g" data-n="rc" style="margin-top:8px">Send a new code</button><button class="btn g" data-n="bk" style="margin-top:8px">Back</button>`);
- const vflow=async k=>{const er=$("#wae");if(k==="bk"){step=0;S[0]();return}
-  if(k==="rc"){er.textContent="";const{error}=await db.auth.resend({type:"signup",email:pend});er.textContent=error?error.message:"New code sent";return}
-  const t=$("#wcode").value.replace(/\D/g,"");if(t.length<6){er.textContent="Enter the code from your email";return}
-  const bs=[...w.querySelectorAll("button")];bs.forEach(x=>x.disabled=true);
-  const{data,error}=await db.auth.verifyOtp({email:pend,token:t,type:"signup"});
-  bs.forEach(x=>x.disabled=false);
-  if(error||!data.session){er.textContent=(error&&error.message)||"That code didn’t work. Try again.";return}
-  if(await loadProf(data.user.id)){w.remove();go("home");return}
-  step=1;S[1]()};
- const auth=async k=>{const er=$("#wae"),em=$("#wem").value.trim(),pw=$("#wpw").value;er.textContent="";if(!em||pw.length<6){er.textContent="Enter your email and a password with 6+ characters";return}
-  if(!db){er.textContent="Can’t reach the server. Check your connection.";return}
-  const bs=[...w.querySelectorAll("button")];bs.forEach(x=>x.disabled=true);
-  try{
-   if(k==="li"){const{data,error}=await db.auth.signInWithPassword({email:em,password:pw});if(error)throw error;
-    if(await loadProf(data.user.id)){w.remove();go("home");return}
-    step=1;S[1]();return}
-   NS=k==="ns";
-   const{data,error}=await db.auth.signUp({email:em,password:pw});if(error)throw error;
-   if(!data.session){pend=em;codeScreen();return}
-   step=1;S[1]()
-  }catch(e){if(/not confirmed/i.test(e.message||"")){pend=em;try{await db.auth.resend({type:"signup",email:em})}catch(_){}codeScreen();return}er.textContent=e.message||"Something went wrong. Try again."}
-  finally{bs.forEach(x=>x.disabled=false)}};
- const forgot=async()=>{const er=$("#wae"),em=$("#wem").value.trim();er.textContent="";if(!em){er.textContent="Type your email above, then tap Forgot password";return}if(!db){er.textContent="Can’t reach the server. Check your connection.";return}const bs=[...w.querySelectorAll("button")];bs.forEach(x=>x.disabled=true);try{const{error}=await db.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(error)er.textContent=error.message||"Couldn’t send the email. Try again.";else toast("If that email has an account, a reset link is on its way",7000)}catch(e){er.textContent="Couldn’t send the email. Try again."}finally{bs.forEach(x=>x.disabled=false)}};
- w.onchange=e=>{if(e.target.closest(".bdsel")){const d=$("#wbd").value,m=$("#wbm").value,y=$("#wby").value,er=$("#we");er.textContent="";let v="";if(d&&m&&y){const t=new Date(+y,+m-1,+d);if(t.getMonth()===+m-1&&t<=new Date())v=`${y}-${m}-${d}`;else er.textContent="That date doesn’t exist"}$("#wb").value=v;return}if(e.target.id==="wc"){CC=e.target.value;try{localStorage.setItem("cu_cc",CC)}catch(_){}const ul=$("#wul");if(ul)ul.innerHTML=uniChips(CC,u)}};w.oninput=e=>{if(e.target.id==="wo"){u=e.target.value.trim();w.querySelectorAll("[data-un]").forEach(x=>x.classList.remove("on"))}};
- w.onclick=async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+function welcome(){const w=document.createElement("div");w.id="welcome";document.body.appendChild(w);
+ let u=myUni,bd="",NS=false,authed=false,em="",pw="",fn="",ln="",pend="",uname=me||"",cur="land",lock=false,UT=0,USEQ=0;const it=new Set(INT);
+ if(DN){const p=DN.split(" ");fn=p.shift()||"";ln=p.join(" ")}
+ const SV=(d,x)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" ${x||""}>${d}</svg>`;
+ const BACK=SV('<path d="M15 5l-7 7 7 7"/>'),ARW=SV('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+ EYE=SV('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+ EYEX=SV('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>'),
+ CHECK='<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const okEm=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+ const legal=`<p class="ob-lg">By tapping Continue, you are agreeing to our <a data-lg="terms">Terms of Service</a> and <a data-lg="privacy">Privacy Policy</a></p>`;
+ const pb=(k,t,dis)=>`<button class="obb" id="obn" data-n="${k}" ${dis?"disabled":""}><span class="t">${t}</span>${ARW}</button>`;
+ const BK={si:"land",em:"land",nm:"em",bd:"nm",pw:"bd",cd:"pw",sc:"un",ints:"sc"};
+ const R=(back,mid,bot,foc)=>{w.innerHTML=`<div class="ob"><div class="ob-top">${back?`<button class="ob-back" data-n="back" aria-label="Back">${BACK}</button>`:""}</div><div class="ob-mid"><div class="in">${mid}</div></div><div class="ob-bot">${bot||""}</div></div>`;
+  w.querySelector(".in").animate([{opacity:0,transform:"translateX(28px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"});
+  if(foc)setTimeout(()=>{const f=$(foc);if(f)f.focus()},300)};
+ const busy=on=>{lock=on;const b=$("#obn");if(!b)return;if(on){b.dataset.h=b.innerHTML;b.innerHTML='<i class="obs"></i>';b.disabled=true}else{if(b.dataset.h)b.innerHTML=b.dataset.h;b.disabled=false}};
+ const en=ok=>{const b=$("#obn");if(b)b.disabled=!ok};
+ const bdVal=()=>{const d=$("#wbd").value,m=$("#wbm").value,y=$("#wby").value,er=$("#we");er.textContent="";let v="";if(d&&m&&y){const t=new Date(+y,+m-1,+d);if(t.getMonth()===+m-1&&t<=new Date())v=`${y}-${m}-${d}`;else er.textContent="That date doesn’t exist"}$("#wb").value=v;bd=v;en(!!v)};
+ const ust=(c,h)=>{const s=$("#ust");if(s){s.className="ob-st "+c;s.innerHTML=h}};
+ const chk=()=>{clearTimeout(UT);en(false);const n=uname;if(!n){ust("","This helps your friends find you on Camp US!");return}if(n.length<3){ust("","At least 3 letters, numbers or _");return}ust("",'<i class="obs" style="width:18px;height:18px;border-width:2px"></i> Checking…');const sq=++USEQ;
+  UT=setTimeout(async()=>{let ok=true;if(db){try{const{data:ex}=await db.from("profiles").select("id").eq("username",n).maybeSingle();const{data:ss}=await db.auth.getSession();if(ex&&(!ss.session||ex.id!==ss.session.user.id))ok=false}catch(_){}}
+   if(sq!==USEQ||cur!=="un")return;if(ok){ust("ok",CHECK+" Available!");en(true)}else ust("bad","That username is taken")},350)};
+ const S={
+  land:()=>R(false,`<div style="display:flex;justify-content:center;margin-bottom:22px">${LOGO("wm",96)}</div><div class="wl">CAMP US</div><p class="ob-p">Your campus, on video.</p>`,`<button class="obb" data-n="su">Create an account</button><button class="ob-lnk" data-n="si">Sign in</button><button class="ob-lnk sm" data-n="ns">Not a student? Join here</button>`),
+  si:()=>R(true,`<h3 class="ob-h">Welcome back</h3><input class="ob-in" id="wem" type="email" inputmode="email" placeholder="Email address" autocomplete="email" value="${esc(em)}"><input class="ob-in" id="wpw" type="password" placeholder="Password" autocomplete="current-password" style="margin-top:10px"><p id="wae" class="we"></p><button class="ob-lnk sm" data-n="fp">Forgot password?</button>`,pb("li","Log in"),"#wem"),
+  em:()=>R(true,`<h3 class="ob-h">What’s your email?</h3><input class="ob-in" id="wem" type="email" inputmode="email" placeholder="Email address" autocomplete="email" value="${esc(em)}"><p id="wae" class="we"></p>`,legal+pb("em1","Continue",!okEm(em)),"#wem"),
+  nm:()=>R(true,`<h3 class="ob-h">What’s your name?</h3><input class="ob-in" id="wfn" placeholder="First name" maxlength="30" autocomplete="given-name" value="${esc(fn)}"><input class="ob-in" id="wln" placeholder="Last name (optional)" maxlength="30" autocomplete="family-name" style="margin-top:10px" value="${esc(ln)}">`,pb("nm1","Continue",!fn.trim()),"#wfn"),
+  bd:()=>R(!authed,`<h3 class="ob-h">When’s your birthday?</h3><p class="ob-p" style="font-size:16px;margin:-8px 0 14px">Your birthday won’t be shown publicly.</p>${bdPick(bd)}<p id="we" class="we"></p>`,pb("bd1","Continue",!bd)),
+  pw:()=>R(true,`<h3 class="ob-h">Choose a password</h3><div class="ob-wrap"><input class="ob-in" id="wpw" type="password" placeholder="Password" autocomplete="new-password" value="${esc(pw)}" style="padding-right:56px"><button class="ob-eye" data-n="eye" aria-label="Show password">${EYE}</button></div><p class="ob-hint">Your password must be at least <b>8 characters</b></p><p id="wae" class="we"></p>`,pb("pw1","Continue",pw.length<8),"#wpw"),
+  cd:()=>R(true,`<h3 class="ob-h">Enter your code</h3><p class="ob-p" style="font-size:16px;margin:-8px 0 16px">We sent a code to<br>${esc(pend)}</p><input class="ob-in c" id="wcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code" style="letter-spacing:4px"><p id="wae" class="we"></p><button class="ob-lnk sm" data-n="rc">Send a new code</button><button class="ob-lnk sm" data-n="si">Already have an account? Log in</button>`,pb("vc","Verify",true),"#wcode"),
+  un:()=>{R(false,`<h3 class="ob-h">Add a username</h3><input class="ob-in c" id="wun" placeholder="username" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(uname)}"><div id="ust" class="ob-st"></div>`,pb("un1","Continue",true),"#wun");chk()},
+  sc:()=>R(true,`<h3 class="ob-h">${NS?"Where are you joining from?":"Where do you study?"}</h3><div class="uq">📍 Your country</div><select id="wc" class="ob-sel">${Object.keys(CN).map(k=>`<option value="${k}" ${k===CC?"selected":""}>${CN[k][0]} ${CN[k][1]}</option>`).join("")}</select>${NS?`<div class="uq" style="line-height:1.4;margin-top:14px">🌍 You’ll join as an independent creator. Students can still find and follow you, and your videos show on the Foreign tab.</div>`:`<div class="uq" style="margin-top:14px">Your university</div><div class="chips" id="wul" style="justify-content:center">${uniChips(CC,u)}</div><input class="ob-in" id="wo" placeholder="Not listed? Type yours" maxlength="40" autocomplete="off" style="margin-top:10px" value="${UL[CC]&&UL[CC].includes(u)?"":esc(u)}">`}`,pb("sc1","Continue")),
+  ints:()=>R(true,`<h3 class="ob-h">Choose your interests</h3><p class="ob-p" style="font-size:16px;margin:-8px 0 14px">Pick 3 or more to personalise your feed.</p><div class="chips" style="justify-content:center">${cats.map(c=>`<button class="chip ${it.has(c)?"on":""}" data-in="${c}">${c}</button>`).join("")}</div>`,pb("fin",it.size<3?"Pick "+(3-it.size)+" more":"Start watching",it.size<3))
+ };
+ const show=k=>{cur=k;S[k]()};
+ const toApp=()=>{w.remove();go("home")};
+ const afterAuth=async id=>{authed=true;if(await loadProf(id)){toApp();return true}busy(false);show(bd?"un":"bd");return false};
+ const lgv=k=>{const l=LEGAL[k];if(!l)return;const v=document.createElement("div");v.className="ob-lgv";v.innerHTML=`<div class="ob-lgh"><b>${l[0]}</b><button class="ob-back" aria-label="Close">✕</button></div><div class="ob-lgb">${l[1]}</div>`;v.querySelector("button").onclick=()=>v.remove();w.appendChild(v)};
+ const noNet=er=>{er.textContent="Can’t reach the server. Check your connection.";return true};
+ const doLogin=async()=>{const er=$("#wae"),e1=$("#wem").value.trim(),p1=$("#wpw").value;em=e1;er.textContent="";if(!okEm(e1)||!p1){er.textContent="Enter your email and password";return}if(!db){noNet(er);return}busy(true);
+  try{const{data,error}=await db.auth.signInWithPassword({email:e1,password:p1});if(error)throw error;await afterAuth(data.user.id)}
+  catch(e){busy(false);if(/not confirmed/i.test(e.message||"")){pend=e1;try{await db.auth.resend({type:"signup",email:e1})}catch(_){}show("cd");return}er.textContent=/invalid login/i.test(e.message||"")?"Wrong email or password":(e.message||"Something went wrong. Try again.")}};
+ const doSignup=async()=>{const er=$("#wae");er.textContent="";if(pw.length<8)return;if(!db){noNet(er);return}busy(true);
+  try{const{data,error}=await db.auth.signUp({email:em,password:pw});if(error)throw error;if(!data.session){pend=em;busy(false);show("cd");return}authed=true;busy(false);show("un")}
+  catch(e){busy(false);if(/not confirmed/i.test(e.message||"")){pend=em;try{await db.auth.resend({type:"signup",email:em})}catch(_){}show("cd");return}er.textContent=e.message||"Something went wrong. Try again."}};
+ const doVerify=async()=>{const er=$("#wae"),t=$("#wcode").value.replace(/\D/g,"");if(t.length<6){er.textContent="Enter the code from your email";return}if(!db){noNet(er);return}busy(true);
+  try{const{data,error}=await db.auth.verifyOtp({email:pend,token:t,type:"signup"});if(error||!data.session){busy(false);er.textContent=(error&&error.message)||"That code didn’t work. Try again.";return}await afterAuth(data.user.id)}
+  catch(e){busy(false);er.textContent="That code didn’t work. Try again."}};
+ const forgot=async()=>{const er=$("#wae"),e1=$("#wem").value.trim();er.textContent="";if(!okEm(e1)){er.textContent="Type your email above, then tap Forgot password";return}if(!db){noNet(er);return}lock=true;try{const{error}=await db.auth.resetPasswordForEmail(e1,{redirectTo:location.origin+location.pathname});if(error)er.textContent=error.message||"Couldn’t send the email. Try again.";else toast("If that email has an account, a reset link is on its way",7000)}catch(e){er.textContent="Couldn’t send the email. Try again."}finally{lock=false}};
+ w.oninput=e=>{const t=e.target,id=t.id;
+  if(id==="wem"&&cur==="em"){em=t.value.trim();en(okEm(em))}
+  else if(id==="wfn"){fn=t.value;en(!!fn.trim())}
+  else if(id==="wln"){ln=t.value}
+  else if(id==="wpw"&&cur==="pw"){pw=t.value;en(pw.length>=8)}
+  else if(id==="wcode"){en(t.value.replace(/\D/g,"").length>=6)}
+  else if(id==="wun"){const c=t.value.replace(/[^\w]/g,"").slice(0,20);if(c!==t.value)t.value=c;uname=c;chk()}
+  else if(id==="wo"){u=t.value.trim();w.querySelectorAll("[data-un]").forEach(x=>x.classList.remove("on"))}};
+ w.onchange=e=>{if(e.target.closest(".bdsel")){bdVal();return}if(e.target.id==="wc"){CC=e.target.value;try{localStorage.setItem("cu_cc",CC)}catch(_){}const ul=$("#wul");if(ul)ul.innerHTML=uniChips(CC,u)}};
+ w.onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){const b=$("#obn");if(b&&!b.disabled){e.preventDefault();b.click()}}};
+ w.onclick=async e=>{const lg=e.target.closest("[data-lg]");if(lg){lgv(lg.dataset.lg);return}const b=e.target.closest("button");if(!b||lock)return;const d=b.dataset;
   if(d.un){u=d.un;const o=$("#wo");if(o)o.value="";w.querySelectorAll("[data-un]").forEach(x=>x.classList.toggle("on",x===b));return}
-  if(d.in){it.has(d.in)?it.delete(d.in):it.add(d.in);b.classList.toggle("on");const g=$("#wgo");g.disabled=it.size<3;g.textContent=it.size<3?"Pick "+(3-it.size)+" more":"Start watching";return}
-  if(d.n==="fp"){forgot();return}if(d.n==="su"||d.n==="ns"||d.n==="li"){auth(d.n);return}if(d.n==="vc"||d.n==="rc"||d.n==="bk"){vflow(d.n);return}if(d.n===undefined)return;const k=d.n;
-  if(k==="bd"){bd=$("#wb").value;if(!bd){if(!$("#we").textContent)$("#we").textContent="Pick your full birthday";return}if((Date.now()-new Date(bd))/31557600000<13){$("#we").textContent="Camp US isn’t available for you yet.";return}}
-  if(k==="pr"){const raw=$("#wn").value.trim(),n=raw.replace(/[^\w]/g,"").slice(0,20);if(raw!==n){toast("Username: letters, numbers and _ only, up to 20");return $("#wn").focus()}if(n.length<3){toast("Username needs 3 to 20 letters, numbers or _");return $("#wn").focus()}if(NS)u="Independent";if(!u)return toast("Pick your university");if(db){try{const{data:ex}=await db.from("profiles").select("id").eq("username",n).maybeSingle();const{data:ss}=await db.auth.getSession();if(ex&&(!ss.session||ex.id!==ss.session.user.id))return toast("That username is taken")}catch(_){}}me=n;DN=($("#wdn")||{value:""}).value.trim().slice(0,30)}
-  if(k==="fin"){if(db){const{data:ss}=await db.auth.getSession();if(ss.session){const{error:pe}=await db.from("profiles").upsert({id:ss.session.user.id,username:me,display_name:DN||null,is_student:!NS,university:u});if(pe){if(pe.code==="23505"){toast("That username is taken");step=2;S[2]();return}return toast("Couldn’t save: "+(pe.message||"unknown error"))}}}myUni=u;INT=[...it];try{localStorage.setItem("cu_dn",DN);localStorage.setItem("cu_me",me);localStorage.setItem("cu_uni",u);localStorage.setItem("cu_int",JSON.stringify(INT));localStorage.setItem("cu_onb","1")}catch(_){}posts.forEach(p=>{if(!p.uni)p.uni=u});save();w.remove();go("home");hint();return}
-  step++;S[step]()};
- S[0]()}
+  if(d.in){it.has(d.in)?it.delete(d.in):it.add(d.in);b.classList.toggle("on");const g=$("#obn");g.disabled=it.size<3;g.querySelector(".t").textContent=it.size<3?"Pick "+(3-it.size)+" more":"Start watching";return}
+  const k=d.n;if(!k)return;
+  if(k==="back"){const t=BK[cur];if(t)show(t);return}
+  if(k==="su"){NS=false;show("em");return}
+  if(k==="ns"){NS=true;show("em");return}
+  if(k==="si"){show("si");return}
+  if(k==="fp"){forgot();return}
+  if(k==="li"){doLogin();return}
+  if(k==="eye"){const i=$("#wpw"),s=i.type==="password";i.type=s?"text":"password";b.innerHTML=s?EYEX:EYE;return}
+  if(k==="em1"){if(okEm(em))show("nm");return}
+  if(k==="nm1"){fn=fn.trim();ln=ln.trim();if(!fn)return;DN=(fn+" "+ln).trim().slice(0,30);show("bd");return}
+  if(k==="bd1"){if(!bd){return}if((Date.now()-new Date(bd))/31557600000<13){$("#we").textContent="Camp US isn’t available for you yet.";return}show(authed?"un":"pw");return}
+  if(k==="pw1"){doSignup();return}
+  if(k==="vc"){doVerify();return}
+  if(k==="rc"){const er=$("#wae");er.textContent="";if(!db)return;const{error}=await db.auth.resend({type:"signup",email:pend});er.textContent=error?error.message:"New code sent";return}
+  if(k==="un1"){const n=uname;if(!/^\w{3,20}$/.test(n)){return}busy(true);
+   if(db){try{const{data:ex}=await db.from("profiles").select("id").eq("username",n).maybeSingle();const{data:ss}=await db.auth.getSession();if(ex&&(!ss.session||ex.id!==ss.session.user.id)){busy(false);ust("bad","That username is taken");en(false);return}}catch(_){}}
+   me=n;busy(false);show("sc");return}
+  if(k==="sc1"){if(NS)u="Independent";if(!u)return toast("Pick your university");show("ints");return}
+  if(k==="fin"){busy(true);
+   if(db){const{data:ss}=await db.auth.getSession();if(ss.session){const{error:pe}=await db.from("profiles").upsert({id:ss.session.user.id,username:me,display_name:DN||null,is_student:!NS,university:u});if(pe){busy(false);if(pe.code==="23505"){toast("That username is taken");show("un");return}return toast("Couldn’t save: "+(pe.message||"unknown error"))}}}
+   myUni=u;INT=[...it];try{localStorage.setItem("cu_dn",DN);localStorage.setItem("cu_me",me);localStorage.setItem("cu_uni",u);localStorage.setItem("cu_int",JSON.stringify(INT));localStorage.setItem("cu_onb","1")}catch(_){}posts.forEach(p=>{if(!p.uni)p.uni=u});save();w.remove();go("home");hint();return}};
+ show("land")}
+
 /* live + gifts */
 let L=null;
 const FN=["maya","jon","priya","leo","sofia","amir","chen","zoe"],FM=["hiii 👋","so cute 😍","from another uni!","LOL 😂","love this","hello from my dorm","first time here","🔥🔥🔥","shoutout pls?"];
