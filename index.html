@@ -1331,8 +1331,7 @@ function cmEnd(){if(!ov.dataset.cm)return;delete ov.dataset.cm;delete ov.dataset
  document.querySelectorAll("video.pv").forEach(x=>{try{vIO.unobserve(x);vIO.observe(x)}catch(_){}})}
 function comments(id,keep){const p=P(id);
  if(ov.dataset.cmid===String(id)&&$("#cmlist")){$("#cmlist").innerHTML=cmRows(p,id);return}
- const media=p.v?`<video src="${vsrc(p.v)}" loop playsinline preload="auto"></video><button type="button" class="cmmute" data-cmmute aria-label="Sound">${cmSpk(VM)}</button>`:`<div class="cmtx" style="background:${grads[p.g%grads.length]}"><span>${esc(p.cap)}</span></div>`;
- openSheet(`<div class="cmprev"><div class="cmcard">${media}</div></div><div class="sheet cmsheet"><div class="grab"></div><div class="clist" id="cmlist">${cmRows(p,id)}</div><div class="cmem">${CMEM.map(e=>`<button type="button" data-em="${e}">${e}</button>`).join("")}</div><form id="cf"><div class="av s">${myAv()}</div><div class="cmpill"><input id="ci" placeholder="Join the conversation…" autocomplete="off" enterkeyhint="send"><button class="send" aria-label="Send">↑</button></div></form></div>`);
+ openSheet(`<div class="sheet cmsheet"><div class="grab"></div><div class="clist" id="cmlist">${cmRows(p,id)}</div><div class="cmem">${CMEM.map(e=>`<button type="button" data-em="${e}">${e}</button>`).join("")}</div><form id="cf"><div class="av s">${myAv()}</div><div class="cmpill"><input id="ci" placeholder="Join the conversation…" autocomplete="off" enterkeyhint="send"><button class="send" aria-label="Send">↑</button></div></form></div>`);
  ov.dataset.cmid=String(id);
  const cv=ov.querySelector(".cmcard video");
  document.querySelectorAll("video.pv").forEach(x=>{const po=x.closest(".post");if(cv&&po&&po.dataset.id===String(id)){try{cv.currentTime=x.currentTime}catch(_){}}try{x.muted=true;x.pause()}catch(_){}});
