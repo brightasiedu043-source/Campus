@@ -894,6 +894,41 @@ span.vbtn{background:none}
 #vc.has .vpick{display:none}
 #vc:not(.has) #vcimg,#vc:not(.has) #vccap{display:none}
 #vc .vcl{position:relative;text-align:center;color:#d9d4e6;font-size:15px;font-weight:600;padding:12px;cursor:pointer}
+.vdisc{display:inline-block;width:20px;height:20px;border-radius:50%;flex:none;position:relative;background:conic-gradient(#ff7aa8,#a78bfa,#2dd4bf,#ff7aa8);animation:vspin 3s linear infinite}
+.vdisc:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#111}
+.vdisc.off{animation-play-state:paused}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.sndu{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;max-width:100%;margin:2px 0 6px;padding:5px 6px 5px 9px;border-radius:16px;border:0;background:rgba(0,0,0,.38);color:#fff;font-size:12px;font-weight:600;cursor:pointer;text-shadow:none;font-family:inherit}
+.sndu span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sndu b{background:rgba(255,255,255,.2);border-radius:10px;padding:2px 8px;font-size:11.5px}
+.sndu .vdisc{width:16px;height:16px}.sndu .vdisc:after{inset:5px}
+#vv .vsnd{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 86px);z-index:3;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:6px 6px 6px 10px;border-radius:20px;background:rgba(0,0,0,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:600;transition:opacity .15s}
+#vv .vsnd button{background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:0}
+#vv .vsnd .vsn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw;text-align:left}
+#vv .vsnd small{opacity:.75;font-weight:500;white-space:nowrap;font-size:12px}
+#vv .vsnd .vsm{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:14px}
+#vv.held .vsnd{opacity:0}
+#vc .vsel{display:none;align-items:center;justify-content:center;gap:8px;max-width:300px;width:100%;box-sizing:border-box;margin:0 auto;padding:8px 8px 8px 12px;border-radius:22px;background:rgba(255,255,255,.12);font-size:14px;font-weight:600}
+#vc .vsel.on{display:flex}
+#vc .vsel .vsn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vc .vsel button{flex:none;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;font-size:12px;padding:0}
+#vc .vcl.vsb{border:0;background:none;font-family:inherit}
+#vsp{position:fixed;inset:0;z-index:101;background:#101014;color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);overflow:hidden;text-shadow:none}
+#vsp .vsph{display:flex;align-items:center;justify-content:space-between;height:44px;flex:none}
+#vsp .vsph b{font-size:17px;font-weight:800}
+#vsp .vx{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+#vsp .vspb{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;margin:12px 0 6px;border-radius:27px;border:0;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:var(--g);box-shadow:0 8px 24px -8px rgba(255,122,168,.7)}
+#vsp .vspn{color:#8d8a99;font-size:12.5px;text-align:center;margin:2px 8px 12px}
+#vsp .vspt{font-weight:800;font-size:16px;margin:6px 2px 8px}
+#vsp .vspl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#vsp .vspr{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #22222a}
+#vsp .vspr .vdisc{width:34px;height:34px}#vsp .vspr .vdisc:after{inset:11px}
+#vsp .vspi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#vsp .vspi b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vsp .vspi small{color:#9b97ab;font-size:12.5px}
+#vsp .vspp{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:13px;padding:0}
+#vsp .vspu{flex:none;height:36px;padding:0 16px;border-radius:18px;border:0;background:var(--g);color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+#vsp .vspe{color:#9b97ab;text-align:center;font-size:14px;padding:26px 16px;line-height:1.45}
 .kduo{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
 .kduo .kot small{white-space:nowrap}
 .kduo .koi.v{background:rgba(255,122,168,.18);color:#ff8fb5}
@@ -1064,6 +1099,7 @@ function postHTML(p){return `<article class="post${p.v||p.vk?"":" txtp"}" data-i
 <div class="rpl">${rplHTML(p)}</div>
 <div class="who" data-u="${esc(p.user)}" style="cursor:pointer"><div class="avw"><div class="av">${p.user===me?myAv():person}</div><button class="rbadge ${p.reposted?"on":""}" data-a="rep" aria-label="Repost">${svg("repost")}</button></div>@${esc(p.user)}${p.user!==me?`<button class="fbtn ${fol.has(p.user)?"on":""}" data-a="pf" data-pu="${esc(p.user)}" aria-label="Follow">${fol.has(p.user)?"✓":"+"}</button>`:""}${svBtn(p)}</div>
 <div class="cap">${tag(p.cap)}</div><div class="meta">${esc(p.cat)} · ${p.t}${p.uni!==myUni?" · "+esc(p.uni):""}</div>
+${/^https:/.test(String(p.v||""))?`<button type="button" class="sndu" data-a="usnd" aria-label="Use this sound"><i class="vdisc"></i><span>♫ Original sound · @${esc(p.user)}</span><b>Use</b></button>`:""}
 <div class="acts">${actsHTML(p)}</div></article>`}
 function upd(id){save();const a=document.querySelector(`.post[data-id="${id}"] .acts`);if(a)a.innerHTML=actsHTML(P(id));const sb=document.querySelector(`.post[data-id="${id}"] .sv`);if(sb){sb.classList.toggle("on",!!P(id).saved);const n=P(id).svc||0,f=sb.querySelector(".fl");sb.dataset.n=n;sb.setAttribute("aria-label","Save, saved by "+n);if(f){f.style.height=svLv(n)*100+"%";f.className="fl t"+svT(n)}}const r=document.querySelector(`.post[data-id="${id}"] .rpl`);if(r)r.innerHTML=rplHTML(P(id));const rb=document.querySelector(`.post[data-id="${id}"] .rbadge`);if(rb){const was=rb.classList.contains("on"),now=!!P(id).reposted;if(was!==now){rb.classList.toggle("on",now);rb.classList.remove("pop");void rb.offsetWidth;rb.classList.add("pop")}}}
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),ms||(m.length>40?3200:1600))}
@@ -1462,6 +1498,7 @@ if(a==="delacct")return openSheet('<div class="sheet"><div class="grab"></div><d
  if(a==="blkgo"){const u=RPT.user;BLK.add(u);saveBlk();sBlk(u,true);fol.delete(u);sFol(u,false);try{localStorage.setItem("cu_fol",JSON.stringify([...fol]))}catch(_){}posts=posts.filter(p=>p.user!==u);save();closeSheet(true);toast("Blocked @"+u);return go("home")}
  if(a==="like"){const p=P(id);p.liked=!p.liked;p.likes+=p.liked?1:-1;upd(id);sLike(p);const b=art.querySelector('[data-a=like]');b.classList.add("pop");
   if(p.liked)for(let i=0;i<3;i++){const s=document.createElement("span");s.className="spark";s.textContent=LK();s.style.cssText=`left:${b.offsetLeft+8}px;top:${b.offsetTop}px;--dx:${(i-1)*14}px;animation-delay:${i*60}ms`;b.parentElement.appendChild(s);setTimeout(()=>s.remove(),900)}return}
+ if(a==="usnd"){const p=P(id);if(!p||!/^https:/.test(String(p.v||"")))return toast("This sound isn’t shared yet");return vCompose({name:"Original sound · @"+p.user,url:String(p.v),post:String(p.sid||p.id),kind:"video"})}
  if(a==="com")return comments(id);
  if(a==="rep")return repost(id);
  if(a==="share")return share(id);
@@ -1662,7 +1699,7 @@ const VTTL=24*3600*1000,VDUR=5000;
 let VIBES=[],VL=[],VSEEN=new Set(),RX=new Set(),VERR=null,VV=null,VBLOB=null;
 try{VSEEN=new Set(JSON.parse(localStorage.getItem("cu_vseen")||"[]"));RX=new Set(JSON.parse(localStorage.getItem("cu_vrx")||"[]"));VL=JSON.parse(localStorage.getItem("cu_vl")||"[]")}catch(_){}
 const vSaveSeen=()=>{try{localStorage.setItem("cu_vseen",JSON.stringify([...VSEEN].slice(-500)))}catch(_){}};
-const vSaveL=()=>{try{localStorage.setItem("cu_vl",JSON.stringify(VL.map(x=>({id:x.id,user:x.user,uni:x.uni,cap:x.cap,ts:x.ts,vk:x.vk}))))}catch(_){}};
+const vSaveL=()=>{try{localStorage.setItem("cu_vl",JSON.stringify(VL.map(x=>({id:x.id,user:x.user,uni:x.uni,cap:x.cap,ts:x.ts,vk:x.vk,snd:x.snd&&x.snd.kind==="video"?x.snd:null}))))}catch(_){}};
 async function vRestore(){VL=VL.filter(x=>x&&x.vk&&Date.now()-x.ts<VTTL);for(const x of VL){try{const b=await VDB.get(x.vk);if(b)x.url=URL.createObjectURL(b)}catch(_){}}VL=VL.filter(x=>x.url);vSaveL();vDeco()}
 const vAll=()=>{const n=Date.now();return[...VIBES,...VL.map(x=>({...x,mine:true}))].filter(x=>x.url&&n-x.ts<VTTL&&!BLK.has(x.user)).sort((a,b)=>b.ts-a.ts)};
 function vGroups(){const m=new Map();vAll().forEach(x=>{if(!m.has(x.user))m.set(x.user,[]);m.get(x.user).push(x)});
@@ -1670,9 +1707,11 @@ function vGroups(){const m=new Map();vAll().forEach(x=>{if(!m.has(x.user))m.set(
  return g.sort((a,b)=>((a.user===me?-1:0)-(b.user===me?-1:0))||(b.fresh-a.fresh)||(b.last-a.last))}
 async function loadVibes(){if(!db)return;const id=await sUid();if(!id)return;
  try{const since=new Date(Date.now()-VTTL).toISOString();
-  const{data,error}=await db.from("vibes").select("id,user_id,username,university,path,caption,created_at").gte("created_at",since).order("created_at",{ascending:false}).limit(300);
+  const q=c=>db.from("vibes").select(c).gte("created_at",since).order("created_at",{ascending:false}).limit(300);
+  let rr=await q("id,user_id,username,university,path,caption,created_at,sound_name,sound_url,sound_post,sound_path");if(rr.error)rr=await q("id,user_id,username,university,path,caption,created_at");
+  const{data,error}=rr;
   if(error)throw error;
-  VIBES=data.map(x=>({id:"r"+x.id,rid:x.id,user:String(x.username||"").slice(0,30),uni:x.university||"",cap:String(x.caption||"").slice(0,80),ts:Date.parse(x.created_at),path:x.path,url:db.storage.from("vibes").getPublicUrl(x.path).data.publicUrl,mine:x.user_id===id}));VERR=null}
+  VIBES=data.map(x=>({id:"r"+x.id,rid:x.id,user:String(x.username||"").slice(0,30),uni:x.university||"",cap:String(x.caption||"").slice(0,80),ts:Date.parse(x.created_at),path:x.path,url:db.storage.from("vibes").getPublicUrl(x.path).data.publicUrl,mine:x.user_id===id,snd:x.sound_url?{name:x.sound_name||"Original sound",url:x.sound_url,post:x.sound_post||"",kind:x.sound_post?"video":"upload"}:null,sndPath:x.sound_path||null}));VERR=null}
  catch(e){VERR=e}
  if(view==="vibes"&&!VV&&!$("#vc"))vibes(true);else if(view==="inbox"&&!ibPage&&!VV&&!$("#vc"))inbox();vDeco()}
 
@@ -1698,12 +1737,14 @@ function vOpen(user,sid){
  const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
  w.innerHTML=`<div class="vbk"></div><div class="vst"><img class="vimg" alt=""><div class="vcap"></div></div><div class="vprog"></div>
  <div class="vhd"><div class="vav" data-vv="user"></div><div class="vwho" data-vv="user"><b></b><span></span></div><button class="vib" type="button" data-vv="menu" aria-label="More">${ic('<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>')}</button><button class="vib" type="button" data-vv="close" aria-label="Close">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
- <div class="vtouch"></div><div class="vbot"></div><div class="vmenu"><div class="vmb" data-vv="mclose"></div><div class="vms"></div></div>`;
+ <div class="vsnd" style="display:none"></div><div class="vtouch"></div><div class="vbot"></div><div class="vmenu"><div class="vmb" data-vv="mclose"></div><div class="vms"></div></div>`;
  document.body.appendChild(w);
  VV={w,G,gi,ii,el:0,last:0,ready:false,hold:false,typing:false,menu:false,raf:0,cur:null};
  w.onclick=e=>{const t=e.target.closest("[data-vv]");if(!t||!VV)return;const a=t.dataset.vv,it=VV.cur;
   if(a==="close")return vClose();
   if(a==="user"){const u=it.user;vClose(true);if(u===me)return go("profile");cur=u;go.sy=0;return go("creator")}
+  if(a==="smute"){VSM=!VSM;if(VA)VA.muted=VSM;t.textContent=VSM?"🔇":"🔊";return}
+  if(a==="usesnd"){const x=it&&it.snd;if(!x)return;vClose(true);return vCompose({name:x.name,url:x.url,post:x.post||"",kind:x.kind})}
   if(a==="menu")return vMenu();
   if(a==="mclose")return vMenuClose();
   if(a==="report"||a==="del"||a==="blk"||a==="seen")return vMenu(a);
@@ -1740,7 +1781,7 @@ function vShow(){const v=VV;if(!v)return;const w=v.w,g=v.G[v.gi],it=g.items[v.ii
  img.onerror=()=>{if(VV&&VV.cur===it){toast("Couldn’t load this vibe");setTimeout(()=>{if(VV&&VV.cur===it)vNext()},900)}};
  img.src=it.url;bk.style.backgroundImage=`url("${it.url}")`;
  if(img.complete&&img.naturalWidth)img.onload();
- vBot(it,mine);vMenuClose();
+ vBot(it,mine);vSndSet(it);vMenuClose();
  if(!mine){VSEEN.add(it.id);vSaveSeen();vView(it)}else vLoadSeen(it)
  const nx=vPeek();if(nx){const p=new Image();p.src=nx.url}}
 const VVD=new Set();
@@ -1749,12 +1790,18 @@ async function vLoadSeen(it){const v=VV;if(!v)return;v.seen=null;if(!db||!it.rid
  try{const r=await db.from("vibe_views").select("viewer_name,created_at").eq("vibe_id",String(it.rid)).order("created_at",{ascending:false}).limit(200);if(r.error)throw r.error;
   const seen=[],o=new Set();r.data.forEach(x=>{if(x.viewer_name&&x.viewer_name!==me&&!o.has(x.viewer_name)){o.add(x.viewer_name);seen.push(x)}});
   if(!VV||VV.cur!==it)return;VV.seen=seen;const b=VV.w.querySelector(".vseen b");if(b)b.textContent=seen.length}catch(_){}}
+let VA=null,VSM=false;
+function vSndSet(it){const v=VV;if(!v)return;if(!VA){VA=new Audio();VA.preload="auto"}const el=v.w.querySelector(".vsnd");try{VA.pause()}catch(_){}
+ if(!it.snd||!it.snd.url){el.style.display="none";v.hasS=false;return}
+ const n=vAll().filter(x=>x.snd&&x.snd.url===it.snd.url).length;
+ el.style.display="flex";el.innerHTML=`<i class="vdisc"></i><button type="button" class="vsn" data-vv="usesnd">♫ ${esc(it.snd.name)}</button><small>${n} vibe${n===1?"":"s"}</small><button type="button" class="vsm" data-vv="smute" aria-label="Sound">${VSM?"🔇":"🔊"}</button>`;
+ v.hasS=true;VA.src=it.snd.url;VA.muted=VSM;try{VA.currentTime=0}catch(_){}const r=VA.play();if(r)r.catch(()=>{})}
 function vPeek(){const v=VV;if(!v)return null;const g=v.G[v.gi];if(v.ii<g.items.length-1)return g.items[v.ii+1];const n=v.G[v.gi+1];return n?n.items[0]:null}
 function vNext(){const v=VV;if(!v)return;const g=v.G[v.gi];if(v.ii<g.items.length-1){v.ii++;vShow()}else if(v.gi<v.G.length-1){v.gi++;v.ii=0;vShow()}else vClose()}
 function vPrev(){const v=VV;if(!v)return;if(v.ii>0){v.ii--;vShow()}else if(v.gi>0){v.gi--;v.ii=v.G[v.gi].items.length-1;vShow()}else{v.el=0;const b=v.w.querySelector(".vbar i");if(b)b.style.width="0"}}
 function vJump(d){const v=VV;if(!v)return;const k=v.gi+d;if(k<0)return;if(k>=v.G.length)return vClose();v.gi=k;v.ii=0;vShow()}
-function vTick(n){const v=VV;if(!v)return;v.raf=requestAnimationFrame(vTick);const dt=Math.min(100,n-(v.last||n));v.last=n;if(!v.ready||v.hold||v.typing||v.menu)return;v.el+=dt;const p=Math.min(1,v.el/VDUR),b=v.w.querySelectorAll(".vbar i")[v.ii];if(b)b.style.width=p*100+"%";if(p>=1)vNext()}
-function vClose(silent){const v=VV;if(!v)return;cancelAnimationFrame(v.raf);v.w.remove();VV=null;document.querySelectorAll("video.pv").forEach(x=>{try{vIO.unobserve(x);vIO.observe(x)}catch(_){}});vDeco();if(!silent&&view==="vibes")vibes(true)}
+function vTick(n){const v=VV;if(!v)return;v.raf=requestAnimationFrame(vTick);const dt=Math.min(100,n-(v.last||n));v.last=n;if(v.hasS&&VA){const stp=!v.ready||v.hold||v.typing||v.menu;if(stp){if(!VA.paused)VA.pause()}else if(VA.paused&&!VA.ended&&VA.src)VA.play().catch(()=>{})}if(!v.ready||v.hold||v.typing||v.menu)return;v.el+=dt;const p=Math.min(1,v.el/((v.cur&&v.cur.snd)?8000:VDUR)),b=v.w.querySelectorAll(".vbar i")[v.ii];if(b)b.style.width=p*100+"%";if(p>=1)vNext()}
+function vClose(silent){const v=VV;if(!v)return;cancelAnimationFrame(v.raf);try{if(VA)VA.pause()}catch(_){}v.w.remove();VV=null;document.querySelectorAll("video.pv").forEach(x=>{try{vIO.unobserve(x);vIO.observe(x)}catch(_){}});vDeco();if(!silent&&view==="vibes")vibes(true)}
 function vBot(it,mine){const b=VV.w.querySelector(".vbot");
  if(mine){b.innerHTML='<button class="vseen" type="button" data-vv="seen" aria-label="Who saw this">👁 <b>0</b></button><button class="vpill" type="button" data-vv="add">+ Add another vibe</button>';return}
  b.innerHTML=`<input class="vin" placeholder="Send message" enterkeyhint="send" autocomplete="off" maxlength="200"><button class="vba ${RX.has(it.id)?"on":""}" type="button" data-vv="heart" aria-label="Like">${svg("heart")}</button><button class="vba" type="button" data-vv="send" aria-label="Send">${svg("share")}</button>`;
@@ -1775,7 +1822,7 @@ function vMenu(mode){const v=VV;if(!v)return;const m=v.w.querySelector(".vmenu")
  else if(mode==="blk")s.innerHTML=`<div class="grab"></div><div class="vmh">Block @${esc(it.user)}?</div><p>You won’t see their vibes or videos anymore.</p>${row("blkgo","Block","red")}${row("mclose","Cancel")}`;
  else s.innerHTML=`<div class="grab"></div>${mine?row("del","Delete vibe","red"):row("report","Report","red")+row("blk","Block @"+esc(it.user),"red")}${row("mclose","Cancel")}`}
 async function vDel(){const v=VV;if(!v)return;const it=v.cur;vMenuClose();
- try{if(it.rid){if(!db)throw new Error("no connection");const r=await db.from("vibes").delete().eq("id",it.rid).select("id");if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("not allowed");try{await db.storage.from("vibes").remove([it.path])}catch(_){}VIBES=VIBES.filter(x=>x.id!==it.id)}
+ try{if(it.rid){if(!db)throw new Error("no connection");const r=await db.from("vibes").delete().eq("id",it.rid).select("id");if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("not allowed");try{await db.storage.from("vibes").remove([it.path].concat(it.sndPath?[it.sndPath]:[]))}catch(_){}VIBES=VIBES.filter(x=>x.id!==it.id)}
   else{VL=VL.filter(x=>x.id!==it.id);vSaveL()}}
  catch(e){return toast("Couldn’t delete: "+((e&&e.message)||"try again"))}
  if(!VV)return;const g=v.G[v.gi];g.items=g.items.filter(x=>x.id!==it.id);
@@ -1786,29 +1833,60 @@ async function vDel(){const v=VV;if(!v)return;const it=v.cur;vMenuClose();
 function vPrep(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
  im.onload=()=>{try{const M=1440,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);c.toBlob(b=>{URL.revokeObjectURL(u);b?res(b):rej(new Error("encode"))},"image/jpeg",.84)}catch(e){URL.revokeObjectURL(u);rej(e)}};
  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("decode"))};im.src=u})}
-async function vPost(blob,cap){
- const id=await sUid();let ok=false,err=null;
+async function vPost(blob,cap,snd){
+ const id=await sUid();let ok=false,err=null,noSnd=false;
  if(db&&id){try{const path=id+"/"+Date.now()+".jpg",up=await db.storage.from("vibes").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;
-   const ins=await db.from("vibes").insert({username:me,university:myUni||"",path,caption:cap||null}).select("id").single();
-   if(ins.error){try{await db.storage.from("vibes").remove([path])}catch(_){}throw ins.error}
+   let sp=null,su=null;
+   if(snd){if(snd.file){const ext=((snd.file.name||"").split(".").pop()||"mp3").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"mp3";const p2=id+"/"+Date.now()+"-s."+ext;
+     try{const u2=await db.storage.from("vibes").upload(p2,snd.file,{contentType:snd.file.type||"audio/mpeg",cacheControl:"3600"});if(u2.error)throw u2.error;sp=p2;su=db.storage.from("vibes").getPublicUrl(p2).data.publicUrl}catch(e2){noSnd=true;toast("Sound couldn’t upload: "+String((e2&&e2.message)||e2).slice(0,70),6000)}}
+    else su=snd.url}
+   const row={username:me,university:myUni||"",path,caption:cap||null};
+   if(su){row.sound_name=String(snd.name||"Sound").slice(0,60);row.sound_url=su;row.sound_post=snd.post||null;row.sound_path=sp}
+   let ins=await db.from("vibes").insert(row).select("id").single();
+   if(ins.error&&su&&/sound_|column|schema/i.test(ins.error.message||"")){delete row.sound_name;delete row.sound_url;delete row.sound_post;delete row.sound_path;noSnd=true;ins=await db.from("vibes").insert(row).select("id").single();if(!ins.error)toast("Posted without sound. Run the updated SQL in Supabase first.",7000)}
+   if(ins.error){try{await db.storage.from("vibes").remove([path].concat(sp?[sp]:[]))}catch(_){}throw ins.error}
    ok=true}catch(e){err=e}}
  else err=new Error(db?"not signed in":"no connection");
- if(ok){toast("Vibe shared ✨");loadVibes();return true}
- try{const t=Date.now(),vk="vb"+t;await VDB.put(vk,blob);VL.unshift({id:"l"+t,user:me,uni:myUni,cap:cap||"",ts:t,vk,url:URL.createObjectURL(blob)});vSaveL();toast("Saved on this device only: "+String((err&&err.message)||err).slice(0,90),8000);if(view==="vibes")vibes(true);return true}
+ if(ok){if(!noSnd)toast("Vibe shared ✨");loadVibes();return true}
+ try{const t=Date.now(),vk="vb"+t;await VDB.put(vk,blob);VL.unshift({id:"l"+t,user:me,uni:myUni,cap:cap||"",ts:t,vk,url:URL.createObjectURL(blob),snd:snd?{name:snd.name,url:snd.file?URL.createObjectURL(snd.file):snd.url,post:snd.post||"",kind:snd.file?"upload":"video"}:null});vSaveL();toast("Saved on this device only: "+String((err&&err.message)||err).slice(0,90),8000);if(view==="vibes")vibes(true);return true}
  catch(_){toast("Couldn’t save your vibe");return false}}
-function vCompose(){if($("#vc"))return;if(!me)return toast("Sign in first");
- const w=document.createElement("div");w.id="vc";
+
+function vTrend(){const m=new Map();
+ vAll().forEach(x=>{if(x.snd&&x.snd.url){const e=m.get(x.snd.url)||{name:x.snd.name,url:x.snd.url,post:x.snd.post,kind:x.snd.kind||"upload",uses:0,likes:0};e.uses++;m.set(x.snd.url,e)}});
+ posts.forEach(p=>{if(p.v&&/^https:/.test(String(p.v))&&!BLK.has(p.user)&&!HID.has(p.id)){const k=String(p.v),e=m.get(k)||{name:"Original sound · @"+p.user,url:k,post:String(p.sid||p.id),kind:"video",uses:0,likes:0};e.likes=Math.max(e.likes,p.likes||0);m.set(k,e)}});
+ return[...m.values()].sort((a,b)=>(b.uses*5+b.likes)-(a.uses*5+a.likes)).slice(0,15)}
+function vSoundPicker(cb){if($("#vsp"))return;const w=document.createElement("div");w.id="vsp";const T=vTrend();
+ w.innerHTML=`<div class="vsph"><button type="button" class="vx" data-sp="x" aria-label="Close">✕</button><b>Add sound</b><span style="width:40px"></span></div>
+ <label class="vspb">♫ Choose audio from phone<input type="file" accept="audio/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></label>
+ <p class="vspn">Only add audio that is yours to share. It plays while your vibe is on screen.</p>
+ <div class="vspt">🔥 Trending sounds</div>
+ <div class="vspl">${T.length?T.map((x,i)=>`<div class="vspr"><i class="vdisc off"></i><div class="vspi"><b>${esc(x.name)}</b><small>${x.uses?x.uses+" vibe"+(x.uses===1?"":"s")+" · ":""}♥ ${fmt(x.likes)}</small></div><button type="button" class="vspp" data-sp="pv" data-i="${i}" aria-label="Preview">▶</button><button type="button" class="vspu" data-sp="use" data-i="${i}">Use</button></div>`).join(""):'<p class="vspe">No trending sounds yet. Post a vibe with a sound and it will show up here.</p>'}</div>`;
+ document.body.appendChild(w);
+ const au=new Audio();let cur=-1;
+ const stop=()=>{try{au.pause()}catch(_){}w.querySelectorAll(".vspr .vdisc").forEach(d=>d.classList.add("off"));w.querySelectorAll("[data-sp=pv]").forEach(b=>b.textContent="▶")};
+ const close=()=>{stop();au.removeAttribute("src");w.remove()};
+ w.addEventListener("click",e=>{const t=e.target.closest("[data-sp]");if(!t)return;const a=t.dataset.sp,i=+t.dataset.i;
+  if(a==="x")return close();
+  if(a==="pv"){if(cur===i&&!au.paused){stop();return}stop();cur=i;au.src=T[i].url;try{au.currentTime=0}catch(_){}au.play().catch(()=>toast("Couldn’t play this sound"));t.textContent="❚❚";const d=t.closest(".vspr").querySelector(".vdisc");if(d)d.classList.remove("off");setTimeout(()=>{if(cur===i)stop()},30000);return}
+  if(a==="use"){const x=T[i];close();cb({name:x.name,url:x.url,post:x.post,kind:x.kind})}});
+ w.querySelector("input[type=file]").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  if(f.size>6*1048576)return toast("That audio is too big. Pick one under 6 MB.");
+  if(f.type&&!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|ogg|opus)$/i.test(f.name))return toast("Please pick an audio file");
+  const name=f.name.replace(/\.[^.]+$/,"").slice(0,40)||"My sound";close();cb({name,file:f,kind:"upload"})})}
+function vCompose(snd0){if($("#vc"))return;if(!me)return toast("Sign in first");
+ const w=document.createElement("div");w.id="vc";let sel=snd0||null;
  const inp=cap=>`<input type="file" accept="image/*"${cap?' capture="environment"':""} style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">`;
  w.innerHTML=`<div class="vch"><button class="vx" type="button" data-vc="x" aria-label="Close">✕</button><b>New vibe</b><span style="width:40px"></span></div>
- <div class="vcst"><div class="vpick"><div style="font-size:44px">✨</div><h3>Share a vibe</h3><p>Post a photo from your day. It fades after 24 hours.</p><label class="vcb pri">${svg("camera")} Take a photo${inp(1)}</label><label class="vcb">${svg("gallery")} Choose from gallery${inp(0)}</label></div><img id="vcimg" alt=""><textarea id="vccap" maxlength="80" rows="3" placeholder="Add a caption…"></textarea></div>
- <div class="vcbot"><button class="btn" id="vcgo" type="button">Share vibe</button><label class="vcl">Change photo${inp(0)}</label></div>`;
+ <div class="vcst"><div class="vpick"><div style="font-size:44px">✨</div><h3>Share a vibe</h3><p>Post a photo from your day. It fades after 24 hours.</p><label class="vcb pri">${svg("camera")} Take a photo${inp(1)}</label><label class="vcb">${svg("gallery")} Choose from gallery${inp(0)}</label><button type="button" class="vcb" data-vc="snd">♫ Add sound</button><div class="vsel"></div></div><img id="vcimg" alt=""><textarea id="vccap" maxlength="80" rows="3" placeholder="Add a caption…"></textarea></div>
+ <div class="vcbot"><div class="vsel"></div><button class="btn" id="vcgo" type="button">Share vibe</button><button type="button" class="vcl vsb" data-vc="snd">♫ Add sound</button><label class="vcl">Change photo${inp(0)}</label></div>`;
  document.body.appendChild(w);VBLOB=null;
+ const paint=()=>{w.querySelectorAll(".vsel").forEach(el=>{el.classList.toggle("on",!!sel);el.innerHTML=sel?`<i class="vdisc"></i><span class="vsn">♫ ${esc(sel.name)}</span><button type="button" data-vc="rm" aria-label="Remove sound">✕</button>`:""});w.querySelectorAll("[data-vc=snd]").forEach(b=>b.textContent=sel?"♫ Change sound":"♫ Add sound")};paint();
  const close=()=>{const im=$("#vcimg");if(im&&im.dataset.u)URL.revokeObjectURL(im.dataset.u);VBLOB=null;w.remove()};
- w.addEventListener("click",e=>{if(e.target.closest("[data-vc=x]"))close()});
+ w.addEventListener("click",e=>{const t=e.target.closest("[data-vc]");if(!t)return;const a=t.dataset.vc;if(a==="x")close();else if(a==="snd")vSoundPicker(x=>{sel=x;paint()});else if(a==="rm"){sel=null;paint()}});
  w.addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;e.target.value="";
   try{const b=await vPrep(f);VBLOB=b;const im=$("#vcimg");if(im.dataset.u)URL.revokeObjectURL(im.dataset.u);im.dataset.u=URL.createObjectURL(b);im.src=im.dataset.u;w.classList.add("has")}
   catch(_){toast("Couldn’t read that photo. Try another one.")}});
- $("#vcgo").onclick=async()=>{if(!VBLOB)return;const b=$("#vcgo");b.disabled=true;b.textContent="Sharing…";const ok=await vPost(VBLOB,$("#vccap").value.trim().slice(0,80));if(ok)close();else{b.disabled=false;b.textContent="Share vibe"}}}
+ $("#vcgo").onclick=async()=>{if(!VBLOB)return;const b=$("#vcgo");b.disabled=true;b.textContent="Sharing…";const ok=await vPost(VBLOB,$("#vccap").value.trim().slice(0,80),sel);if(ok)close();else{b.disabled=false;b.textContent="Share vibe"}}}
 
 document.addEventListener("click",e=>{const t=e.target.closest("[data-vb]");if(!t)return;const a=t.dataset.vb;if(a==="add")vCompose();else if(a==="openme")vOpen(me);else if(a==="open")vOpen(t.dataset.vu,t.dataset.vid)});
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const c=$("#vc [data-vc=x]");if(c)c.click();else if(VV)vClose()});
