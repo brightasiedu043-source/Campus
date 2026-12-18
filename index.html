@@ -791,6 +791,114 @@ html.light #welcome .obb{filter:invert(1) hue-rotate(180deg)}
 .cmenu button:active{background:#33333a}
 .cmenu button.red{color:#ff6b8a}
 .cmenu svg{width:24px;height:24px;flex:none}
+
+/* ===================== VIBES (photo stories) ===================== */
+.shell:has(.vbx) header{display:none!important}
+.shell:has(.vbx){padding-top:calc(6px + env(safe-area-inset-top,0px));background:radial-gradient(110% 32% at 10% 0%,rgba(255,122,168,.2),transparent 70%),radial-gradient(90% 30% at 98% 4%,rgba(167,139,250,.18),transparent 70%),#111}
+.pane.vbx{padding:0 6px 22px}
+.vbtop{position:relative;display:flex;align-items:center;justify-content:space-between;height:48px}
+.vbtop b{position:absolute;left:56px;right:56px;text-align:center;font-size:22px;font-weight:900;letter-spacing:.3px;pointer-events:none;white-space:nowrap;padding-bottom:3px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.vbtn{background:rgba(255,255,255,.08);border:0;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+span.vbtn{background:none}
+.vbtn svg{width:21px;height:21px;fill:none;stroke:#ffc2d9;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vbhi{color:#b8b3c9;font-size:14px;margin:6px 4px 0}
+.vnote{color:#f0a3b6;font-size:12.5px;margin:10px 4px 0;line-height:1.4}
+.vrow{display:flex;gap:14px;overflow-x:auto;padding:16px 8px 8px;scrollbar-width:none;margin:0 -6px}
+.vrow::-webkit-scrollbar{display:none}
+.vit{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;cursor:pointer;background:none;border:0;padding:0;color:#fff}
+.vit .vl{font-size:12.5px;font-weight:600;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d9d4e6}
+.vwrap{position:relative;display:block}
+.vring{position:relative;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;padding:3px}
+.vring .av{width:100%;height:100%;border:3px solid #111;background:linear-gradient(135deg,#3b3345,#2b2b3a)}
+.vring .av svg{width:28px;height:28px}
+.vring.new,.vring.mine{background:var(--g);box-shadow:0 4px 14px -4px rgba(255,122,168,.55)}
+.vring.seen{background:#4a4a52}
+.vring.empty{background:none;border:2px dashed rgba(255,122,168,.65)}
+.vplus{position:absolute;right:-5px;bottom:-5px;width:25px;height:25px;border-radius:50%;background:var(--g);color:#fff;font-style:normal;font-weight:800;font-size:17px;border:3px solid #111;box-sizing:border-box;display:grid;place-items:center;padding-bottom:2px;line-height:1}
+.vsec{font-size:16px;font-weight:800;margin:18px 6px 10px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vcard{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:0;padding:0;background:#1b1b21;cursor:pointer;color:#fff;text-align:left}
+.vcard:active{transform:scale(.98)}
+.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vcard:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.vcard .vmeta{position:absolute;left:11px;right:11px;bottom:10px;z-index:1;display:flex;flex-direction:column;gap:1px;font-size:13px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.vcard .vmeta small{font-size:11.5px;color:#e4e0ee;font-weight:500}
+.vbx .vcard .vcp{position:absolute;left:12px;right:12px;top:14px;z-index:1;font-family:Georgia,"Times New Roman",serif!important;font-size:17px;font-weight:600;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vcard .vnew{position:absolute;top:10px;right:10px;width:11px;height:11px;border-radius:50%;background:var(--g);z-index:2;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.vempty{text-align:center;color:#a49ebb;font-size:14px;padding:28px 26px;background:#1b1b21;border-radius:22px;line-height:1.45;margin-top:6px}
+.vempty span{font-size:32px;display:block;margin-bottom:6px}
+.vempty .btn{margin-top:16px}
+
+/* story viewer */
+#vv{position:fixed;inset:0;z-index:100;background:#0b0b0e;color:#fff;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;text-shadow:none}
+#vv .vbk{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) brightness(.62) saturate(1.25);transform:scale(1.1)}
+#vv .vst{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 86px);bottom:calc(env(safe-area-inset-bottom,0px) + 82px);border-radius:22px;overflow:hidden;background:rgba(0,0,0,.28);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#vv .vst:after{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(rgba(0,0,0,.3),transparent);pointer-events:none}
+#vv .vimg{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .2s}
+#vv .vimg.on{opacity:1}
+#vv .vcap{position:absolute;left:22px;right:22px;top:20%;z-index:2;text-align:center;font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(24px,7.6vw,34px);line-height:1.15;letter-spacing:-.2px;font-weight:600;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6);overflow-wrap:anywhere;pointer-events:none}
+#vv .vprog{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;gap:4px;z-index:3}
+#vv .vbar{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden}
+#vv .vbar i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+#vv .vhd{position:absolute;left:12px;right:6px;top:calc(env(safe-area-inset-top,0px) + 20px);height:60px;display:flex;align-items:center;gap:10px;z-index:3}
+#vv .vav{width:42px;height:42px;border-radius:50%;flex:none;overflow:hidden;background:#555;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+#vv .vav img{width:100%;height:100%;object-fit:cover;display:block}
+#vv .vav svg{width:22px;height:22px}
+#vv .vwho{display:flex;flex-direction:column;min-width:0;flex:1;cursor:pointer;gap:1px}
+#vv .vwho b{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#vv .vwho b small{font-weight:500;color:rgba(255,255,255,.78);font-size:14px;margin-left:8px}
+#vv .vwho span{font-size:13.5px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#vv .vib{background:none;border:0;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:#fff;padding:0;flex:none}
+#vv .vib svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+#vv .vtouch{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 82px);bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:2;touch-action:none}
+#vv .vbot{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;align-items:center;gap:12px;z-index:3}
+#vv .vin{flex:1;min-width:0;width:auto;height:48px;border-radius:24px;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.12);color:#fff;font-size:16px!important;padding:0 20px;margin:0;outline:0;-webkit-user-select:text;user-select:text}
+#vv .vin::placeholder{color:rgba(255,255,255,.88)}
+#vv .vin:focus{border-color:#fff;background:rgba(0,0,0,.35)}
+#vv .vba{background:none;border:0;padding:4px;display:grid;place-items:center;cursor:pointer;color:#fff;flex:none}
+#vv .vba svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#vv .vba.on svg{fill:#ff3b5c;stroke:#ff3b5c}
+#vv .vba:active{transform:scale(.86)}
+#vv .vpill{flex:1;height:48px;border-radius:24px;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+#vv .vhd,#vv .vprog,#vv .vbot{transition:opacity .15s}
+#vv.held .vhd,#vv.held .vprog,#vv.held .vbot{opacity:0}
+#vv .vmenu{position:absolute;inset:0;z-index:5;display:none}
+#vv .vmenu.show{display:block}
+#vv .vmb{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+#vv .vms{position:absolute;left:0;right:0;bottom:0;background:#1a1a1a;border-radius:20px 20px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 14px)}
+#vv .vms button{display:flex;align-items:center;justify-content:center;width:100%;background:none;border:0;padding:15px 4px;font-size:16px;color:#fff;cursor:pointer;border-bottom:1px solid #262626}
+#vv .vms button.red{color:#ff5b78;font-weight:600}
+#vv .vms .vmh{text-align:center;font-weight:700;padding:6px 0 12px;border-bottom:1px solid #2a2a2a;font-size:15px}
+#vv .vms p{color:#aaa;font-size:14px;margin:12px 4px 4px;line-height:1.4;text-align:center}
+
+/* composer */
+#vc{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 80% at 50% 0%,#33224d 0%,#14141a 55%,#0a0a0c 100%);color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);text-shadow:none}
+#vc .vch{display:flex;align-items:center;justify-content:space-between;height:44px;flex:none}
+#vc .vch b{font-size:17px;font-weight:800}
+#vc .vx{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+#vc .vcst{flex:1;min-height:0;margin:10px 0 14px;border-radius:24px;position:relative;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center}
+#vc .vcst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vc.has .vcst:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),transparent 30%,transparent 62%,rgba(0,0,0,.28));pointer-events:none}
+#vc .vpick{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;text-align:center;width:100%}
+#vc .vpick h3{font-size:22px;font-weight:800}
+#vc .vpick p{color:#b8b3c9;font-size:14px;line-height:1.4;max-width:260px;margin-bottom:8px}
+#vc .vcb{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px;height:54px;border-radius:27px;border:0;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:rgba(255,255,255,.1)}
+#vc .vcb.pri{background:var(--g);box-shadow:0 8px 24px -8px rgba(255,122,168,.7)}
+#vc .vcb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vc #vccap{position:absolute;z-index:2;left:18px;right:18px;top:50%;transform:translateY(-50%);width:auto;max-height:60%;background:none;border:0;outline:0;resize:none;text-align:center;color:#fff;font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(24px,7.6vw,34px)!important;line-height:1.15;font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,.6);padding:0;margin:0;-webkit-user-select:text;user-select:text}
+#vc #vccap::placeholder{color:rgba(255,255,255,.72)}
+#vc .vcbot{display:flex;flex-direction:column;gap:2px;flex:none}
+#vc:not(.has) .vcbot{display:none}
+#vc.has .vpick{display:none}
+#vc:not(.has) #vcimg,#vc:not(.has) #vccap{display:none}
+#vc .vcl{position:relative;text-align:center;color:#d9d4e6;font-size:15px;font-weight:600;padding:12px;cursor:pointer}
+.kduo{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+.kduo .kot small{white-space:nowrap}
+.kduo .koi.v{background:rgba(255,122,168,.18);color:#ff8fb5}
+.post .who .av.vr{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 0 4.5px #ff7aa8;cursor:pointer}
+.post .who .av.vr.vrs{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 0 4.5px #8a8a92}
+.pane:has(.ptop) .phead .av.vr{box-shadow:0 0 0 3px #111,0 0 0 6px #ff7aa8!important;cursor:pointer}
+.pane:has(.ptop) .phead .av.vr.vrs{box-shadow:0 0 0 3px #111,0 0 0 6px #8a8a92!important}
 </style>
 </head>
 <body>
@@ -809,7 +917,7 @@ html.light #welcome .obb{filter:invert(1) hue-rotate(180deg)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 let db=null;try{db=window.supabase.createClient("https://dxodlxxlcehyehnpqaxa.supabase.co","sb_publishable_Rt3Zqh58Akuid5RMULtO-A_jYHl1Nii")}catch(_){}
-if(db)db.auth.onAuthStateChange((_e,ss)=>{if(_e==="PASSWORD_RECOVERY"){setTimeout(recSheet,2200);return}if(ss)setTimeout(()=>{loadFeed();syncSocial();loadSocial();loadMsgs();subMsgs();subNotif()},300)});
+if(db)db.auth.onAuthStateChange((_e,ss)=>{if(_e==="PASSWORD_RECOVERY"){setTimeout(recSheet,2200);return}if(ss)setTimeout(()=>{loadFeed();loadVibes();syncSocial();loadSocial();loadMsgs();subMsgs();subNotif()},300)});
 let RPT={};const BLK=new Set();try{JSON.parse(localStorage.getItem("cu_blk")||"[]").forEach(x=>BLK.add(x))}catch(_){}
 function saveBlk(){try{localStorage.setItem("cu_blk",JSON.stringify([...BLK]))}catch(_){}}
 async function sUid(){try{const{data}=await db.auth.getSession();return data.session&&data.session.user.id}catch(_){return null}}
@@ -826,7 +934,7 @@ const mr=posts.filter(p=>p.reposted&&!RPm.has(String(p.id)));if(mr.length){await
 posts.forEach(p=>{const k=String(p.id);if(p.rb===undefined)p.rb=p.rep-(p.reposted?1:0);const sv=SVm.has(k),rp=RPm.has(k),n=p.rb+(RPc[k]||0);const sc=(SVb[k]||0)+(sv?1:0);if(!!p.saved!==sv||!!p.reposted!==rp||p.rep!==n||p.svc!==sc){p.saved=sv;p.reposted=rp;p.rep=n;p.svc=sc;upd(p.id)}});save();if(view==="profile")profile();else if(view==="home"&&mode==="following"&&!document.querySelector(".kcam"))home()}catch(e){if(!loadSR.w){loadSR.w=1;toast("Couldn’t load saves and reposts: "+(e.message||e),7000)}}}
 async function sSave(p){const k=String(p.id);SVlast=Date.now();if(p.saved)SVm.add(k);else SVm.delete(k);p.svc=(SVb[k]||0)+(p.saved?1:0);upd(p.id);if(!db)return;SVpend++;SVq=SVq.then(async()=>{try{const id=await sUid();if(!id)return;const r=p.saved?await db.from("user_saves").upsert({uid:id,post:k},{onConflict:"uid,post",ignoreDuplicates:true}):await db.from("user_saves").delete().eq("uid",id).eq("post",k);if(r.error)toast("Couldn’t save to your account: "+r.error.message,7000)}catch(_){}finally{SVpend--;SVlast=Date.now()}})}
 async function sRep(p){const k=String(p.id);if(p.reposted){RPm.add(k);RPc[k]=(RPc[k]||0)+1;(RPU[k]=RPU[k]||[]).push(me)}else{RPm.delete(k);RPc[k]=Math.max(0,(RPc[k]||0)-1);RPU[k]=(RPU[k]||[]).filter(u=>u!==me)}if(!db)return;const id=await sUid();if(!id)return;try{const r=p.reposted?await db.from("user_reposts").upsert({uid:id,post:k,author:me,comment:p.rpc||null},{onConflict:"uid,post",ignoreDuplicates:true}):await db.from("user_reposts").delete().eq("uid",id).eq("post",k);if(r.error)toast("Couldn’t save repost: "+r.error.message,7000)}catch(_){}}
-async function delAcct(b){b.disabled=true;b.textContent="Deleting…";try{if(db){const id=await sUid();if(id){try{const L=await db.storage.from("videos").list(id,{limit:1000});if(L.data&&L.data.length)await db.storage.from("videos").remove(L.data.map(f=>id+"/"+f.name))}catch(_){}const{error}=await db.rpc("delete_my_account");if(error)throw error;try{await db.auth.signOut()}catch(_){}}}try{localStorage.clear()}catch(_){}try{indexedDB.deleteDatabase("campus_v")}catch(_){}location.reload()}catch(e){b.disabled=false;b.textContent="Delete everything";toast("Couldn’t delete: "+(e.message||"try again"),6000)}}
+async function delAcct(b){b.disabled=true;b.textContent="Deleting…";try{if(db){const id=await sUid();if(id){try{const L=await db.storage.from("videos").list(id,{limit:1000});if(L.data&&L.data.length)await db.storage.from("videos").remove(L.data.map(f=>id+"/"+f.name))}catch(_){}try{const L2=await db.storage.from("vibes").list(id,{limit:1000});if(L2.data&&L2.data.length)await db.storage.from("vibes").remove(L2.data.map(f=>id+"/"+f.name))}catch(_){}const{error}=await db.rpc("delete_my_account");if(error)throw error;try{await db.auth.signOut()}catch(_){}}}try{localStorage.clear()}catch(_){}try{indexedDB.deleteDatabase("campus_v")}catch(_){}location.reload()}catch(e){b.disabled=false;b.textContent="Delete everything";toast("Couldn’t delete: "+(e.message||"try again"),6000)}}
 function agoStr(t){const m=Math.max(0,Math.round((Date.now()-new Date(t))/60000));return m<1?"just now":m<60?m+" minutes ago":m<1440?Math.round(m/60)+" hours ago":Math.round(m/1440)+" days ago"}
 async function loadFeed(){if(!db)return;try{const{data,error}=await db.from("feed").select("*").order("created_at",{ascending:false}).limit(50);if(error||!data)return;let ch=0;data.slice().reverse().forEach(x=>{if(P(x.id)||BLK.has(x.username))return;const pub=x.video_path?db.storage.from("videos").getPublicUrl(x.video_path).data.publicUrl:"";posts.unshift({id:x.id,sid:x.id,user:String(x.username||"").slice(0,30),cap:String(x.caption||"").slice(0,140),cat:x.category||"University life",t:agoStr(x.created_at),likes:+x.like_count||0,rep:0,sh:0,ncom:+x.comment_count||0,g:(+x.grad||0)%8,foreign:false,uni:x.university||"",cm:[],shared:1,v:pub,vt:"video/mp4"});ch++});if(ch){applyL();applyC();save();if(view==="home")home()}if(!window.__rt){window.__rt=1;db.channel("posts-rt").on("postgres_changes",{event:"INSERT",schema:"public",table:"posts"},()=>loadFeed()).subscribe()}}catch(_){}}
 const $=s=>document.querySelector(s),main=$("#main"),ov=$("#overlay");
@@ -869,6 +977,7 @@ const I={
   search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   tray:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>'};
+Object.assign(I,{vibes:'<path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/>',gallery:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 16l-5-5-8 8"/>'});
 const svg=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 const people=["maya","jon","priya","leo","sofia","amir","chen","zoe","nina","omar"];
 let posts=[];
@@ -986,11 +1095,12 @@ q(".kx").onclick=()=>{if(busy)return;close();if(isNew){RECF=null;refreshThumb();
 const rt=q(".kretake");if(rt)rt.onclick=()=>{if(busy)return;close();openChooser(false)}}
 function refreshThumb(){const t=$("#kthumb");if(!t)return;if(t.dataset.u){URL.revokeObjectURL(t.dataset.u);delete t.dataset.u}if(RECF){const u=URL.createObjectURL(RECF);t.dataset.u=u;t.innerHTML=`<video src="${u}#t=0.1" muted playsinline preload="metadata"></video><span class="tchg">Change</span>`}else t.innerHTML="<span>Add video</span>"}
 function openChooser(first){const w=document.createElement("div");w.className="kcam kch";const sv=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
-w.innerHTML=`<button class="kb kx" type="button" aria-label="Close">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button><div class="kchb"><div class="kgrab"></div><h3>New post</h3><p>How do you want to share?</p><button class="kopt big" type="button" data-o="rec"><span class="koi">${sv('<path d="M23 7l-7 5 7 5z"/><rect x="1" y="5" width="15" height="14" rx="3"/>')}</span><span class="kot"><b>Record a video</b><small>Use your camera</small></span></button><div class="kduo"><label class="kopt"><input type="file" accept="video/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><span class="koi g">${sv('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 16l-5-5-8 8"/>')}</span><span class="kot"><b>Gallery</b><small>Pick video</small></span></label><button class="kopt" type="button" data-o="txt"><span class="koi t">${sv('<path d="M5 7V5h14v2M12 5v14M9 19h6"/>')}</span><span class="kot"><b>Text</b><small>Caption</small></span></button><button class="kopt" type="button" data-o="live"><span class="koi l">${sv('<circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>')}</span><span class="kot"><b>LIVE</b><small>Stream</small></span></button></div></div>`;
+w.innerHTML=`<button class="kb kx" type="button" aria-label="Close">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button><div class="kchb"><div class="kgrab"></div><h3>New post</h3><p>How do you want to share?</p><button class="kopt big" type="button" data-o="rec"><span class="koi">${sv('<path d="M23 7l-7 5 7 5z"/><rect x="1" y="5" width="15" height="14" rx="3"/>')}</span><span class="kot"><b>Record a video</b><small>Use your camera</small></span></button><div class="kduo"><label class="kopt"><input type="file" accept="video/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><span class="koi g">${sv('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 16l-5-5-8 8"/>')}</span><span class="kot"><b>Gallery</b><small>Pick video</small></span></label><button class="kopt" type="button" data-o="txt"><span class="koi t">${sv('<path d="M5 7V5h14v2M12 5v14M9 19h6"/>')}</span><span class="kot"><b>Text</b><small>Caption</small></span></button><button class="kopt" type="button" data-o="vibe"><span class="koi v">${sv('<path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/>')}</span><span class="kot"><b>Vibe</b><small>Photo</small></span></button><button class="kopt" type="button" data-o="live"><span class="koi l">${sv('<circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>')}</span><span class="kot"><b>LIVE</b><small>Stream</small></span></button></div></div>`;
 document.body.appendChild(w);
 w.querySelector(".kx").onclick=()=>{w.remove();if(first&&!RECF)go(go.bk||"home")};
 w.querySelector('[data-o=rec]').onclick=()=>{w.remove();openCam(first)};
 w.querySelector('[data-o=live]').onclick=()=>{if(myFol<LIVEMIN)return toast("LIVE unlocks at "+LIVEMIN+" followers (you have "+myFol.toLocaleString()+")",3200);w.remove();openLive(-1)};
+w.querySelector('[data-o=vibe]').onclick=()=>{w.remove();if(view==="upload")go(go.bk||"home");vCompose()};
 w.querySelector('[data-o=txt]').onclick=()=>{w.remove();RECF=null;TXTMODE=true;upload(true)};
 w.querySelector("input").onchange=e=>{const f=e.target.files[0];if(!f)return;w.remove();setMedia(f,first)}}
 function openCam(first){const w=document.createElement("div");w.className="kcam";
@@ -1163,7 +1273,7 @@ function flSheet(u,k){FL={u,k};
  const rows=l.map(x=>`<div class="row crow" data-u="${esc(x)}"><div class="av s">${x===me?myAv():person}</div><div class="ci"><b>@${esc(x)}</b>${uniOf(x)?`<small>🎓 ${esc(uniOf(x))}</small>`:""}</div>${x===me?"":`<button class="fbtn ${fol.has(x)?"on":""}" data-a="pf" data-pu="${esc(x)}" aria-label="Follow">${fol.has(x)?"✓":"+"}</button>`}</div>`).join("");
  const empty=k==="followers"?"👥 No followers yet":"💞 Not following anyone yet";
  openSheet(`<div class="sheet tall"><div class="grab"></div><div class="sh-h">@${esc(u)}<button class="x" data-a="close">✕</button></div><div class="seg"><button class="${k==="followers"?"on":""}" data-a="fltab" data-fk="followers">Followers <i>${fmt(flCount(u,"followers"))}</i></button><button class="${k==="following"?"on":""}" data-a="fltab" data-fk="following">Following <i>${fmt(flCount(u,"following"))}</i></button></div><div class="clist">${l.length?rows:`<p class="empty" style="margin-top:40px">${empty}</p>`}${l.length&&l.length<n?`<p class="flnote">Showing ${l.length} of ${fmt(n)}</p>`:""}</div></div>`)}
-function go(v){const order=["home","discover","upload","inbox","profile","creator","settings"],prev=go.p,first=!prev;go.p=v;if(prev&&prev!=="upload")go.bk=prev;view=v;closeSheet(true);({home,discover,upload,inbox,profile,creator,settings:settingsView})[v]();if(v==="upload")openChooser(true);document.querySelector(".shell").classList.toggle("sp",v==="settings");document.querySelector(".shell").classList.toggle("onhome",v==="home");renderNav();if(v==="home"&&prev==="creator"&&go.sy){const fd=document.querySelector(".feed");if(fd)fd.scrollTop=go.sy}
+function go(v){const order=["home","discover","vibes","upload","inbox","profile","creator","settings"],prev=go.p,first=!prev;go.p=v;if(prev&&prev!=="upload")go.bk=prev;view=v;closeSheet(true);({home,discover,vibes,upload,inbox,profile,creator,settings:settingsView})[v]();if(v==="upload")openChooser(true);document.querySelector(".shell").classList.toggle("sp",v==="settings");document.querySelector(".shell").classList.toggle("onhome",v==="home");renderNav();if(v==="home"&&prev==="creator"&&go.sy){const fd=document.querySelector(".feed");if(fd)fd.scrollTop=go.sy}
  const el=main.firstElementChild;if(!first&&el)el.animate([{transform:prev===v?`translateX(${mode==="foreign"?36:-36}px)`:`translateX(${order.indexOf(v)>order.indexOf(prev)?36:-36}px)`,opacity:0},{transform:"none",opacity:1}],{duration:280,easing:"cubic-bezier(.2,.8,.2,1)"});if(mode==="foryou"||mode==="following")lastMain=mode;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",v==="home"&&(t.dataset.f===mode||(t.dataset.f==="foryou"&&mode==="following"))));document.querySelector(".tabs").classList.toggle("hide",v!=="home");document.querySelector(".tabs").classList.remove("open");syncTab();moveInd()}
 function syncTab(){const l=document.querySelector("#mainTab .tl");if(l)l.textContent=mode==="following"?"Following":"For You";document.querySelectorAll("#fmenu [data-fm]").forEach(b=>b.classList.toggle("on",b.dataset.fm===(mode==="following"?"following":"foryou")))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fm]");const tb=document.querySelector(".tabs");if(b){mode=b.dataset.fm;lastMain=mode;filter=null;tb.classList.remove("open");go("home");return}if(!e.target.closest("#mainTab"))tb.classList.remove("open")});
@@ -1270,7 +1380,7 @@ document.addEventListener("click",e=>{
  if(a==="edit")return editProfile();
  if(a==="pickpic"){const f=$("#pf");if(f)f.click();return}
  if(a==="rmpic"){PIC="";try{localStorage.removeItem("cu_pic")}catch(_){}picChanged();return toast("Photo removed")}
- if(a==="logout"){try{["cu_rs","cu_me","cu_uni","cu_int","cu_onb","cu_bio","cu_fol","cu_pic","cu_dn","cu_msgs"].forEach(k=>localStorage.removeItem(k))}catch(_){}(db?db.auth.signOut():Promise.resolve()).catch(()=>{}).then(()=>location.reload());return}
+ if(a==="logout"){try{["cu_rs","cu_me","cu_uni","cu_int","cu_onb","cu_bio","cu_fol","cu_pic","cu_dn","cu_msgs","cu_vl","cu_vseen","cu_vrx"].forEach(k=>localStorage.removeItem(k))}catch(_){}(db?db.auth.signOut():Promise.resolve()).catch(()=>{}).then(()=>location.reload());return}
  if(a==="savebio"){bio=$("#eb").value.trim().slice(0,80);DN=$("#ed").value.trim().slice(0,30);try{localStorage.setItem("cu_dn",DN)}catch(_){}if(db)db.auth.getSession().then(({data:ss})=>{if(ss.session)db.from("profiles").update({display_name:DN||null}).eq("id",ss.session.user.id).then(()=>{})});try{localStorage.setItem("cu_bio",bio)}catch(_){}closeSheet();view==="settings"?settingsView():profile();return toast("Profile updated")}
  if(a==="likeic")return likeSheet();
  if(a==="pickli")return pickLike(+d.i);
@@ -1451,7 +1561,7 @@ function sendGift(i){const g=GIFTS[i];if(coins<g[2]){toast("Not enough coins");r
 function wallet(){sheetUp(`<div class="sheet"><div class="grab"></div><div class="sh-h">Wallet<button class="x" data-a="${L?"gclose":"close"}">✕</button></div><div class="wal"><div class="wb"><small>Coins</small><b>🪙 ${fmt(coins)}</b></div><div class="wb"><small>Diamonds earned</small><b>💎 ${Math.floor(dia)}</b></div></div><p class="meta" style="color:#aaa;margin:4px 2px 12px">Viewers send gifts with coins. Creators earn diamonds from the gifts they receive.</p><div class="pk">${[[100,"$0.99"],[500,"$4.99"],[1000,"$9.99"]].map(p=>`<button data-a="buy">🪙 ${p[0]}<small>${p[1]}</small></button>`).join("")}</div><div class="pay"><div>${myFol>=PAYOUT?"✅ You can get paid":"🔒 Get paid at 10,000 followers"}</div><div class="bar"><i style="width:${Math.min(100,myFol/PAYOUT*100)}%"></i></div><small>👥 ${myFol.toLocaleString()} / 10,000</small></div><button class="btn" data-a="cash" style="background:#2b2b2b;opacity:${myFol>=PAYOUT?1:.55}">${myFol>=PAYOUT?"💎":"🔒"} Cash out</button></div>`)}
 go("home");
 const lk=u=>String(u).replace(/[^\w]/g,"_");async function sLike(p){const k=String(p.id);if(p.liked){SLm.add(k);SLc[k]=(SLc[k]||0)+1}else{SLm.delete(k);SLc[k]=Math.max(0,(SLc[k]||0)-1)}if(!db)return;const id=await sUid();if(!id)return;try{const r=p.liked?await db.from("user_likes").upsert({uid:id,post:k},{onConflict:"uid,post",ignoreDuplicates:true}):await db.from("user_likes").delete().eq("uid",id).eq("post",k);if(r.error)toast("Like not saved: "+r.error.message,7000)}catch(_){}}
-var VM=false,VNEED=0,RECF=null,USER=0;const WEL=()=>!!(document.getElementById("welcome")||document.getElementById("search"));["pointerdown","touchstart","keydown"].forEach(t=>addEventListener(t,()=>{USER=1},{once:true,capture:true}));document.addEventListener("canplay",e=>{const v=e.target;if(!WEL()&&v.classList&&v.classList.contains("pv")&&v.dataset.act==="1"&&v.paused){const a=v.closest(".post");if(a&&!a.classList.contains("ppaused"))v.play().catch(()=>{})}},true);
+var VM=false,VNEED=0,RECF=null,USER=0;const WEL=()=>!!(document.getElementById("welcome")||document.getElementById("search")||document.getElementById("vv")||document.getElementById("vc"));["pointerdown","touchstart","keydown"].forEach(t=>addEventListener(t,()=>{USER=1},{once:true,capture:true}));document.addEventListener("canplay",e=>{const v=e.target;if(!WEL()&&v.classList&&v.classList.contains("pv")&&v.dataset.act==="1"&&v.paused){const a=v.closest(".post");if(a&&!a.classList.contains("ppaused"))v.play().catch(()=>{})}},true);
 const vIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(WEL()){v.pause();v.muted=true;return}if(e.isIntersecting&&e.intersectionRatio>=.6){if(v.dataset.act!=="1"){v.dataset.act="1";try{v.currentTime=0}catch(_){}}v.muted=VM;const r=v.play();if(r)r.then(()=>{if(v.muted&&!VM)VNEED=1}).catch(()=>{VNEED=1;v.muted=true;v.play().catch(()=>needPlay(v))});setTimeout(()=>{if(!WEL()&&v.dataset.act==="1"&&v.paused&&!v.error&&!v.closest(".post").classList.contains("ppaused"))v.play().catch(()=>needPlay(v))},900)}else{v.dataset.act="0";v.pause();const a=v.closest(".post");if(a)a.classList.remove("ppaused")}}),{threshold:[0,.6]});
 new MutationObserver(()=>document.querySelectorAll("video.pv:not([data-o])").forEach(v=>{v.dataset.o=1;vIO.observe(v)})).observe(main,{childList:true,subtree:true});
 main.addEventListener("click",e=>{if(!e.target.closest(".mutebtn"))return;VM=!VM;document.querySelectorAll(".mutebtn").forEach(b=>b.textContent=VM?"🔇 Tap for sound":"🔊 Sound on");document.querySelectorAll("video.pv").forEach(v=>{v.muted=VM;if(v.paused){const r=v.play();if(r)r.then(()=>{if(v.getBoundingClientRect().top<-5||v.getBoundingClientRect().top>5)v.pause()}).catch(()=>{})}})});
@@ -1488,6 +1598,165 @@ function pickLike(i){const x=LI[i];if(!x)return;const own=x[2]===0||LO.includes(
  LIK=i;try{localStorage.setItem("cu_li",LIK)}catch(_){}likeSheet();document.querySelectorAll(".post").forEach(a=>upd(+a.dataset.id));if(view==="settings")settingsView()}
 const LEGAL={terms:["Terms of Service","<p><b>Draft: have a lawyer review before launch.</b></p><p>You must be 13 or older to use Camp US. You are responsible for what you post. Don’t post anything illegal, hateful, sexual, or that you don’t own the rights to. We may remove content or accounts that break these rules. Coins and gifts are virtual items with no cash value except where Camp US says otherwise.</p>"],privacy:["Privacy Policy","<p><b>Draft: have a lawyer review before launch.</b></p><p>We collect the details you give us (username, birthday, country, university, videos) to run the app. Your birthday is never shown publicly. We don’t sell your personal data. You can delete your account and data at any time from Settings.</p>"],guide:["Community Guidelines","<p>Be kind. No bullying, hate, nudity, violence or spam. Don’t post other people’s videos or music you don’t have rights to. Report anything that feels wrong from the long-press menu.</p>"]};
 function legalSheet(k){const l=LEGAL[k];openSheet(`<div class="sheet tall"><div class="grab"></div><div class="sh-h">${l[0]}<button class="x" data-a="close">✕</button></div><div class="clist" style="padding:12px 4px;font-size:14px;line-height:1.55;color:#ccc">${l[1]}</div></div>`)}
+/* ===================== VIBES: photo stories that fade after 24h ===================== */
+const VTTL=24*3600*1000,VDUR=5000;
+let VIBES=[],VL=[],VSEEN=new Set(),RX=new Set(),VERR=null,VV=null,VBLOB=null;
+try{VSEEN=new Set(JSON.parse(localStorage.getItem("cu_vseen")||"[]"));RX=new Set(JSON.parse(localStorage.getItem("cu_vrx")||"[]"));VL=JSON.parse(localStorage.getItem("cu_vl")||"[]")}catch(_){}
+const vSaveSeen=()=>{try{localStorage.setItem("cu_vseen",JSON.stringify([...VSEEN].slice(-500)))}catch(_){}};
+const vSaveL=()=>{try{localStorage.setItem("cu_vl",JSON.stringify(VL.map(x=>({id:x.id,user:x.user,uni:x.uni,cap:x.cap,ts:x.ts,vk:x.vk}))))}catch(_){}};
+async function vRestore(){VL=VL.filter(x=>x&&x.vk&&Date.now()-x.ts<VTTL);for(const x of VL){try{const b=await VDB.get(x.vk);if(b)x.url=URL.createObjectURL(b)}catch(_){}}VL=VL.filter(x=>x.url);vSaveL();vDeco()}
+const vAll=()=>{const n=Date.now();return[...VIBES,...VL.map(x=>({...x,mine:true}))].filter(x=>x.url&&n-x.ts<VTTL&&!BLK.has(x.user)).sort((a,b)=>b.ts-a.ts)};
+function vGroups(){const m=new Map();vAll().forEach(x=>{if(!m.has(x.user))m.set(x.user,[]);m.get(x.user).push(x)});
+ const g=[...m.entries()].map(([user,a])=>{a.sort((p,q)=>p.ts-q.ts);return{user,items:a,last:a[a.length-1].ts,fresh:user!==me&&a.some(i=>!VSEEN.has(i.id))}});
+ return g.sort((a,b)=>((a.user===me?-1:0)-(b.user===me?-1:0))||(b.fresh-a.fresh)||(b.last-a.last))}
+async function loadVibes(){if(!db)return;const id=await sUid();if(!id)return;
+ try{const since=new Date(Date.now()-VTTL).toISOString();
+  const{data,error}=await db.from("vibes").select("id,user_id,username,university,path,caption,created_at").gte("created_at",since).order("created_at",{ascending:false}).limit(300);
+  if(error)throw error;
+  VIBES=data.map(x=>({id:"r"+x.id,rid:x.id,user:String(x.username||"").slice(0,30),uni:x.university||"",cap:String(x.caption||"").slice(0,80),ts:Date.parse(x.created_at),path:x.path,url:db.storage.from("vibes").getPublicUrl(x.path).data.publicUrl,mine:x.user_id===id}));VERR=null}
+ catch(e){VERR=e}
+ if(view==="vibes"&&!VV&&!$("#vc"))vibes(true);vDeco()}
+
+function vibes(re){
+ const g=vGroups(),mg=g.find(x=>x.user===me),others=g.filter(x=>x.user!==me),all=vAll();
+ main.innerHTML=`<div class="pane vbx">
+ <div class="vbtop"><span class="vbtn"></span><b>Vibes ✨</b><button class="vbtn" data-vb="add" type="button" aria-label="Add a vibe">${svg("upload")}</button></div>
+ <p class="vbhi">Photos from campuses around the world. They fade after 24 hours.</p>
+ ${VERR&&!VIBES.length?`<p class="vnote">Couldn’t load shared vibes: ${esc(String(VERR.message||VERR).slice(0,90))}</p>`:""}
+ <div class="vrow"><button class="vit" data-vb="${mg?"openme":"add"}" type="button"><span class="vwrap"><span class="vring ${mg?"mine":"empty"}"><span class="av">${myAv()}</span></span><i class="vplus" data-vb="add">+</i></span><span class="vl">Your vibe</span></button>${others.map(x=>`<button class="vit" data-vb="open" data-vu="${esc(x.user)}" type="button"><span class="vring ${x.fresh?"new":"seen"}"><span class="av">${person}</span></span><span class="vl">${esc(x.user)}</span></button>`).join("")}</div>
+ <div class="vsec">Fresh vibes</div>
+ ${all.length?`<div class="vgrid">${all.map(x=>`<button class="vcard" data-vb="open" data-vu="${esc(x.user)}" data-vid="${esc(x.id)}" type="button"><img src="${esc(x.url)}" alt="" loading="lazy">${!x.mine&&!VSEEN.has(x.id)?'<i class="vnew"></i>':""}${x.cap?`<span class="vcp">${esc(x.cap)}</span>`:""}<span class="vmeta"><span>@${esc(x.user)}</span><small>${ago(x.ts)}</small></span></button>`).join("")}</div>`:`<div class="vempty"><span>📸</span>No vibes yet. Share the first photo from your day.<button class="btn" data-vb="add" type="button">Share a vibe</button></div>`}
+ </div>`;
+ if(!re)loadVibes()}
+
+/* ---------- story viewer ---------- */
+function vOpen(user,sid){
+ const G=vGroups().filter(g=>g.items.length);let gi=G.findIndex(g=>g.user===user);if(gi<0)return;
+ const it0=G[gi].items;let ii=0;
+ if(sid){const k=it0.findIndex(x=>x.id===sid);if(k>=0)ii=k}else{const k=it0.findIndex(x=>!VSEEN.has(x.id));if(k>=0)ii=k}
+ vClose(true);
+ const w=document.createElement("div");w.id="vv";
+ const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+ w.innerHTML=`<div class="vbk"></div><div class="vst"><img class="vimg" alt=""><div class="vcap"></div></div><div class="vprog"></div>
+ <div class="vhd"><div class="vav" data-vv="user"></div><div class="vwho" data-vv="user"><b></b><span></span></div><button class="vib" type="button" data-vv="menu" aria-label="More">${ic('<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>')}</button><button class="vib" type="button" data-vv="close" aria-label="Close">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
+ <div class="vtouch"></div><div class="vbot"></div><div class="vmenu"><div class="vmb" data-vv="mclose"></div><div class="vms"></div></div>`;
+ document.body.appendChild(w);
+ VV={w,G,gi,ii,el:0,last:0,ready:false,hold:false,typing:false,menu:false,raf:0,cur:null};
+ w.onclick=e=>{const t=e.target.closest("[data-vv]");if(!t||!VV)return;const a=t.dataset.vv,it=VV.cur;
+  if(a==="close")return vClose();
+  if(a==="user"){const u=it.user;vClose(true);if(u===me)return go("profile");cur=u;go.sy=0;return go("creator")}
+  if(a==="menu")return vMenu();
+  if(a==="mclose")return vMenuClose();
+  if(a==="report"||a==="del"||a==="blk")return vMenu(a);
+  if(a==="rptdo"){RPT={post:"",user:it.user};sRpt("Vibe: "+t.dataset.r);return vMenuClose()}
+  if(a==="delgo")return vDel();
+  if(a==="blkgo"){const u=it.user;BLK.add(u);saveBlk();sBlk(u,true);fol.delete(u);sFol(u,false);try{localStorage.setItem("cu_fol",JSON.stringify([...fol]))}catch(_){}posts=posts.filter(p=>p.user!==u);save();vClose();toast("Blocked @"+u);return}
+  if(a==="heart")return vHeart();
+  if(a==="send")return vSend();
+  if(a==="add"){vClose();return vCompose()}};
+ w.addEventListener("focusin",e=>{if(VV&&e.target.classList&&e.target.classList.contains("vin"))VV.typing=true});
+ w.addEventListener("focusout",e=>{if(VV&&e.target.classList&&e.target.classList.contains("vin"))VV.typing=false});
+ /* tap left/right, hold to pause, swipe down to close, swipe sideways for next person */
+ const tc=w.querySelector(".vtouch");let px=0,py=0,pt=0,hold=0,moved=false,drag=false;
+ tc.onpointerdown=e=>{px=e.clientX;py=e.clientY;pt=Date.now();moved=false;drag=false;try{tc.setPointerCapture(e.pointerId)}catch(_){}clearTimeout(hold);hold=setTimeout(()=>{if(VV){VV.hold=true;w.classList.add("held")}},220)};
+ tc.onpointermove=e=>{const dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)>14||Math.abs(dy)>14)moved=true;if(dy>14&&dy>Math.abs(dx)){drag=true;clearTimeout(hold);if(VV)VV.hold=true;w.style.transform=`translateY(${dy}px)`;w.style.opacity=String(Math.max(.4,1-dy/600))}};
+ const pend=e=>{clearTimeout(hold);if(!VV)return;VV.hold=false;w.classList.remove("held");const dx=e.clientX-px,dy=e.clientY-py;
+  if(drag){if(e.type==="pointerup"&&dy>110){vClose();return}w.style.transition="transform .22s,opacity .22s";w.style.transform="";w.style.opacity="";setTimeout(()=>{w.style.transition=""},240);return}
+  if(e.type!=="pointerup")return;
+  if(moved){if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))vJump(dx<0?1:-1);return}
+  if(Date.now()-pt<220){e.clientX<innerWidth*.33?vPrev():vNext()}};
+ tc.onpointerup=pend;tc.onpointercancel=pend;
+ vShow();VV.raf=requestAnimationFrame(vTick);
+ try{w.animate([{opacity:0,transform:"scale(.96)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"})}catch(_){}}
+function vShow(){const v=VV;if(!v)return;const w=v.w,g=v.G[v.gi],it=g.items[v.ii],mine=!!it.mine||it.user===me;
+ const img=w.querySelector(".vimg"),bk=w.querySelector(".vbk");
+ v.ready=false;v.el=0;v.cur=it;
+ w.querySelector(".vprog").innerHTML=g.items.map((x,k)=>`<div class="vbar"><i style="width:${k<v.ii?100:0}%"></i></div>`).join("");
+ w.querySelector(".vav").innerHTML=it.user===me?myAv():person;
+ w.querySelector(".vwho b").innerHTML=`${esc(it.user)}<small>${ago(it.ts)}</small>`;
+ w.querySelector(".vwho span").textContent=it.uni?(it.uni==="Independent"?"🌍 Independent creator":"🎓 "+it.uni):"";
+ w.querySelector(".vcap").textContent=it.cap||"";
+ img.classList.remove("on");
+ img.onload=()=>{if(VV&&VV.cur===it){img.style.objectFit=img.naturalHeight>=img.naturalWidth?"cover":"contain";img.classList.add("on");VV.ready=true}};
+ img.onerror=()=>{if(VV&&VV.cur===it){toast("Couldn’t load this vibe");setTimeout(()=>{if(VV&&VV.cur===it)vNext()},900)}};
+ img.src=it.url;bk.style.backgroundImage=`url("${it.url}")`;
+ if(img.complete&&img.naturalWidth)img.onload();
+ vBot(it,mine);vMenuClose();
+ if(!mine){VSEEN.add(it.id);vSaveSeen()}
+ const nx=vPeek();if(nx){const p=new Image();p.src=nx.url}}
+function vPeek(){const v=VV;if(!v)return null;const g=v.G[v.gi];if(v.ii<g.items.length-1)return g.items[v.ii+1];const n=v.G[v.gi+1];return n?n.items[0]:null}
+function vNext(){const v=VV;if(!v)return;const g=v.G[v.gi];if(v.ii<g.items.length-1){v.ii++;vShow()}else if(v.gi<v.G.length-1){v.gi++;v.ii=0;vShow()}else vClose()}
+function vPrev(){const v=VV;if(!v)return;if(v.ii>0){v.ii--;vShow()}else if(v.gi>0){v.gi--;v.ii=v.G[v.gi].items.length-1;vShow()}else{v.el=0;const b=v.w.querySelector(".vbar i");if(b)b.style.width="0"}}
+function vJump(d){const v=VV;if(!v)return;const k=v.gi+d;if(k<0)return;if(k>=v.G.length)return vClose();v.gi=k;v.ii=0;vShow()}
+function vTick(n){const v=VV;if(!v)return;v.raf=requestAnimationFrame(vTick);const dt=Math.min(100,n-(v.last||n));v.last=n;if(!v.ready||v.hold||v.typing||v.menu)return;v.el+=dt;const p=Math.min(1,v.el/VDUR),b=v.w.querySelectorAll(".vbar i")[v.ii];if(b)b.style.width=p*100+"%";if(p>=1)vNext()}
+function vClose(silent){const v=VV;if(!v)return;cancelAnimationFrame(v.raf);v.w.remove();VV=null;document.querySelectorAll("video.pv").forEach(x=>{try{vIO.unobserve(x);vIO.observe(x)}catch(_){}});vDeco();if(!silent&&view==="vibes")vibes(true)}
+function vBot(it,mine){const b=VV.w.querySelector(".vbot");
+ if(mine){b.innerHTML='<button class="vpill" type="button" data-vv="add">+ Add another vibe</button>';return}
+ b.innerHTML=`<input class="vin" placeholder="Send message" enterkeyhint="send" autocomplete="off" maxlength="200"><button class="vba ${RX.has(it.id)?"on":""}" type="button" data-vv="heart" aria-label="Like">${svg("heart")}</button><button class="vba" type="button" data-vv="send" aria-label="Send">${svg("share")}</button>`;
+ b.querySelector(".vin").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();vSend()}}}
+async function vReply(to,t){const body="↩️ Replied to your vibe: "+t.slice(0,200);if(await sendMsg(to,body)){MSG.unshift({to,msg:body,mine:true,t:"just now"});lset("cu_msgs",JSON.stringify(MSG));toast("Sent to @"+to)}}
+function vSend(){const v=VV;if(!v)return;const i=v.w.querySelector(".vin");if(!i)return;const t=i.value.trim();if(!t){i.focus();return}i.value="";i.blur();vReply(v.cur.user,t)}
+function vHeart(){const v=VV;if(!v)return;const it=v.cur,b=v.w.querySelector('[data-vv="heart"]');if(b)b.classList.add("on");
+ const f=document.createElement("div");f.className="gfly";f.textContent="❤️";v.w.appendChild(f);setTimeout(()=>f.remove(),1700);
+ if(navigator.vibrate&&on("hap"))navigator.vibrate(10);
+ if(RX.has(it.id))return;RX.add(it.id);try{localStorage.setItem("cu_vrx",JSON.stringify([...RX].slice(-500)))}catch(_){}
+ sendMsg(it.user,"❤️ Reacted to your vibe").then(ok=>{if(ok){MSG.unshift({to:it.user,msg:"❤️ Reacted to your vibe",mine:true,t:"just now"});lset("cu_msgs",JSON.stringify(MSG))}else RX.delete(it.id)})}
+function vMenuClose(){const v=VV;if(!v)return;v.menu=false;const m=v.w.querySelector(".vmenu");if(m)m.classList.remove("show")}
+function vMenu(mode){const v=VV;if(!v)return;const m=v.w.querySelector(".vmenu"),s=m.querySelector(".vms"),it=v.cur,mine=!!it.mine||it.user===me;v.menu=true;m.classList.add("show");
+ const row=(a,t,c)=>`<button type="button" data-vv="${a}"${c?` class="${c}"`:""}>${t}</button>`;
+ if(mode==="report")s.innerHTML=`<div class="grab"></div><div class="vmh">Report</div>${["Harassment or bullying","Spam or misleading","Inappropriate content","Something else"].map(r=>`<button type="button" data-vv="rptdo" data-r="${r}">${r}</button>`).join("")}${row("mclose","Cancel")}`;
+ else if(mode==="del")s.innerHTML=`<div class="grab"></div><div class="vmh">Delete this vibe?</div><p>It will disappear for everyone.</p>${row("delgo","Delete","red")}${row("mclose","Cancel")}`;
+ else if(mode==="blk")s.innerHTML=`<div class="grab"></div><div class="vmh">Block @${esc(it.user)}?</div><p>You won’t see their vibes or videos anymore.</p>${row("blkgo","Block","red")}${row("mclose","Cancel")}`;
+ else s.innerHTML=`<div class="grab"></div>${mine?row("del","Delete vibe","red"):row("report","Report","red")+row("blk","Block @"+esc(it.user),"red")}${row("mclose","Cancel")}`}
+async function vDel(){const v=VV;if(!v)return;const it=v.cur;vMenuClose();
+ try{if(it.rid){if(!db)throw new Error("no connection");const r=await db.from("vibes").delete().eq("id",it.rid).select("id");if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("not allowed");try{await db.storage.from("vibes").remove([it.path])}catch(_){}VIBES=VIBES.filter(x=>x.id!==it.id)}
+  else{VL=VL.filter(x=>x.id!==it.id);vSaveL()}}
+ catch(e){return toast("Couldn’t delete: "+((e&&e.message)||"try again"))}
+ if(!VV)return;const g=v.G[v.gi];g.items=g.items.filter(x=>x.id!==it.id);
+ if(!g.items.length){v.G.splice(v.gi,1);if(!v.G.length){vClose();toast("Vibe deleted");return}if(v.gi>=v.G.length)v.gi=v.G.length-1;v.ii=0}else if(v.ii>=g.items.length)v.ii=g.items.length-1;
+ toast("Vibe deleted");vShow()}
+
+/* ---------- composer ---------- */
+function vPrep(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{try{const M=1440,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);c.toBlob(b=>{URL.revokeObjectURL(u);b?res(b):rej(new Error("encode"))},"image/jpeg",.84)}catch(e){URL.revokeObjectURL(u);rej(e)}};
+ im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("decode"))};im.src=u})}
+async function vPost(blob,cap){
+ const id=await sUid();let ok=false,err=null;
+ if(db&&id){try{const path=id+"/"+Date.now()+".jpg",up=await db.storage.from("vibes").upload(path,blob,{contentType:"image/jpeg",cacheControl:"3600"});if(up.error)throw up.error;
+   const ins=await db.from("vibes").insert({username:me,university:myUni||"",path,caption:cap||null}).select("id").single();
+   if(ins.error){try{await db.storage.from("vibes").remove([path])}catch(_){}throw ins.error}
+   ok=true}catch(e){err=e}}
+ else err=new Error(db?"not signed in":"no connection");
+ if(ok){toast("Vibe shared ✨");loadVibes();return true}
+ try{const t=Date.now(),vk="vb"+t;await VDB.put(vk,blob);VL.unshift({id:"l"+t,user:me,uni:myUni,cap:cap||"",ts:t,vk,url:URL.createObjectURL(blob)});vSaveL();toast("Saved on this device only: "+String((err&&err.message)||err).slice(0,90),8000);if(view==="vibes")vibes(true);return true}
+ catch(_){toast("Couldn’t save your vibe");return false}}
+function vCompose(){if($("#vc"))return;if(!me)return toast("Sign in first");
+ const w=document.createElement("div");w.id="vc";
+ const inp=cap=>`<input type="file" accept="image/*"${cap?' capture="environment"':""} style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">`;
+ w.innerHTML=`<div class="vch"><button class="vx" type="button" data-vc="x" aria-label="Close">✕</button><b>New vibe</b><span style="width:40px"></span></div>
+ <div class="vcst"><div class="vpick"><div style="font-size:44px">✨</div><h3>Share a vibe</h3><p>Post a photo from your day. It fades after 24 hours.</p><label class="vcb pri">${svg("camera")} Take a photo${inp(1)}</label><label class="vcb">${svg("gallery")} Choose from gallery${inp(0)}</label></div><img id="vcimg" alt=""><textarea id="vccap" maxlength="80" rows="3" placeholder="Add a caption…"></textarea></div>
+ <div class="vcbot"><button class="btn" id="vcgo" type="button">Share vibe</button><label class="vcl">Change photo${inp(0)}</label></div>`;
+ document.body.appendChild(w);VBLOB=null;
+ const close=()=>{const im=$("#vcimg");if(im&&im.dataset.u)URL.revokeObjectURL(im.dataset.u);VBLOB=null;w.remove()};
+ w.addEventListener("click",e=>{if(e.target.closest("[data-vc=x]"))close()});
+ w.addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;e.target.value="";
+  try{const b=await vPrep(f);VBLOB=b;const im=$("#vcimg");if(im.dataset.u)URL.revokeObjectURL(im.dataset.u);im.dataset.u=URL.createObjectURL(b);im.src=im.dataset.u;w.classList.add("has")}
+  catch(_){toast("Couldn’t read that photo. Try another one.")}});
+ $("#vcgo").onclick=async()=>{if(!VBLOB)return;const b=$("#vcgo");b.disabled=true;b.textContent="Sharing…";const ok=await vPost(VBLOB,$("#vccap").value.trim().slice(0,80));if(ok)close();else{b.disabled=false;b.textContent="Share vibe"}}}
+
+document.addEventListener("click",e=>{const t=e.target.closest("[data-vb]");if(!t)return;const a=t.dataset.vb;if(a==="add")vCompose();else if(a==="openme")vOpen(me);else if(a==="open")vOpen(t.dataset.vu,t.dataset.vid)});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const c=$("#vc [data-vc=x]");if(c)c.click();else if(VV)vClose()});
+setInterval(()=>{if(!document.hidden&&!VV&&!$("#vc"))loadVibes()},30000);setTimeout(loadVibes,2500);
+/* ---------- vibes ring on avatars: tap a ringed avatar to watch their vibes ---------- */
+function vDeco(){const has=new Map(vGroups().map(g=>[g.user,g]));
+ const mark=(el,u)=>{if(!el)return;el.classList.remove("vr","vrs");delete el.dataset.vbo;const g=has.get(u);if(g){el.classList.add("vr");if(u!==me&&!g.fresh)el.classList.add("vrs");el.dataset.vbo=u}};
+ document.querySelectorAll(".post .who[data-u] .avw .av").forEach(el=>mark(el,el.closest(".who").dataset.u));
+ if(view==="profile")mark(document.querySelector(".pane .phead .av"),me);
+ else if(view==="creator")mark(document.querySelector(".pane .phead .av"),cur)}
+let vdt=0;new MutationObserver(()=>{clearTimeout(vdt);vdt=setTimeout(vDeco,30)}).observe(main,{childList:true,subtree:true});
+document.addEventListener("click",e=>{const t=e.target.closest(".vr[data-vbo]");if(!t)return;e.stopPropagation();e.preventDefault();vOpen(t.dataset.vbo)},true);
+vRestore();
+
 applyTheme();restoreVids();setTimeout(()=>{const s=$("#splash");s.style.opacity=0;setTimeout(()=>{s.remove();(async()=>{let ok=!!(me&&myUni&&localStorage.getItem("cu_onb"));if(db){try{const{data:ss}=await db.auth.getSession();if(!ss.session)ok=false;else if(!ok)ok=await loadProf(ss.session.user.id)}catch(_){}}if(!ok)welcome();else if(!$("#nav").children.length){go("home");try{const q=new URLSearchParams(location.search).get("u");if(q&&q!==me){cur=q;go("creator")}}catch(_){}}})()},500)},1300);
 </script>
 </body>
