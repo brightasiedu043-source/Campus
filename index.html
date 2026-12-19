@@ -936,6 +936,11 @@ span.vbtn{background:none}
 #vsp .vspu{flex:none;height:36px;padding:0 16px;border-radius:18px;border:0;background:var(--g);color:#fff;font-weight:700;cursor:pointer;font-size:14px}
 #vsp .vspe{color:#9b97ab;text-align:center;font-size:14px;padding:26px 16px;line-height:1.45}
 .plback{position:absolute;top:46px;left:20px;z-index:30;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fbtn{flex:none;height:34px;padding:0 16px;border-radius:17px;border:0;background:var(--g);color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
+.fbtn.on{background:#2f2f38;color:#cfcade}
+.frow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #26262c}.frow .ft{flex:1;min-width:0}.frow b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frow small{color:#8d8a99;font-size:12.5px}
+.fsec{font-weight:800;font-size:15px;margin:12px 2px 2px}
+.fnote{color:#8d8a99;font-size:12.5px;line-height:1.45;margin:10px 4px 2px;text-align:center}
 #adm{position:fixed;inset:0;z-index:101;background:#101014;color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);text-shadow:none}
 #adm .adh0{display:flex;align-items:center;justify-content:space-between;height:44px;flex:none}
 #adm .adh0 b{font-size:17px;font-weight:800}
@@ -1463,7 +1468,12 @@ document.addEventListener("click",e=>{
   if(a==="isys"){ibPage="system";return inbox()}
   if(a==="ichat"){ibPage="chat:"+d.to;return inbox()}
   if(a==="isearch")return openSearch();
-  if(a==="iaddf")return go("discover");
+  if(a==="iaddf")return findFriendsSheet();
+   if(a==="invsh")return inviteShare();
+   if(a==="invct")return inviteContacts();
+   if(a==="invbr"){closeSheet();return go("discover")}
+   if(a==="phadd")return phoneSheet();
+   if(a==="phsave")return phoneSave();
   if(a==="note")return openSheet(`<div class="sheet"><div class="grab"></div><div class="sh-h">Your note<button class="x" data-a="close">✕</button></div><p style="margin:12px 2px 10px;color:#aaa;font-size:14px">Share what’s on your mind. It stays here until you change it.</p><input id="ni" maxlength="60" placeholder="On your mind…" value="${esc(NOTE)}" autocomplete="off"><button class="btn" data-a="savenote">Share</button>${NOTE?'<button class="btn" data-a="delnote" style="margin-top:8px;background:#2a2a2a">Delete note</button>':""}</div>`);
   if(a==="savenote"||a==="delnote"){NOTE=a==="delnote"?"":($("#ni").value.trim().slice(0,60));lset("cu_note",NOTE);closeSheet();if(view==="inbox")inbox();return toast(NOTE?"Note shared":"Note removed")}
   if(a==="sf"){const u=d.pu;fol.has(u)?fol.delete(u):fol.add(u);sFol(u,fol.has(u));lset("cu_fol",JSON.stringify([...fol]));document.querySelectorAll(`[data-a=sf][data-pu="${u}"]`).forEach(b=>{b.textContent=fol.has(u)?"Following":(b.dataset.bk?"Follow back":"Follow");b.classList.toggle("on",fol.has(u))});return toast(fol.has(u)?"Following @"+u:"Unfollowed")}
@@ -1574,7 +1584,7 @@ async function reportSchoolMail(em,uni,note){try{const r=await db.from("school_e
 async function uniMailMsg(uni,email){const dom=String(email||"").toLowerCase().split("@")[1]||"";if(!dom)return"";const L=await loadUDom();const rows=L.filter(r=>uNorm(r.university)===uNorm(uni));
  if(rows.length){if(rows.some(r=>dom===r.domain||dom.endsWith("."+r.domain)))return"";return"Use your "+uni+" school email to join this campus (it ends with @"+rows[0].domain+"). Not a student? Go back and choose “I’m not a student”."}
  if(!acadMail(dom))return"Use your school email to join a campus (it usually ends in .edu or .ac). Not a student? Go back and choose “I’m not a student”.";return""}
- let u=myUni,bd="",NS=false,authed=false,em="",pw="",fn="",ln="",pend="",uname=me||"",cur="land",lock=false,UT=0,USEQ=0;const it=new Set(INT);
+ let u=myUni,bd="",NS=false,authed=false,em="",pw="",fn="",ln="",pend="",uname=me||"",cur="land",lock=false,UT=0,USEQ=0;const it=new Set(INT);let phv="",pcc=CC,PHN="";
  if(DN){const p=DN.split(" ");fn=p.shift()||"";ln=p.join(" ")}
  const SV=(d,x)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" ${x||""}>${d}</svg>`;
  const BACK=SV('<path d="M15 5l-7 7 7 7"/>'),ARW=SV('<path d="M5 12h14M13 6l6 6-6 6"/>'),
@@ -1584,7 +1594,7 @@ async function uniMailMsg(uni,email){const dom=String(email||"").toLowerCase().s
  const okEm=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
  const legal=`<p class="ob-lg">By tapping Continue, you are agreeing to our <a data-lg="terms">Terms of Service</a> and <a data-lg="privacy">Privacy Policy</a></p>`;
  const pb=(k,t,dis)=>`<button class="obb" id="obn" data-n="${k}" ${dis?"disabled":""}><span class="t">${t}</span>${ARW}</button>`;
- const BK={si:"land",em:"land",nm:"em",bd:"nm",pw:"bd",cd:"pw",sc:"un",ints:"sc"};
+ const BK={si:"land",em:"land",nm:"em",bd:"nm",pw:"bd",cd:"pw",ph:"un",sc:"ph",ints:"sc"};
  const R=(back,mid,bot,foc)=>{w.innerHTML=`<div class="ob"><div class="ob-top">${back?`<button class="ob-back" data-n="back" aria-label="Back">${BACK}</button>`:""}</div><div class="ob-mid"><div class="in">${mid}</div></div><div class="ob-bot">${bot||""}</div></div>`;
   w.querySelector(".in").animate([{opacity:0,transform:"translateX(28px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"});
   if(foc)setTimeout(()=>{const f=$(foc);if(f)f.focus()},300)};
@@ -1598,7 +1608,8 @@ async function uniMailMsg(uni,email){const dom=String(email||"").toLowerCase().s
  const S={
   land:()=>R(false,`<div style="display:flex;justify-content:center;margin-bottom:22px">${LOGO("wm",96)}</div><div class="wl">CAMP US</div><p class="ob-p">Your campus, on video.</p>`,`<button class="obb" data-n="su">Create an account</button><button class="ob-lnk" data-n="si">Sign in</button><button class="ob-lnk sm" data-n="ns">Not a student? Join here</button>`),
   si:()=>R(true,`<h3 class="ob-h">Welcome back</h3><input class="ob-in" id="wem" type="email" inputmode="email" placeholder="Email address" autocomplete="email" value="${esc(em)}"><input class="ob-in" id="wpw" type="password" placeholder="Password" autocomplete="current-password" style="margin-top:10px"><p id="wae" class="we"></p><button class="ob-lnk sm" data-n="fp">Forgot password?</button>`,pb("li","Log in"),"#wem"),
-  em:()=>R(true,`<h3 class="ob-h">What’s your email?</h3><input class="ob-in" id="wem" type="email" inputmode="email" placeholder="Email address" autocomplete="email" value="${esc(em)}"><p id="wae" class="we"></p>`,legal+pb("em1","Continue",!okEm(em)),"#wem"),
+  em:()=>R(true,`<h3 class="ob-h">${NS?"What’s your email?":"What’s your student email?"}</h3><input class="ob-in" id="wem" type="email" inputmode="email" placeholder="${NS?"Email address":"Student email address"}" autocomplete="email" value="${esc(em)}"><p id="wae" class="we"></p>${NS?"":`<p class="ob-hint">Use the email your school gave you.</p>`}`,legal+pb("em1","Continue",!okEm(em)),"#wem"),
+  ph:()=>R(true,`<h3 class="ob-h">What’s your phone number?</h3><p class="ob-p" style="font-size:16px;margin:-8px 0 16px">So friends who have your number can find you. We won’t show it on your profile.</p><div style="display:flex;gap:8px"><select id="wpc" class="ob-sel" style="width:104px;flex:none;margin:0">${dialOpts(pcc)}</select><input class="ob-in" id="wph" type="tel" inputmode="tel" placeholder="24 123 4567" autocomplete="tel-national" value="${esc(phv)}" style="margin:0;flex:1;min-width:0"></div><p id="wae" class="we"></p><button class="ob-lnk sm" data-n="ph0">Skip for now</button>`,pb("ph1","Continue",!okPh(phv)),"#wph"),
   nm:()=>R(true,`<h3 class="ob-h">What’s your name?</h3><input class="ob-in" id="wfn" placeholder="First name" maxlength="30" autocomplete="given-name" value="${esc(fn)}"><input class="ob-in" id="wln" placeholder="Last name (optional)" maxlength="30" autocomplete="family-name" style="margin-top:10px" value="${esc(ln)}">`,pb("nm1","Continue",!fn.trim()),"#wfn"),
   bd:()=>R(!authed,`<h3 class="ob-h">When’s your birthday?</h3><p class="ob-p" style="font-size:16px;margin:-8px 0 14px">Your birthday won’t be shown publicly.</p>${bdPick(bd)}<p id="we" class="we"></p>`,pb("bd1","Continue",!bd)),
   pw:()=>R(true,`<h3 class="ob-h">Choose a password</h3><div class="ob-wrap"><input class="ob-in" id="wpw" type="password" placeholder="Password" autocomplete="new-password" value="${esc(pw)}" style="padding-right:56px"><button class="ob-eye" data-n="eye" aria-label="Show password">${EYE}</button></div><p class="ob-hint">Your password must be at least <b>8 characters</b></p><p id="wae" class="we"></p>`,pb("pw1","Continue",pw.length<8),"#wpw"),
@@ -1629,8 +1640,9 @@ async function uniMailMsg(uni,email){const dom=String(email||"").toLowerCase().s
   else if(id==="wpw"&&cur==="pw"){pw=t.value;en(pw.length>=8)}
   else if(id==="wcode"){en(t.value.replace(/\D/g,"").length>=6)}
   else if(id==="wun"){const c=t.value.replace(/[^\w]/g,"").slice(0,20);if(c!==t.value)t.value=c;uname=c;chk()}
-  else if(id==="wo"){u=t.value.trim();w.querySelectorAll("[data-un]").forEach(x=>x.classList.remove("on"))}};
- w.onchange=e=>{if(e.target.closest(".bdsel")){bdVal();return}if(e.target.id==="wc"){CC=e.target.value;try{localStorage.setItem("cu_cc",CC)}catch(_){}const ul=$("#wul");if(ul)ul.innerHTML=uniChips(CC,u)}};
+  else if(id==="wph"){const c=t.value.replace(/[^\d\s+\-()]/g,"");if(c!==t.value)t.value=c;phv=c;en(okPh(phv))}
+   else if(id==="wo"){u=t.value.trim();w.querySelectorAll("[data-un]").forEach(x=>x.classList.remove("on"))}};
+ w.onchange=e=>{if(e.target.closest(".bdsel")){bdVal();return}if(e.target.id==="wpc"){pcc=e.target.value;return}if(e.target.id==="wc"){CC=e.target.value;try{localStorage.setItem("cu_cc",CC)}catch(_){}const ul=$("#wul");if(ul)ul.innerHTML=uniChips(CC,u)}};
  w.onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){const b=$("#obn");if(b&&!b.disabled){e.preventDefault();b.click()}}};
  w.onclick=async e=>{const lg=e.target.closest("[data-lg]");if(lg){lgv(lg.dataset.lg);return}const b=e.target.closest("button");if(!b||lock)return;const d=b.dataset;
   if(d.un){u=d.un;const o=$("#wo");if(o)o.value="";w.querySelectorAll("[data-un]").forEach(x=>x.classList.toggle("on",x===b));return}
@@ -1649,14 +1661,16 @@ async function uniMailMsg(uni,email){const dom=String(email||"").toLowerCase().s
   if(k==="pw1"){doSignup();return}
   if(k==="vc"){doVerify();return}
   if(k==="rc"){const er=$("#wae");er.textContent="";if(!db)return;const{error}=await db.auth.resend({type:"signup",email:pend});er.textContent=error?error.message:"New code sent";return}
-  if(k==="un1"){const n=uname;if(!/^\w{3,20}$/.test(n)){return}busy(true);
+  if(k==="ph1"){PHN=normPhone(phv,pcc);show("sc");return}
+   if(k==="ph0"){PHN="";show("sc");return}
+   if(k==="un1"){const n=uname;if(!/^\w{3,20}$/.test(n)){return}busy(true);
    if(db){try{const{data:ex}=await db.from("profiles").select("id").eq("username",n).maybeSingle();const{data:ss}=await db.auth.getSession();if(ex&&(!ss.session||ex.id!==ss.session.user.id)){busy(false);ust("bad","That username is taken");en(false);return}}catch(_){}}
-   me=n;busy(false);show("sc");return}
+   me=n;busy(false);show("ph");return}
   if(k==="sc1"){if(NS)u="Independent";if(!u)return toast("Pick your university");
    if(!NS&&AFR.has(CC)&&db){busy(true);let em=pend||"";try{const{data:ss}=await db.auth.getSession();if(ss.session&&ss.session.user.email)em=ss.session.user.email}catch(_){}const msg=await uniMailMsg(u,em);busy(false);if(msg){const r=await schoolMailDlg(msg.split(" Not a student?")[0]);if(r.a==="c")return;if(r.a==="i"){NS=true;u="Independent"}else await reportSchoolMail(em,u,r.note)}}
    show("ints");return}
   if(k==="fin"){busy(true);
-   if(db){const{data:ss}=await db.auth.getSession();if(ss.session){const{error:pe}=await db.from("profiles").upsert({id:ss.session.user.id,username:me,display_name:DN||null,is_student:!NS,university:u});if(pe){busy(false);if(pe.code==="23505"){toast("That username is taken");show("un");return}return toast("Couldn’t save: "+(pe.message||"unknown error"))}}}
+   if(db){const{data:ss}=await db.auth.getSession();if(ss.session){const{error:pe}=await db.from("profiles").upsert({id:ss.session.user.id,username:me,display_name:DN||null,is_student:!NS,university:u});if(pe){busy(false);if(pe.code==="23505"){toast("That username is taken");show("un");return}return toast("Couldn’t save: "+(pe.message||"unknown error"))}if(PHN){try{await db.from("user_phones").upsert({uid:ss.session.user.id,phone:PHN});lset("cu_ph","1")}catch(_){}}}}
    myUni=u;INT=[...it];try{localStorage.setItem("cu_dn",DN);localStorage.setItem("cu_me",me);localStorage.setItem("cu_uni",u);localStorage.setItem("cu_int",JSON.stringify(INT));localStorage.setItem("cu_onb","1")}catch(_){}posts.forEach(p=>{if(!p.uni)p.uni=u});save();w.remove();go("home");hint();return}};
  show("land")}
 
@@ -1911,6 +1925,41 @@ function profPlay(id){const ids=[...document.querySelectorAll(".grid .tile[data-
  main.innerHTML=`<div class="plr" style="position:relative;height:100%"><div class="feed">${ids.map(i=>postHTML(P(i))).join("")}</div><button type="button" class="plback" data-a="plback" aria-label="Back">←</button></div>`;
  const f=main.querySelector(".feed"),el=f.querySelector(`.post[data-id="${id}"]`);if(f&&el)f.scrollTop=el.getBoundingClientRect().top-f.getBoundingClientRect().top+f.scrollTop}
 function profBack(){const r=PLR;PLR=null;document.querySelectorAll("video").forEach(v=>{try{v.pause()}catch(_){}});if(!r)return go("profile");go(r.view);const pn=document.querySelector(".pane");if(pn)pn.scrollTop=r.sy}
+const DIAL={GH:233,NG:234,KE:254,ZA:27,UG:256,TZ:255,RW:250,ET:251,CM:237,CI:225,SN:221,ZM:260,ZW:263,BW:267,NA:264,EG:20,MA:212,DZ:213,TN:216,AO:244,MZ:258,MW:265,ML:223,BF:226,BJ:229,TG:228,SL:232,LR:231,GM:220,US:1,CA:1,GB:44,IE:353,FR:33,DE:49,ES:34,IT:39,NL:31,PT:351,IN:91,PK:92,BD:880,CN:86,JP:81,KR:82,PH:63,ID:62,MY:60,SG:65,TH:66,VN:84,AU:61,NZ:64,BR:55,MX:52,AR:54,CO:57,CL:56,PE:51,JM:1,AE:971,SA:966,TR:90};
+const okPh=v=>{const d=String(v||"").replace(/\D/g,"");return d.length>=7&&d.length<=12};
+function normPhone(raw,cc){const x=String(raw||"").trim();if(!x)return"";const d=x.replace(/\D/g,"");if(!d)return"";const dc=String(DIAL[cc]||"");
+ if(x.startsWith("+"))return"+"+d;if(d.startsWith("00"))return"+"+d.slice(2);if(dc&&d.startsWith("0"))return"+"+dc+d.slice(1);if(dc&&d.startsWith(dc)&&d.length>=dc.length+8)return"+"+d;return dc?"+"+dc+d:"+"+d}
+function dialOpts(sel){return Object.keys(DIAL).filter(k=>CN[k]).map(k=>`<option value="${k}" ${k===sel?"selected":""}>+${DIAL[k]} ${k}</option>`).join("")}
+function phoneSheet(){openSheet(`<div class="sheet"><div class="grab"></div><div class="sh-h">Your phone number<button class="x" data-a="close">✕</button></div><p class="fnote" style="text-align:left;margin:10px 2px">So friends who have your number can find you on Camp US. It isn’t shown on your profile.</p><div style="display:flex;gap:8px"><select id="phc" style="width:104px;flex:none;border-radius:12px;border:1px solid #3a3a46;background:#121218;color:#fff;padding:0 8px;height:46px;font:inherit">${dialOpts(CC)}</select><input id="phn" type="tel" inputmode="tel" placeholder="24 123 4567" autocomplete="tel-national" style="flex:1;min-width:0;border-radius:12px;border:1px solid #3a3a46;background:#121218;color:#fff;padding:0 12px;height:46px;font:inherit"></div><button class="btn" data-a="phsave" style="margin-top:12px">Save</button><p id="phe" class="fnote" style="color:#ff8a8a"></p></div>`)}
+async function phoneSave(){const raw=$("#phn").value,cc=$("#phc").value,er=$("#phe");if(!okPh(raw)){er.textContent="Enter a valid number";return}
+ const p=normPhone(raw,cc);try{const id=await sUid();if(!db||!id)throw new Error("no");const r=await db.from("user_phones").upsert({uid:id,phone:p});if(r.error)throw r.error;lset("cu_ph","1");closeSheet();toast("Number saved");setTimeout(findFriendsSheet,300)}
+ catch(e){er.textContent=/user_phones|relation|schema/i.test(String((e&&e.message)||""))?"Run friends.sql in Supabase first":"Couldn’t save. Try again."}}
+const invUrl=()=>location.origin+location.pathname+(me?"?u="+encodeURIComponent(me):"");
+const invText=()=>"Join me on Camp US, short videos from campuses around the world 🎓";
+function findFriendsSheet(){const can="contacts" in navigator&&"ContactsManager" in window;
+ openSheet(`<div class="sheet"><div class="grab"></div><div class="sh-h">Find friends<button class="x" data-a="close">✕</button></div>
+ <button class="btn" data-a="invsh" style="margin-top:12px">Invite friends</button>
+ ${can?`<button class="btn" data-a="invct" style="margin-top:8px;background:#2a2a2a">Find friends from my contacts</button>`:`<p class="fnote">Finding friends from contacts works in Chrome on Android. On this phone, use Invite friends.</p>`}
+ ${ls("cu_ph")?"":`<button class="btn" data-a="phadd" style="margin-top:8px;background:#2a2a2a">Add my phone number</button>`}
+ <button class="btn" data-a="invbr" style="margin-top:8px;background:#2a2a2a">Browse people on Camp US</button>
+ <p class="fnote">You choose which contacts to share. Camp US only uses them to look for friends and doesn’t keep them.</p></div>`)}
+async function inviteShare(){const url=invUrl(),text=invText();
+ try{if(navigator.share){await navigator.share({title:"Camp US",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(text+" "+url);toast("Invite link copied. Paste it to your friends.",5000)}catch(_){toast(url,9000)}}
+async function inviteContacts(){let list;
+ try{list=await navigator.contacts.select(["name","email","tel"],{multiple:true})}catch(e){if(e&&e.name!=="AbortError")toast("Couldn’t open your contacts");return}
+ if(!list||!list.length)return;
+ const emails=[...new Set(list.flatMap(c=>c.email||[]).map(x=>String(x).trim().toLowerCase()).filter(Boolean))].slice(0,200);
+ const phones=[...new Set(list.flatMap(c=>c.tel||[]).map(x=>normPhone(x,CC)).filter(Boolean))].slice(0,300);
+ let hit=[];if(db&&(emails.length||phones.length)){try{const r=await db.rpc("find_friends",{emails,phones});if(!r.error){const seen=new Set();hit=(r.data||[]).filter(x=>x.username&&x.username!==me&&!seen.has(x.username)&&seen.add(x.username))}}catch(_){}}
+ const gotE=new Set(hit.map(x=>String(x.email||"").toLowerCase())),gotP=new Set(hit.map(x=>String(x.phone||"")));
+ const rest=list.filter(c=>!(c.email||[]).some(e=>gotE.has(String(e).trim().toLowerCase()))&&!(c.tel||[]).some(t=>gotP.has(normPhone(t,CC)))).filter(c=>(c.tel&&c.tel[0])||(c.email&&c.email[0])).slice(0,40);
+ const body=encodeURIComponent(invText()+" "+invUrl());
+ openSheet(`<div class="sheet"><div class="grab"></div><div class="sh-h">Your contacts<button class="x" data-a="close">✕</button></div><div style="max-height:58vh;overflow:auto">
+ ${hit.length?`<div class="fsec">On Camp US</div>${hit.map(x=>`<div class="frow"><div class="ft"><b>@${esc(x.username)}</b><small>${esc(x.university||"")}</small></div><button type="button" class="fbtn ${fol.has(x.username)?"on":""}" data-a="sf" data-pu="${esc(x.username)}">${fol.has(x.username)?"Following":"Follow"}</button></div>`).join("")}`:""}
+ ${rest.length?`<div class="fsec">Invite to Camp US</div>${rest.map(c=>{const tel=((c.tel&&c.tel[0])||"").replace(/[^\d+]/g,""),mail=(c.email&&c.email[0])||"",nm=(c.name&&c.name[0])||mail||tel||"Contact",href=tel?`sms:${tel}?body=${body}`:`mailto:${mail}?subject=${encodeURIComponent("Join me on Camp US")}&body=${body}`;return`<div class="frow"><div class="ft"><b>${esc(nm)}</b><small>${esc(tel||mail)}</small></div><a class="fbtn" href="${esc(href)}">Invite</a></div>`}).join("")}`:""}
+ ${!hit.length&&!rest.length?'<p class="fnote">Nothing to show.</p>':""}</div>
+ <p class="fnote">${hit.length?"":"None of these contacts are on Camp US yet. "}Camp US doesn’t keep your contacts.</p></div>`)}
 function vTrend(){const m=new Map();
  vAll().forEach(x=>{if(x.snd&&x.snd.url){const e=m.get(x.snd.url)||{name:x.snd.name,url:x.snd.url,post:x.snd.post,kind:x.snd.kind||"upload",uses:0,likes:0};e.uses++;m.set(x.snd.url,e)}});
  posts.forEach(p=>{if(p.v&&/^https:/.test(String(p.v))&&!BLK.has(p.user)&&!HID.has(p.id)){const k=String(p.v),e=m.get(k)||{name:"Original sound · @"+p.user,url:k,post:String(p.sid||p.id),kind:"video",uses:0,likes:0};e.likes=Math.max(e.likes,p.likes||0);m.set(k,e)}});
