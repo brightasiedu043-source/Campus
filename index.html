@@ -2123,6 +2123,32 @@ applyTheme();restoreVids();setTimeout(async()=>{const s=$("#splash");let ok=!!(m
  const ap=document.getElementById("app");if(ok)ap.classList.remove("boot");else setTimeout(()=>ap.classList.remove("boot"),1000);
  s.classList.add("out");setTimeout(()=>s.remove(),950)},1300);
 setTimeout(()=>{const a=document.getElementById("app");if(a)a.classList.remove("boot")},7500);
+
+/* Android back button: close what is open first, then go home, then "press back again to exit" */
+(function(){
+ let last=0,armed=false;
+ const arm=()=>{if(armed)return;armed=true;try{history.replaceState({cu:0},"");history.pushState({cu:1},"")}catch(_){}};
+ ["pointerdown","touchstart","keydown"].forEach(ev=>addEventListener(ev,arm,{once:true,passive:true}));
+ const closeTop=()=>{
+  const kc=[...document.querySelectorAll(".kcam")].pop();if(kc){const x=kc.querySelector(".kx");if(x){x.click();return true}kc.remove();return true}
+  const se=document.querySelector("#search");if(se){const b=se.querySelector('[data-a="sback"]');if(b)b.click();else se.remove();return true}
+  if(document.querySelector("#live")&&typeof L!=="undefined"&&L){endLive();return true}
+  if(typeof VV!=="undefined"&&VV){vClose();return true}
+  const ad=document.querySelector("#adm");if(ad){const x=ad.querySelector('[data-ad="x"]');if(x)x.click();else ad.remove();return true}
+  const ls=document.querySelector("#lsheet");if(ls&&ls.classList.contains("show")){lclose();return true}
+  if(ov&&ov.classList.contains("show")){closeSheet();return true}
+  const wz=document.querySelector("#welcome");if(wz){const b=wz.querySelector('[data-n="back"]');if(b){b.click();return true}return false}
+  if(view!=="home"){view==="creator"?creatorBack():go("home");return true}
+  return false};
+ addEventListener("popstate",()=>{
+  if(!armed)return;
+  let handled=false;try{handled=closeTop()}catch(_){}
+  if(handled){try{history.pushState({cu:1},"")}catch(_){}return}
+  const now=Date.now();
+  if(now-last<2200){last=0;armed=false;history.back();return}
+  last=now;toast("Press back again to exit",2000);try{history.pushState({cu:1},"")}catch(_){}
+ });
+})();
 </script>
 </body>
 </html>
