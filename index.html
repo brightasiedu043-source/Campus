@@ -1016,6 +1016,17 @@ span.vbtn{background:none}
 .vw{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .tile{flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:3px}
 .tile .tvw{position:relative;z-index:1;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+#hspin .henv{position:relative;display:block;width:250px;height:170px;margin:146px auto 24px;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;animation:hbob 2.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+#hspin .henv.open{animation:none;cursor:default}
+@keyframes hbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+#hspin .hbk{position:absolute;inset:0;border-radius:12px;background:#d8b97a;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+#hspin .hlet{position:absolute;left:14px;right:14px;bottom:12px;height:150px;box-sizing:border-box;padding:10px;border-radius:8px;background:#fffdf5;color:#2a2433;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:2;overflow-wrap:anywhere;transition:transform .9s cubic-bezier(.2,.8,.2,1) .4s;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#hspin .hlet i{font-style:normal;font-size:15px;font-weight:600;line-height:1.25}
+#hspin .hlet b{margin-top:8px;padding:5px 13px;border-radius:12px;background:var(--hc);color:#1c1824;font-size:19px;font-weight:800;line-height:1.2}
+#hspin .henv.open .hlet{transform:translateY(-122px);z-index:4}
+#hspin .hfr{position:absolute;inset:0;border-radius:12px;z-index:3;background:linear-gradient(135deg,#ecd29c,#dfc182);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+#hspin .hfl{position:absolute;left:0;right:0;top:0;height:88px;z-index:5;transform-origin:top;transition:transform .45s ease,z-index 0s .22s;background:linear-gradient(180deg,#e9cf98,#d9b975);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0}
+#hspin .henv.open .hfl{transform:rotateX(180deg);z-index:1}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 </head>
@@ -1024,7 +1035,7 @@ span.vbtn{background:none}
 <div id="app" class="boot"><div class="shell">
   <header>
     <span class="logo"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb5"/><stop offset="1" stop-color="#9b7bf5"/></linearGradient><radialGradient id="hdh" cx=".22" cy=".12" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" rx="28" fill="url(#hdg)"/><rect width="100" height="100" rx="28" fill="url(#hdh)"/><g transform="rotate(12 61 42)"><rect x="46" y="21" width="30" height="42" rx="8.5" fill="#fff" fill-opacity=".62"/><path d="M61 5 76 21H46Z" fill="#fff" fill-opacity=".62"/><path d="M61 12 66 21H56Z" fill="url(#hdg)"/></g><rect x="24" y="34" width="30" height="42" rx="8.5" fill="#fff" transform="rotate(-10 39 55)"/><path d="M35 46.5v17.5l15-8.75z" fill="url(#hdg)" stroke="url(#hdg)" stroke-width="3" stroke-linejoin="round" transform="rotate(-10 39 55)"/><path d="M18 94C38 83 60 95 84 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".9"/><path d="M18 94C38 83 60 95 84 82" fill="none" stroke="url(#hdg)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 5"/></svg><b>CAMP US</b></span>
-<span class="tabs"><button class="tab" data-f="house">House</button><button class="tab on" id="mainTab" data-f="foryou"><span class="tl">For You</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><i class="ind"></i><div class="fmenu" id="fmenu"><button type="button" data-fm="foryou">For You</button><button type="button" data-fm="following">Following</button></div></span>
+<span class="tabs"><button class="tab" data-f="foreign">Foreign</button><button class="tab on" id="mainTab" data-f="foryou"><span class="tl">For You</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><i class="ind"></i><div class="fmenu" id="fmenu"><button type="button" data-fm="foryou">For You</button><button type="button" data-fm="following">Following</button></div></span>
     <button class="icon" id="searchBtn" aria-label="Search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
   </header>
   <main id="main"></main>
@@ -1211,10 +1222,10 @@ const nearLbl=p=>{if(mode!=="foryou"||p.user===me||!isNear(p.uni))return"";const
 function mixNear(o,n){const out=[];let i=0,j=0;while(i<o.length||j<n.length){for(let k=0;k<3&&i<o.length;k++)out.push(o[i++]);if(j<n.length)out.push(n[j++])}return out}
 function mixCampuses(l){const g=new Map();[...l].sort((a,b)=>rk(a.id)-rk(b.id)).forEach(p=>{const k=p.uni||"";if(!g.has(k))g.set(k,[]);g.get(k).push(p)});
  const q=[...g.entries()].sort((a,b)=>rk("u:"+a[0])-rk("u:"+b[0])).map(x=>x[1]),out=[];while(q.some(x=>x.length))q.forEach(x=>{if(x.length)out.push(x.shift())});return out}
-function home(){const IND=myUni==="Independent"||myUni==="Campus";if(mode==="foreign")mode="foryou";let l=posts.filter(p=>!HID.has(p.id)&&(mode==="following"?(fol.has(p.user)||(RPU[String(p.id)]||[]).some(u=>fol.has(u))):mode==="foryou"?(IND||p.uni===myUni||p.user===me||isNear(p.uni)):(mode==="house"?(p.user===me||(!!MYHOUSE&&HMAP[String(p.user).toLowerCase()]===MYHOUSE)):(p.uni!==myUni&&p.user!==me))));if(filter)l=l.filter(p=>p.cat===filter);
+function home(){const hOf=p=>HMAP[String(p.user).toLowerCase()]||"";let l=posts.filter(p=>!HID.has(p.id)&&(mode==="following"?(fol.has(p.user)||(RPU[String(p.id)]||[]).some(u=>fol.has(u))):mode==="foryou"?true:(p.user!==me&&!!MYHOUSE&&!!hOf(p)&&hOf(p)!==MYHOUSE)));if(filter)l=l.filter(p=>p.cat===filter);
  if(mode==="following"){l=[...l].sort((a,b)=>INT.includes(b.cat)-INT.includes(a.cat));l=[...l].sort((a,b)=>(b.v?1:0)-(a.v?1:0))}
- else{const vd=l.filter(p=>p.v),tx=l.filter(p=>!p.v);const own=p=>p.uni===myUni||p.user===me,srt=a=>[...a].sort((x,y)=>rk(x.id)-rk(y.id)),mixN=a=>mixNear(srt(a.filter(own)),srt(a.filter(p=>!own(p))));l=mode==="foryou"&&!IND?mixN(vd).concat(mixN(tx)):mixCampuses(vd).concat(mixCampuses(tx))}
- main.innerHTML=`<div class="feed">${l.length?l.map(postHTML).join(""):'<p class="empty">'+(mode==="following"?"Follow creators to see their videos here.":mode==="foryou"?((myUni==="Independent"||myUni==="Campus")?"No videos yet. Be the first to post! 🎬":"No videos from your campus yet. Be the first to post! 🎬"):mode==="house"?"No videos from your house yet. 🏠":"No videos from other campuses yet.")+'</p>'}</div>`}
+ else{const vd=l.filter(p=>p.v),tx=l.filter(p=>!p.v);const mine=p=>p.user===me||!MYHOUSE||hOf(p)===MYHOUSE,srt=a=>[...a].sort((x,y)=>rk(x.id)-rk(y.id)),mixH=a=>mixNear(srt(a.filter(mine)),srt(a.filter(p=>!mine(p))));l=mode==="foryou"?mixH(vd).concat(mixH(tx)):srt(vd).concat(srt(tx))}
+ main.innerHTML=`<div class="feed">${l.length?l.map(postHTML).join(""):'<p class="empty">'+(mode==="following"?"Follow creators to see their videos here.":mode==="foryou"?"No videos yet. Be the first to post! 🎬":"No videos from other houses yet.")+'</p>'}</div>`}
 function discover(){const us=[...new Set(posts.map(p=>p.user))].filter(u=>u!==me),un=u=>(posts.find(p=>p.user===u)||{}).uni||"";main.innerHTML=`<div class="pane"><div class="sbar"><span class="e">🔍</span><input id="sq" placeholder="Search creators" autocomplete="off"></div><div id="sres"></div><div id="dbody"><div class="chips cgrid">${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-c="${c}">${c}</button>`).join("")}</div><div class="grid">${posts.filter(p=>!filter||p.cat===filter).map(p=>`<div class="tile" data-open="${p.id}">${esc(p.cap)}</div>`).join("")}</div></div></div>`;
  $("#sq").oninput=()=>{const q=$("#sq").value.trim().toLowerCase().replace(/^@/,"");$("#dbody").style.display=q?"none":"";const r=q?us.filter(u=>u.toLowerCase().includes(q)||un(u).toLowerCase().includes(q)):[];$("#sres").innerHTML=!q?"":r.length?r.map(u=>`<div class="row crow" data-u="${esc(u)}"><div class="av">${avOf(u)}</div><div class="ci"><b>@${esc(u)}${VB(u)}</b><small>🎓 ${esc(un(u))}</small></div><button class="fbtn ${fol.has(u)?"on":""}" data-a="pf" data-pu="${esc(u)}">${fol.has(u)?"✓":"+"}</button></div>`).join(""):'<p class="empty">No creators found</p>'}}
 const LIVEMIN=500;
@@ -2178,21 +2189,16 @@ async function houseCheck(){if(MYHOUSE||!db||!me||!myUni||myUni==="Independent"|
  try{const id=await sUid();if(!id)return;const r=await db.from("profiles").select("house").eq("id",id).maybeSingle();if(r.error||!r.data)return;
   if(r.data.house&&hObj(r.data.house)){setHouse(r.data.house);return}houseSpin()}catch(_){}}
 function houseSpin(){if($("#hspin"))return;const w=document.createElement("div");w.id="hspin";document.body.appendChild(w);let sel=[];
- const pickUI=()=>{w.innerHTML=`<div class="hsin"><h2>Pick your 4 houses</h2><p>Choose 4 you’d love to be in. The wheel decides which one you get.</p><div class="hgrid">${HOUSES.map(h=>`<button type="button" class="hpk ${sel.includes(h.id)?"on":""}" data-h="${h.id}" style="--hc:${h.c}"><span>${h.e}</span><b>${h.n}</b></button>`).join("")}</div><button type="button" class="btn" id="hnext" ${sel.length===4?"":"disabled"}>${sel.length===4?"Continue":"Pick "+(4-sel.length)+" more"}</button></div>`;
+ const pickUI=()=>{w.innerHTML=`<div class="hsin"><h2>Pick your 4 houses</h2><p>Choose 4 you’d love to be in. We’ll place you in one of them.</p><div class="hgrid">${HOUSES.map(h=>`<button type="button" class="hpk ${sel.includes(h.id)?"on":""}" data-h="${h.id}" style="--hc:${h.c}"><span>${h.e}</span><b>${h.n}</b></button>`).join("")}</div><button type="button" class="btn" id="hnext" ${sel.length===4?"":"disabled"}>${sel.length===4?"Continue":"Pick "+(4-sel.length)+" more"}</button></div>`;
   w.querySelectorAll(".hpk").forEach(b=>{b.onclick=()=>{const id=b.dataset.h,i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else if(sel.length<4)sel.push(id);pickUI()}});
-  $("#hnext").onclick=()=>{if(sel.length===4)wheelUI()}};
- const wheelUI=()=>{const L=sel.map(hObj),A=90,bg="conic-gradient("+L.map((h,i)=>`${h.c} ${i*A}deg ${(i+1)*A}deg`).join(",")+")";
-  w.innerHTML=`<div class="hsin"><h2>Spin for your house</h2><p>The wheel decides which of your 4 you get.</p><div class="hw"><div class="hwheel" id="hwheel" style="background:${bg}">${L.map((h,i)=>`<span class="hl" style="transform:rotate(${i*A+A/2}deg) translateY(-88px) rotate(${-(i*A+A/2)}deg)">${h.e}</span>`).join("")}</div><div class="hptr"></div></div><button type="button" class="btn" id="hgo">Spin</button></div>`;
-  $("#hgo").onclick=async()=>{const bt=$("#hgo");bt.disabled=true;bt.textContent="Spinning…";
-   let id=null,msg="";try{const r=await db.rpc("assign_house",{choices:sel});if(r.error)msg=r.error.message||"";else if(r.data&&hObj(r.data))id=r.data}catch(e){msg=String((e&&e.message)||e)}
-    if(!id){bt.disabled=false;bt.textContent="Spin";toast(/students/.test(msg)?"Houses are for students":"Couldn’t reach the server. Try again.",4000);return}
-    if(!sel.includes(id)){setHouse(id);w.remove();return}
-   const k=sel.indexOf(id),wh=$("#hwheel"),to=360*5+((360-(k*A+A/2))%360)+(Math.random()*(A-20)-(A-20)/2);
-   wh.style.transition="transform 4.6s cubic-bezier(.12,.7,.1,1)";wh.style.transform=`rotate(${to}deg)`;
-   await new Promise(r=>setTimeout(r,4800));
-   const h=hObj(id);setHouse(id);
-   w.querySelector(".hsin").innerHTML=`<div class="hres" style="--hc:${h.c}"><div class="hem">${h.e}</div><h2>You’re in House ${h.n}</h2><p>Your house shows on your profile.</p><button type="button" class="btn" id="hok">Continue</button></div>`;
-   $("#hok").onclick=()=>{w.classList.add("out");setTimeout(()=>w.remove(),400)}}};
+  $("#hnext").onclick=async()=>{if(sel.length!==4)return;const bt=$("#hnext");bt.disabled=true;bt.textContent="One moment…";
+   let id=null,msg="";try{const r=await db.rpc("assign_house",{choices:sel});if(r.error)msg=r.error.message||"";else if(r.data&&hObj(r.data))id=r.data}catch(x){msg=String((x&&x.message)||x)}
+   if(!id){bt.disabled=false;bt.textContent="Continue";toast(/students/.test(msg)?"Houses are for students":"Couldn’t reach the server. Try again.",4000);return}
+   mailUI(id)}};
+ const mailUI=id=>{const h=hObj(id);setHouse(id);
+  w.innerHTML=`<div class="hsin"><h2>You’ve got mail</h2><p id="hmsg">Tap the envelope to open it.</p><button type="button" class="henv" id="henv" aria-label="Open your letter"><span class="hbk"></span><span class="hlet" style="--hc:${h.c}"><i>Hello @${esc(me)},</i><i>welcome to Campus.</i><i>Your house is</i><b>${h.e} House ${h.n}</b></span><span class="hfr"></span><span class="hfl"></span></button></div>`;
+  $("#henv").onclick=()=>{const ev=$("#henv");if(ev.classList.contains("open"))return;ev.classList.add("open");const mg=$("#hmsg");if(mg)mg.textContent="";
+   setTimeout(()=>{const bx=w.querySelector(".hsin");if(!bx||$("#hok"))return;const b=document.createElement("button");b.type="button";b.className="btn";b.id="hok";b.textContent="Enter Campus";bx.appendChild(b);b.onclick=()=>{w.classList.add("out");setTimeout(()=>w.remove(),400)}},1500)}};
  pickUI()}
 
 /* Android back button: close what is open first, then go home, then "press back again to exit" */
