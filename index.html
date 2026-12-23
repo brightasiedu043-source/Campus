@@ -1037,6 +1037,16 @@ span.vbtn{background:none}
 @keyframes hwr{from{opacity:1;clip-path:inset(-6px 100% -6px -6px)}to{opacity:1;clip-path:inset(-6px -6px -6px -6px)}}
 #hspin .hparw .btn{opacity:0;animation:hshow .6s ease forwards 6.5s;width:min(300px,88vw)}
 @keyframes hshow{to{opacity:1}}
+.shopt{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:18px 20px;border:0;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+.shopt.danger{color:#ff4d5e}
+#cfm{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px;animation:cfin .18s ease}
+@keyframes cfin{from{opacity:0}to{opacity:1}}
+#cfm .cfb{width:min(320px,100%);box-sizing:border-box;background:#1d1d24;border-radius:18px;padding:24px 20px 14px;text-align:center;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#cfm h3{margin:0 0 8px;font-size:18px}
+#cfm p{margin:0 0 18px;color:#b6b6c2;font-size:14px;line-height:1.45}
+#cfm button{display:block;width:100%;height:46px;border:0;border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+#cfm .cdel{background:#fe2c55;color:#fff;margin-bottom:8px}
+#cfm .ccan{background:transparent;color:#d8d8e2}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Homemade+Apple&family=Caveat:wght@500;700&display=swap">
 </head>
@@ -1202,7 +1212,7 @@ const svBtn=p=>{const n=p.svc||0;return `<button class="act sv ${p.saved?"on":""
 function actsHTML(p){return `<button class="act ${p.liked?"on":""}" data-a="like" aria-label="Like"><span class="ic"><span class="em">${LK()}</span></span><span>${fmt(p.likes)}</span></button>
 <button class="act" data-a="com" aria-label="Comments"><span class="ic">${svg("comment")}</span><span>${fmt(p.ncom+p.cm.length)}</span></button>
 <button class="act" data-a="share" aria-label="Share"><span class="ic">${svg("share")}</span><span>${fmt(p.sh)}</span></button>
-${p.user===me&&p.v?`<button class="act" data-a="delmine" aria-label="Delete video"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span><span>Delete</span></button>`:""}`}
+${p.user===me&&p.v?`<button class="act" data-a="postmenu" aria-label="More options"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span><span>More</span></button>`:""}`}
 const rplHTML=p=>p.reposted?'<span class="rpt">↻ You reposted</span>'+(p.rpc?'<span class="rbub">'+esc(p.rpc)+"</span>":""):"";
 function postHTML(p){return `<article class="post${p.v||p.vk?"":" txtp"}" data-id="${p.id}"><div class="bg" style="background:${grads[p.g%grads.length]}"></div>${p.v?`<video class="bg pv" src="${vsrc(p.v)}" loop playsinline muted preload="metadata"></video><div class="pbar"><i></i></div>`:""}
 <div class="rpl">${rplHTML(p)}</div>
@@ -1636,9 +1646,12 @@ if(a==="delacct")return openSheet('<div class="sheet"><div class="grab"></div><d
  if(a==="usnd"){const p=P(id);if(!p||!/^https:/.test(String(p.v||"")))return toast("This sound isn’t shared yet");return vCompose({name:"Original sound · @"+p.user,url:String(p.v),post:String(p.sid||p.id),kind:"video"})}
  if(a==="com")return comments(id);
  if(a==="rep")return repost(id);
- if(a==="delmine"){const p=P(id);if(!p||p.user!==me)return;if(!t.dataset.c){t.dataset.c="1";const sp=t.querySelector("span:last-child");if(sp)sp.textContent="Sure?";setTimeout(()=>{if(t.isConnected){delete t.dataset.c;const s2=t.querySelector("span:last-child");if(s2)s2.textContent="Delete"}},3500);return toast("Tap again to delete this video")}
-  (async()=>{try{if(p.sid&&db){const r=await db.from("posts").delete().eq("id",p.sid).select("id");if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("Not deleted")}const m=/\/object\/public\/videos\/(.+?)(?:\?.*)?$/.exec(String(p.v||""));if(m&&db){try{await db.storage.from("videos").remove([decodeURIComponent(m[1])])}catch(_){}}posts=posts.filter(x=>x.id!==p.id);save();toast("Video deleted");if(view==="profile")profile();else home()}catch(e){toast("Couldn’t delete: "+String((e&&e.message)||e).slice(0,60),4500)}})();return}
- if(a==="share")return share(id);
+ if(a==="postmenu"){const p=P(id);if(!p||p.user!==me)return;openSheet(`<div class="sheet"><div class="grab"></div><div class="sh-h">Your video<button class="x" data-a="close">✕</button></div><button type="button" class="shopt danger" data-a="vdelask" data-id="${p.id}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Delete</span></button></div>`);return}
+  if(a==="vdelask"){const pid=t.dataset.id;closeSheet();setTimeout(()=>{if(document.querySelector("#cfm"))return;const c=document.createElement("div");c.id="cfm";c.innerHTML=`<div class="cfb" role="dialog" aria-modal="true"><h3>Delete this video?</h3><p>This video will be permanently deleted and can’t be restored.</p><button type="button" class="cdel" data-a="vdelgo" data-id="${esc(pid)}">Delete</button><button type="button" class="ccan" data-a="vdelcancel">Cancel</button></div>`;document.body.appendChild(c)},250);return}
+  if(a==="vdelcancel"){const c=document.querySelector("#cfm");if(c)c.remove();return}
+  if(a==="vdelgo"){const p=P(t.dataset.id);const c=document.querySelector("#cfm");if(!p||p.user!==me){if(c)c.remove();return}t.disabled=true;t.textContent="Deleting…";
+   (async()=>{try{if(p.sid&&db){const r=await db.from("posts").delete().eq("id",p.sid).select("id");if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("Not deleted")}const m=/\/object\/public\/videos\/(.+?)(?:\?.*)?$/.exec(String(p.v||""));if(m&&db){try{await db.storage.from("videos").remove([decodeURIComponent(m[1])])}catch(_){}}posts=posts.filter(x=>x.id!==p.id);save();if(c)c.remove();toast("Video deleted");if(view==="profile")profile();else home()}catch(e){t.disabled=false;t.textContent="Delete";toast("Couldn’t delete: "+String((e&&e.message)||e).slice(0,60),4500)}})();return}
+  if(a==="share")return share(id);
  if(a==="dorep"){const p=P(id),c=($("#rc")||{value:""}).value.trim();p.reposted=!p.reposted;p.rpc=p.reposted?c:"";p.rep+=p.reposted?1:-1;upd(id);sRep(p);closeSheet();return toast(p.reposted?"Reposted":"Repost removed")}
  if(a==="send"){const n=sel.size,p=P(id),m=($("#msg")||{value:""}).value.trim();[...sel].forEach(to=>{MSG.unshift({to,user:p.user,cap:p.cap,msg:m,mine:true,t:"just now"});sendMsg(to,m,p.user,p.cap)});try{localStorage.setItem("cu_msgs",JSON.stringify(MSG))}catch(_){}bump(id,"sh");closeSheet();return toast(`Sent to ${n} ${n>1?"people":"person"}`)}
  if(a==="story"){bump(id,"sh");closeSheet();return toast("Added to your story")}
@@ -2219,6 +2232,7 @@ function houseSpin(){if($("#hspin"))return;const w=document.createElement("div")
  const arm=()=>{if(armed)return;armed=true;try{history.replaceState({cu:0},"");history.pushState({cu:1},"")}catch(_){}};
  ["pointerdown","touchstart","keydown"].forEach(ev=>addEventListener(ev,arm,{once:true,passive:true}));
  const closeTop=()=>{
+  const cf=document.querySelector("#cfm");if(cf){cf.remove();return true}
   if(document.querySelector("#hspin"))return true;
   const kc=[...document.querySelectorAll(".kcam")].pop();if(kc){const x=kc.querySelector(".kx");if(x){x.click();return true}kc.remove();return true}
   const se=document.querySelector("#search");if(se){const b=se.querySelector('[data-a="sback"]');if(b)b.click();else se.remove();return true}
