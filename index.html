@@ -1048,6 +1048,8 @@ span.vbtn{background:none}
 #cfm .cdel{background:#fe2c55;color:#fff;margin-bottom:8px}
 #cfm .ccan{background:transparent;color:#d8d8e2}
 #hspin .hpar,#hspin .hpar *,#hspin .hseal b{font-family:"Great Vibes","Dancing Script","Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive !important}
+.post [data-a="postmenu"]{display:none!important}
+.plr .post [data-a="postmenu"]{display:flex!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Great+Vibes&family=Dancing+Script:wght@600&display=swap">
 </head>
@@ -1218,7 +1220,7 @@ const rplHTML=p=>p.reposted?'<span class="rpt">↻ You reposted</span>'+(p.rpc?'
 function postHTML(p){return `<article class="post${p.v||p.vk?"":" txtp"}" data-id="${p.id}"><div class="bg" style="background:${grads[p.g%grads.length]}"></div>${p.v?`<video class="bg pv" src="${vsrc(p.v)}" loop playsinline muted preload="metadata"></video><div class="pbar"><i></i></div>`:""}
 <div class="rpl">${rplHTML(p)}</div>
 <div class="who" data-u="${esc(p.user)}" style="cursor:pointer"><div class="avw"><div class="av">${p.user===me?myAv():avOf(p.user)}</div><button class="rbadge ${p.reposted?"on":""}" data-a="rep" aria-label="Repost">${svg("repost")}</button></div>@${esc(p.user)}${VB(p.user)}${p.user!==me?`<button class="fpill ${fol.has(p.user)?"on":""}" data-a="pf" data-pu="${esc(p.user)}" aria-label="Follow">${fol.has(p.user)?"Following":REQU.has(String(p.user).toLowerCase())?"Requested":"Follow"}</button>`:""}${svBtn(p)}</div>
-<div class="cap">${tag(p.cap)}</div><div class="meta">${esc(p.cat)}${/^(just now|new)$/i.test(String(p.t||""))?"":" · "+p.t}${p.uni!==myUni?" · "+nearLbl(p)+esc(p.uni):""}${p.sid?" · "+vwHTML(p):""}</div>
+<div class="cap">${tag(p.cap)}</div><div class="meta">${esc(p.cat)}${/^(just now|new)$/i.test(String(p.t||""))?"":" · "+p.t}${p.uni!==myUni?" · "+nearLbl(p)+esc(p.uni):""}</div>
 ${/^https:/.test(String(p.v||""))?`<button type="button" class="sndu" data-a="usnd" aria-label="Use this sound"><i class="vdisc"></i><span>♫ Original sound · @${esc(p.user)}</span><b>Use</b></button>`:""}
 <div class="acts">${actsHTML(p)}</div></article>`}
 function upd(id){save();const a=document.querySelector(`.post[data-id="${id}"] .acts`);if(a)a.innerHTML=actsHTML(P(id));const sb=document.querySelector(`.post[data-id="${id}"] .sv`);if(sb){sb.classList.toggle("on",!!P(id).saved);const n=P(id).svc||0,f=sb.querySelector(".fl");sb.dataset.n=n;sb.setAttribute("aria-label","Save, saved by "+n);if(f){f.style.height=svLv(n)*100+"%";f.className="fl t"+svT(n)}}const r=document.querySelector(`.post[data-id="${id}"] .rpl`);if(r)r.innerHTML=rplHTML(P(id));const rb=document.querySelector(`.post[data-id="${id}"] .rbadge`);if(rb){const was=rb.classList.contains("on"),now=!!P(id).reposted;if(was!==now){rb.classList.toggle("on",now);rb.classList.remove("pop");void rb.offsetWidth;rb.classList.add("pop")}}}
@@ -1647,7 +1649,7 @@ if(a==="delacct")return openSheet('<div class="sheet"><div class="grab"></div><d
  if(a==="usnd"){const p=P(id);if(!p||!/^https:/.test(String(p.v||"")))return toast("This sound isn’t shared yet");return vCompose({name:"Original sound · @"+p.user,url:String(p.v),post:String(p.sid||p.id),kind:"video"})}
  if(a==="com")return comments(id);
  if(a==="rep")return repost(id);
- if(a==="postmenu"){const p=P(id);if(!p||p.user!==me)return;openSheet(`<div class="sheet"><div class="grab"></div><div class="sh-h">Your video<button class="x" data-a="close">✕</button></div><button type="button" class="shopt danger" data-a="vdelask" data-id="${p.id}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Delete</span></button></div>`);return}
+ if(a==="postmenu"){const p=P(id);if(!p||p.user!==me||!t.closest(".plr"))return;openSheet(`<div class="sheet"><div class="grab"></div><div class="sh-h">Your video<button class="x" data-a="close">✕</button></div><button type="button" class="shopt danger" data-a="vdelask" data-id="${p.id}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Delete</span></button></div>`);return}
   if(a==="vdelask"){const pid=t.dataset.id;closeSheet();setTimeout(()=>{if(document.querySelector("#cfm"))return;const c=document.createElement("div");c.id="cfm";c.innerHTML=`<div class="cfb" role="dialog" aria-modal="true"><h3>Delete this video?</h3><p>This video will be permanently deleted and can’t be restored.</p><button type="button" class="cdel" data-a="vdelgo" data-id="${esc(pid)}">Delete</button><button type="button" class="ccan" data-a="vdelcancel">Cancel</button></div>`;document.body.appendChild(c)},250);return}
   if(a==="vdelcancel"){const c=document.querySelector("#cfm");if(c)c.remove();return}
   if(a==="vdelgo"){const p=P(t.dataset.id);const c=document.querySelector("#cfm");if(!p||p.user!==me){if(c)c.remove();return}t.disabled=true;t.textContent="Deleting…";
