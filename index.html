@@ -1050,6 +1050,13 @@ span.vbtn{background:none}
 #hspin .hpar,#hspin .hpar *,#hspin .hseal b{font-family:"Great Vibes","Dancing Script","Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive !important}
 .post [data-a="postmenu"]{display:none!important}
 .plr .post [data-a="postmenu"]{display:flex!important}
+.sndu{position:relative;margin-right:auto;align-self:flex-end;z-index:3;display:grid;place-items:center;width:58px;height:58px;max-width:none;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sndu .vinyl{display:grid;place-items:center;box-sizing:border-box;width:58px;height:58px;min-width:0;overflow:visible;white-space:normal;border-radius:50%;border:2px solid rgba(255,255,255,.22);background:radial-gradient(circle,transparent 0 31%,rgba(255,255,255,.07) 32% 34%,transparent 35%),repeating-radial-gradient(circle,#0d0d10 0 2px,#202026 2px 4px);box-shadow:0 3px 10px rgba(0,0,0,.65);animation:vspin 5s linear infinite}
+.sndu .vc{display:grid;place-items:center;width:26px;height:26px;min-width:0;overflow:hidden;white-space:normal;border-radius:50%;background:linear-gradient(135deg,#f472b6,#a78bfa);border:2px solid #0d0d10}
+.sndu .vc img{width:100%;height:100%;object-fit:cover;display:block}
+.sndu .vc svg{width:15px;height:15px;color:#fff;fill:currentColor}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sndu .vinyl{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Great+Vibes&family=Dancing+Script:wght@600&display=swap">
 </head>
@@ -1224,8 +1231,7 @@ function postHTML(p){return `<article class="post${p.v||p.vk?"":" txtp"}" data-i
 <div class="rpl">${rplHTML(p)}</div>
 <div class="who" data-u="${esc(p.user)}" style="cursor:pointer"><div class="avw"><div class="av">${p.user===me?myAv():avOf(p.user)}</div><button class="rbadge ${p.reposted?"on":""}" data-a="rep" aria-label="Repost">${svg("repost")}</button></div>@${esc(p.user)}${VB(p.user)}${p.user!==me?`<button class="fpill ${fol.has(p.user)?"on":""}" data-a="pf" data-pu="${esc(p.user)}" aria-label="Follow">${fol.has(p.user)?"Following":REQU.has(String(p.user).toLowerCase())?"Requested":"Follow"}</button>`:""}${svBtn(p)}</div>
 <div class="cap">${tag(p.cap)}</div><div class="meta">${esc(p.cat)}${/^(just now|new)$/i.test(String(p.t||""))?"":" · "+p.t}${p.uni!==myUni?" · "+nearLbl(p)+esc(p.uni):""}</div>
-${/^https:/.test(String(p.v||""))?`<button type="button" class="sndu" data-a="usnd" aria-label="Use this sound"><i class="vdisc"></i><span>♫ Original sound · @${esc(p.user)}</span><b>Use</b></button>`:""}
-<div class="acts">${actsHTML(p)}</div></article>`}
+<div class="acts">${/^https:/.test(String(p.v||""))?`<button type="button" class="sndu" data-a="usnd" aria-label="Use this sound" title="♫ Original sound · @${esc(p.user)}"><span class="vinyl"><span class="vc">${p.user===me?myAv():avOf(p.user)}</span></span></button>`:""}${actsHTML(p)}</div></article>`}
 function upd(id){save();const a=document.querySelector(`.post[data-id="${id}"] .acts`);if(a)a.innerHTML=actsHTML(P(id));const sb=document.querySelector(`.post[data-id="${id}"] .sv`);if(sb){sb.classList.toggle("on",!!P(id).saved);const n=P(id).svc||0,f=sb.querySelector(".fl");sb.dataset.n=n;sb.setAttribute("aria-label","Save, saved by "+n);if(f){f.style.height=svLv(n)*100+"%";f.className="fl t"+svT(n)}}const r=document.querySelector(`.post[data-id="${id}"] .rpl`);if(r)r.innerHTML=rplHTML(P(id));const rb=document.querySelector(`.post[data-id="${id}"] .rbadge`);if(rb){const was=rb.classList.contains("on"),now=!!P(id).reposted;if(was!==now){rb.classList.toggle("on",now);rb.classList.remove("pop");void rb.offsetWidth;rb.classList.add("pop")}}}
 function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),ms||(m.length>40?3200:1600))}
 function renderNav(){$("#nav").innerHTML=[["home","Home"],["discover","Discover"],["upload","Upload"],["inbox","Inbox"],["profile","Profile"]].map(([k,l])=>`<button data-v="${k}" aria-label="${l}" class="${view===k?"on":""} ${k==="upload"?"up":""}"><span class="pl"><svg viewBox="0 0 24 24">${I[k]}</svg>${k==="inbox"&&ibUnread()?`<i class="nbadge">${Math.min(99,ibUnread())}</i>`:""}</span></button>`).join("")}
